@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>تحديثات الحجوزات المشروع ١</title>
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <style>
+    :root {
+      --cols: 7;
+      --annex-cols: 3;
+      --rail-w: 96px;
+      --unit-font-size: 24px;
+      --price-font-size: 18px;
+      --spec-font-size: 18.5px;
+      --section-font-size: 18.5px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #070e1d;
+      font-family: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 52px 30px 46px;
+    }
+
+    /* Full-bleed architectural background */
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 44%;
+      transform: scale(1.03);
+      z-index: 0;
+    }
+
+    /* Atmospheric twilight gradient overlay for legibility while letting warm lights glow */
+    .bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 80% 35% at 50% 8%, rgba(6, 14, 32, 0.72) 0%, rgba(6, 14, 32, 0) 100%),
+        linear-gradient(
+          180deg,
+          rgba(7, 15, 32, 0.78) 0%,
+          rgba(10, 20, 42, 0.40) 24%,
+          rgba(10, 20, 40, 0.44) 68%,
+          rgba(6, 13, 28, 0.84) 100%
+        );
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Header: Floating Logo + Liquid Glass Title Pill */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      margin-top: 6px;
+    }
+
+    .logo-img {
+      height: 186px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.58));
+    }
+
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 52px 15px;
+      border-radius: 999px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.08) 50%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.40);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+        0 14px 38px rgba(4, 10, 26, 0.45);
+      backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+      -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+    }
+
+    .title-pill h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(4, 10, 26, 0.48);
+    }
+
+    /* Main Liquid Glass Platter (holds Sections, Units, Specs cleanly aligned) */
+    .main-tray {
+      width: 100%;
+      padding: 20px 18px 18px;
+      border-radius: 36px;
+      background: linear-gradient(
+        160deg,
+        rgba(12, 22, 44, 0.30) 0%,
+        rgba(10, 18, 38, 0.44) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.10),
+        0 28px 64px rgba(3, 8, 20, 0.50);
+    }
+
+    /* Unified N-col + right rail grid for Section Headers and Unit Cells */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: var(--rail-w) repeat(var(--cols), minmax(0, 1fr));
+      gap: 11px 9px;
+      align-items: stretch;
+    }
+
+    .rail-corner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 17px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+    }
+
+    .section-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      text-align: center;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.86) 0%,
+        rgba(236, 243, 255, 0.68) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 -1px 1px rgba(180, 200, 235, 0.25),
+        0 8px 22px rgba(4, 10, 24, 0.26);
+      backdrop-filter: blur(22px) saturate(180%) brightness(1.06);
+      -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.06);
+    }
+
+    .section-pill span {
+      font-size: var(--section-font-size);
+      font-weight: 800;
+      color: #0d1c36;
+      line-height: 1.25;
+    }
+
+    .section-pill--narrow {
+      padding: 6px 4px;
+    }
+
+    .section-pill--narrow span {
+      font-size: 15.5px;
+      line-height: 1.22;
+    }
+
+    .section-pill--sold {
+      background: linear-gradient(155deg, rgba(238, 52, 48, 0.82) 0%, rgba(186, 20, 22, 0.72) 100%);
+      border-color: rgba(255, 165, 165, 0.68);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 215, 215, 0.58),
+        0 8px 22px rgba(150, 14, 16, 0.35);
+    }
+
+    .section-pill--sold span {
+      color: #ffffff;
+    }
+
+    .row-rail-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 64px;
+      border-radius: 17px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .unit-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 64px;
+      border-radius: 17px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(22px) saturate(180%) brightness(1.05);
+      -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.05);
+    }
+
+    .unit-cell::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
+    }
+
+    .unit-code {
+      position: relative;
+      z-index: 1;
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      font-size: var(--unit-font-size);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      direction: ltr;
+    }
+
+    /* Unit Status Tinted Liquid Glass */
+    .unit-cell--available {
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(235, 243, 255, 0.66) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 -1px 1px rgba(180, 200, 235, 0.24),
+        0 8px 20px rgba(4, 10, 24, 0.24);
+    }
+    .unit-cell--available .unit-code {
+      color: #0d1c36;
+    }
+
+    .unit-cell--sold {
+      background: linear-gradient(
+        155deg,
+        rgba(236, 48, 44, 0.80) 0%,
+        rgba(182, 18, 22, 0.70) 100%
+      );
+      border: 1px solid rgba(255, 165, 165, 0.66);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 220, 220, 0.58),
+        inset 0 -1px 1px rgba(120, 8, 12, 0.35),
+        0 8px 22px rgba(145, 12, 16, 0.34);
+    }
+    .unit-cell--sold .unit-code {
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(80, 6, 8, 0.45);
+    }
+
+    .unit-cell--reserved {
+      background: linear-gradient(
+        155deg,
+        rgba(48, 172, 82, 0.80) 0%,
+        rgba(22, 122, 52, 0.70) 100%
+      );
+      border: 1px solid rgba(168, 248, 190, 0.66);
+      box-shadow:
+        inset 0 1.5px 1px rgba(220, 255, 230, 0.58),
+        inset 0 -1px 1px rgba(10, 60, 24, 0.35),
+        0 8px 22px rgba(14, 92, 36, 0.34);
+    }
+    .unit-cell--reserved .unit-code {
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(8, 52, 20, 0.45);
+    }
+
+    /* Per-Column Specs Glass Panel */
+    .specs-panel {
+      margin-top: 16px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.19) 0%,
+        rgba(255, 255, 255, 0.06) 50%,
+        rgba(255, 255, 255, 0.13) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.54),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+        0 14px 36px rgba(3, 8, 22, 0.36);
+      backdrop-filter: blur(26px) saturate(185%) brightness(1.06);
+      -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.06);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: var(--rail-w) repeat(var(--cols), minmax(0, 1fr));
+    }
+
+    .specs-row {
+      display: contents;
+    }
+
+    .specs-row:not(:last-child) > div {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .spec-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 17px 6px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.09);
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .spec-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 17px 5px;
+      font-size: var(--spec-font-size);
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+      text-shadow: 0 1px 4px rgba(4, 10, 24, 0.35);
+    }
+
+    .spec-cell:not(:last-child) {
+      border-left: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .spec-cell--price {
+      font-weight: 700;
+      font-size: var(--price-font-size);
+    }
+
+    .price-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .sar-icon {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+      opacity: 0.95;
+      transform: translateY(-0.5px);
+    }
+
+    .num {
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1px;
+    }
+
+    .area-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+      font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+    }
+
+    .unit-suffix {
+      font-size: 0.92em;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .rooms-val {
+      white-space: nowrap;
+    }
+
+    /* Annexes Liquid Glass Card */
+    .annex-card {
+      width: 88%;
+      border-radius: 30px;
+      padding: 18px;
+      background: linear-gradient(
+        155deg,
+        rgba(14, 24, 48, 0.32) 0%,
+        rgba(10, 18, 36, 0.46) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.10),
+        0 24px 56px rgba(3, 8, 20, 0.48);
+    }
+
+    .annex-panel {
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.19) 0%,
+        rgba(255, 255, 255, 0.06) 50%,
+        rgba(255, 255, 255, 0.13) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.54),
+        0 12px 32px rgba(3, 8, 20, 0.32);
+      backdrop-filter: blur(26px) saturate(185%) brightness(1.06);
+      -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.06);
+    }
+
+    .annex-grid {
+      display: grid;
+      grid-template-columns: 126px repeat(var(--annex-cols), minmax(0, 1fr));
+    }
+
+    .annex-row {
+      display: contents;
+    }
+
+    .annex-row:not(:last-child) > div {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .annex-head-corner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.13);
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+    }
+
+    .annex-head-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+      text-align: center;
+      text-shadow: 0 1px 4px rgba(4, 10, 24, 0.4);
+    }
+
+    .annex-head-cell:not(:last-child) {
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .annex-panel .spec-label {
+      font-size: 17px;
+      padding: 16px 8px;
+    }
+
+    .annex-panel .spec-cell {
+      font-size: 20px;
+      padding: 16px 10px;
+    }
+
+    .annex-panel .spec-cell--price {
+      font-size: 21px;
+    }
+
+    /* Legend Dock */
+    .legend-dock {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 38px;
+      padding: 16px 44px;
+      border-radius: 999px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.20) 0%,
+        rgba(255, 255, 255, 0.08) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+        0 18px 42px rgba(3, 8, 22, 0.46);
+      backdrop-filter: blur(26px) saturate(185%) brightness(1.06);
+      -webkit-backdrop-filter: blur(26px) saturate(185%) brightness(1.06);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .legend-swatch {
+      width: 24px;
+      height: 44px;
+      border-radius: 9px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .legend-swatch::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 50%);
+    }
+
+    .legend-swatch--sold {
+      background: linear-gradient(155deg, rgba(236, 48, 44, 0.90) 0%, rgba(182, 18, 22, 0.80) 100%);
+      border: 1px solid rgba(255, 165, 165, 0.72);
+      box-shadow: inset 0 1px 1px rgba(255,215,215,0.6), 0 4px 12px rgba(180,20,24,0.4);
+    }
+
+    .legend-swatch--reserved {
+      background: linear-gradient(155deg, rgba(48, 172, 82, 0.90) 0%, rgba(22, 122, 52, 0.80) 100%);
+      border: 1px solid rgba(168, 248, 190, 0.72);
+      box-shadow: inset 0 1px 1px rgba(215,255,225,0.6), 0 4px 12px rgba(20,120,46,0.4);
+    }
+
+    .legend-swatch--available {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 243, 255, 0.76) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,1), 0 4px 12px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <img class="bg-photo" src="assets/building_dusk.png" alt="" />
+    <div class="bg-overlay"></div>
+
+    <div class="content">
+      <header class="header">
+        <img class="logo-img" src="assets/logo_reversed.svg" alt="Logo" />
+        <div class="title-pill">
+          <h1>تحديثات الحجوزات المشروع ١</h1>
+        </div>
+      </header>
+
+      <section class="main-tray" aria-label="جدول الوحدات">
+        <div class="matrix-grid">
+          <div class="rail-corner"><span>الدور</span></div>
+          <div class="section-pill  section-pill--narrow" style="grid-column: 2 / span 1;">
+        <span>ملحق شمالي غربي</span>
+      </div>
+          <div class="section-pill  " style="grid-column: 3 / span 3;">
+        <span>ملحق جنوبي غربي</span>
+      </div>
+          <div class="section-pill  " style="grid-column: 6 / span 3;">
+        <span>ملحق جنوبي شرقي</span>
+      </div>
+          <div class="row-rail-badge"><span>D</span></div>
+          <div class="unit-cell unit-cell--sold" data-unit="D1" title="D1 - مباع">
+            <span class="unit-code">D1</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="D2" title="D2 - متاح">
+            <span class="unit-code">D2</span>
+          </div>
+          <div class="unit-cell unit-cell--sold" data-unit="D3" title="D3 - مباع">
+            <span class="unit-code">D3</span>
+          </div>
+          <div class="unit-cell unit-cell--sold" data-unit="D4" title="D4 - مباع">
+            <span class="unit-code">D4</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="D5" title="D5 - متاح">
+            <span class="unit-code">D5</span>
+          </div>
+          <div class="unit-cell unit-cell--sold" data-unit="D6" title="D6 - مباع">
+            <span class="unit-code">D6</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="D7" title="D7 - متاح">
+            <span class="unit-code">D7</span>
+          </div>
+          <div class="row-rail-badge"><span>C</span></div>
+          <div class="unit-cell unit-cell--sold" data-unit="C1" title="C1 - مباع">
+            <span class="unit-code">C1</span>
+          </div>
+          <div class="unit-cell unit-cell--reserved" data-unit="C2" title="C2 - محجوز">
+            <span class="unit-code">C2</span>
+          </div>
+          <div class="unit-cell unit-cell--sold" data-unit="C3" title="C3 - مباع">
+            <span class="unit-code">C3</span>
+          </div>
+          <div class="unit-cell unit-cell--sold" data-unit="C4" title="C4 - مباع">
+            <span class="unit-code">C4</span>
+          </div>
+          <div class="unit-cell unit-cell--reserved" data-unit="C5" title="C5 - محجوز">
+            <span class="unit-code">C5</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="C6" title="C6 - متاح">
+            <span class="unit-code">C6</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="C7" title="C7 - متاح">
+            <span class="unit-code">C7</span>
+          </div>
+          <div class="row-rail-badge"><span>B</span></div>
+          <div class="unit-cell unit-cell--sold" data-unit="B1" title="B1 - مباع">
+            <span class="unit-code">B1</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="B2" title="B2 - متاح">
+            <span class="unit-code">B2</span>
+          </div>
+          <div class="unit-cell unit-cell--reserved" data-unit="B3" title="B3 - محجوز">
+            <span class="unit-code">B3</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="B4" title="B4 - متاح">
+            <span class="unit-code">B4</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="B5" title="B5 - متاح">
+            <span class="unit-code">B5</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="B6" title="B6 - متاح">
+            <span class="unit-code">B6</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="B7" title="B7 - متاح">
+            <span class="unit-code">B7</span>
+          </div>
+          <div class="row-rail-badge"><span>A</span></div>
+          <div class="unit-cell unit-cell--sold" data-unit="A1" title="A1 - مباع">
+            <span class="unit-code">A1</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="A2" title="A2 - متاح">
+            <span class="unit-code">A2</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="A3" title="A3 - متاح">
+            <span class="unit-code">A3</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="A4" title="A4 - متاح">
+            <span class="unit-code">A4</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="A5" title="A5 - متاح">
+            <span class="unit-code">A5</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="A6" title="A6 - متاح">
+            <span class="unit-code">A6</span>
+          </div>
+          <div class="unit-cell unit-cell--available" data-unit="A7" title="A7 - متاح">
+            <span class="unit-code">A7</span>
+          </div>
+        </div>
+
+        <div class="specs-panel">
+          <div class="specs-grid">
+            <div class="specs-row">
+              <div class="spec-label">السعر</div>
+              <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">249,000</span></span>
+      </div>
+            <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">399,000</span></span>
+      </div>
+            <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">289,000</span></span>
+      </div>
+            <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">379,000</span></span>
+      </div>
+            <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">269,000</span></span>
+      </div>
+            <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">269,000</span></span>
+      </div>
+            <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">269,000</span></span>
+      </div>
+            </div>
+            <div class="specs-row">
+              <div class="spec-label">المساحة</div>
+              <div class="spec-cell">
+        <span class="area-wrap"><span class="num">63</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            <div class="spec-cell">
+        <span class="area-wrap"><span class="num">100</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            <div class="spec-cell">
+        <span class="area-wrap"><span class="num">67</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            <div class="spec-cell">
+        <span class="area-wrap"><span class="num">93</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            <div class="spec-cell">
+        <span class="area-wrap"><span class="num">70</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            <div class="spec-cell">
+        <span class="area-wrap"><span class="num">70</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            <div class="spec-cell">
+        <span class="area-wrap"><span class="num">70</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            </div>
+            <div class="specs-row">
+              <div class="spec-label">عدد الغرف</div>
+              <div class="spec-cell">
+        <span class="rooms-val">غرفتين</span>
+      </div>
+            <div class="spec-cell">
+        <span class="rooms-val">3 غرف</span>
+      </div>
+            <div class="spec-cell">
+        <span class="rooms-val">غرفتين</span>
+      </div>
+            <div class="spec-cell">
+        <span class="rooms-val">3 غرف</span>
+      </div>
+            <div class="spec-cell">
+        <span class="rooms-val">غرفتين</span>
+      </div>
+            <div class="spec-cell">
+        <span class="rooms-val">غرفتين</span>
+      </div>
+            <div class="spec-cell">
+        <span class="rooms-val">غرفتين</span>
+      </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="annex-card" aria-label="الملاحق">
+        <div class="annex-panel">
+          <div class="annex-grid">
+            <div class="annex-row">
+              <div class="annex-head-corner">تفاصيل الملاحق</div>
+              <div class="annex-head-cell"><span>ملحق شمالي غربي</span></div>
+            <div class="annex-head-cell"><span>ملحق جنوبي غربي</span></div>
+            <div class="annex-head-cell"><span>ملحق جنوبي شرقي</span></div>
+            </div>
+            <div class="annex-row">
+              <div class="spec-label">السعر</div>
+              <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">599,000</span></span>
+      </div>
+            <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">579,000</span></span>
+      </div>
+            <div class="spec-cell spec-cell--price">
+        <span class="price-wrap" dir="ltr">
+
+<svg class="sar-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124.14 1256.39" width="0.95em" height="1.06em" fill="currentColor" role="img" aria-label="Saudi Riyal">
+  
+  <path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+  <path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+</svg>
+
+<span class="num">589,000</span></span>
+      </div>
+            </div>
+            <div class="annex-row">
+              <div class="spec-label">المساحة</div>
+              <div class="spec-cell">
+        <span class="area-wrap"><span class="num">132</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            <div class="spec-cell">
+        <span class="area-wrap"><span class="num">113</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            <div class="spec-cell">
+        <span class="area-wrap"><span class="num">108</span> <span class="unit-suffix">م²</span></span>
+      </div>
+            </div>
+            <div class="annex-row">
+              <div class="spec-label">عدد الغرف</div>
+              <div class="spec-cell">
+        <span class="rooms-val">3 غرف</span>
+      </div>
+            <div class="spec-cell">
+        <span class="rooms-val">3 غرف</span>
+      </div>
+            <div class="spec-cell">
+        <span class="rooms-val">3 غرف</span>
+      </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="legend-dock" aria-label="دليل الألوان">
+        <div class="legend-item">
+          <span class="legend-swatch legend-swatch--sold"></span>
+          <span>مباع</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch legend-swatch--reserved"></span>
+          <span>محجوز</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch legend-swatch--available"></span>
+          <span>متاح</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
