@@ -561,8 +561,9 @@
     .unit-cell--reserved .split-half-text { color: #ffffff; text-shadow: 0 1px 4px rgba(80, 40, 0, 0.45); }
 
     .specs-card {
-      width: 100%; margin-top: 28px; margin-bottom: 8px; padding: 0;
-      border-radius: 28px;
+      /* Match .main-tray horizontal inset so شقة columns align under units */
+      width: 100%; margin-top: 28px; margin-bottom: 8px; padding: 0 18px;
+      box-sizing: border-box; border-radius: 28px;
     }
     .specs-panel {
       margin-top: 0; border-radius: 24px; overflow: hidden;
@@ -769,9 +770,17 @@
     .free-row-body {
       display: flex; align-items: stretch; gap: 9px; min-width: 0; width: 100%;
     }
+    .free-units-body {
+      display: grid;
+      grid-template-columns: repeat(var(--free-unit-cols, 1), minmax(0, 1fr));
+      gap: 9px;
+      align-items: stretch;
+      min-width: 0;
+      width: 100%;
+    }
     .free-units-body .unit-cell,
     .free-units-body .unit-slot-split {
-      flex: 1; min-width: 0; width: auto;
+      min-width: 0; width: auto;
     }
     .unit-cell .unit-code--wrap {
       white-space: normal; line-height: 1.15; word-break: break-word; overflow-wrap: anywhere;
@@ -786,7 +795,8 @@
       border-color: rgba(56, 189, 248, 0.7); background: rgba(56, 189, 248, 0.12); color: #fff;
     }
     .specs-grid--free {
-      grid-template-columns: var(--specs-rail-w, 120px) repeat(var(--specs-cols, 1), minmax(0, 1fr)) !important;
+      grid-template-columns: var(--specs-rail-w, var(--rail-w, 96px)) repeat(var(--specs-cols, 1), minmax(0, 1fr)) !important;
+      gap: 0 9px;
     }
     .specs-head-corner {
       display: flex; align-items: center; justify-content: center; padding: 14px 8px;
@@ -1497,7 +1507,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
       sarSvgInline: "<svg class=\"sar-icon\" viewBox=\"0 0 1124.14 1256.39\" width=\"0.95em\" height=\"1.06em\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z\"/><path d=\"M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z\"/></svg>",
       sarPaths: ["M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z", "M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"]
     };
-    const DEFAULT_SAMPLE_DATA = {"version":4,"building":"ياقوت 111","titlePrefix":"تحديثات حجوزات","backgroundPreset":"dusk","background":"","logoPreset":"default","logo":"","alignToColumns":false,"specsShowHeaders":true,"specsCornerLabel":"المواصفات","sections":[],"specsColumns":[{"id":"sc_slot_1","colNum":1,"label":"وحدة 1","price":0,"area":0,"rooms":"","extras":{}},{"id":"sc_slot_2","colNum":2,"label":"وحدة 2","price":0,"area":0,"rooms":"","extras":{}},{"id":"sc_slot_3","colNum":3,"label":"وحدة 3","price":0,"area":0,"rooms":"","extras":{}},{"id":"sc_slot_4","colNum":4,"label":"وحدة 4","price":0,"area":0,"rooms":"","extras":{}},{"id":"sc_slot_5","colNum":5,"label":"وحدة 5","price":0,"area":0,"rooms":"","extras":{}},{"id":"sc_slot_6","colNum":6,"label":"وحدة 6","price":0,"area":0,"rooms":"","extras":{}}],"floors":[{"id":"fl_1","name":"دور 1","prefix":"","units":[{"id":"u_1","col":1,"code":"وحدة 1","status":"available","split":null,"override":null},{"id":"u_2","col":2,"code":"وحدة 2","status":"available","split":null,"override":null},{"id":"u_3","col":3,"code":"وحدة 3","status":"available","split":null,"override":null},{"id":"u_4","col":4,"code":"وحدة 4","status":"available","split":null,"override":null},{"id":"u_5","col":5,"code":"وحدة 5","status":"available","split":null,"override":null},{"id":"u_6","col":6,"code":"وحدة 6","status":"available","split":null,"override":null}]},{"id":"fl_2","name":"دور 2","prefix":"","units":[{"id":"u_7","col":1,"code":"وحدة 7","status":"available","split":null,"override":null},{"id":"u_8","col":2,"code":"وحدة 8","status":"available","split":null,"override":null},{"id":"u_9","col":3,"code":"وحدة 9","status":"sold","split":null,"override":null},{"id":"u_10","col":4,"code":"وحدة 10","status":"available","split":null,"override":null},{"id":"u_11","col":5,"code":"وحدة 11","status":"available","split":null,"override":null},{"id":"u_12","col":6,"code":"وحدة 12","status":"available","split":null,"override":null}]},{"id":"fl_3","name":"دور 3","prefix":"","units":[{"id":"u_13","col":1,"code":"وحدة 13","status":"available","split":null,"override":null},{"id":"u_14","col":2,"code":"وحدة 14","status":"available","split":null,"override":null},{"id":"u_15","col":3,"code":"وحدة 15","status":"reserved","split":null,"override":null},{"id":"u_16","col":4,"code":"وحدة 16","status":"reserved","split":null,"override":null},{"id":"u_17","col":5,"code":"وحدة 17","status":"available","split":null,"override":null},{"id":"u_18","col":6,"code":"وحدة 18","status":"sold","split":null,"override":null}]},{"id":"fl_4","name":"دور 4","prefix":"","units":[{"id":"u_19","col":1,"code":"وحدة 19","status":"available","split":null,"override":null},{"id":"u_20","col":2,"code":"وحدة 20","status":"available","split":null,"override":null},{"id":"u_21","col":3,"code":"وحدة 21","status":"reserved","split":null,"override":null},{"id":"u_22","col":4,"code":"وحدة 22","status":"sold","split":null,"override":null},{"id":"u_23","col":5,"code":"وحدة 23","status":"reserved","split":null,"override":null},{"id":"u_24","col":6,"code":"وحدة 24","status":"reserved","split":null,"override":null}]},{"id":"fl_5","name":"دور 5","prefix":"","units":[{"id":"u_25","col":1,"code":"ملحق 25","status":"available","split":null,"override":null},{"id":"u_26","col":2,"code":"ملحق 26","status":"available","split":null,"override":null}]}],"annexesTitle":"تفاصيل الملاحق","annexLevelName":"دور الملاحق","annexDisplay":"none","annexes":[],"specRows":[{"id":"price","key":"price","label":"السعر","type":"price"},{"id":"area","key":"area","label":"المساحة","type":"area"},{"id":"rooms","key":"rooms","label":"عدد الغرف","type":"text"}],"visibility":{"logo":true,"title":true,"floorRail":true,"floorHeader":false,"sections":false,"unitGrid":true,"columnSpecs":true,"annexTable":false,"annexGridRow":false,"legend":true},"labels":{"price":"السعر","area":"المساحة","rooms":"عدد الغرف","areaUnit":"م²","sold":"مباع","reserved":"محجوز","available":"متاح","floorHeader":"الدور"}};
+    const DEFAULT_SAMPLE_DATA = {"version":4,"building":"111","titlePrefix":"تحديثات حجوزات مشروع ياقوت -","backgroundPreset":"dusk","background":"","logoPreset":"default","logo":"","alignToColumns":false,"specsShowHeaders":true,"specsCornerLabel":"المواصفات","sections":[],"specsColumns":[{"id":"sc_slot_1","colNum":1,"label":"شقة 1","price":790000,"area":281,"rooms":"5","extras":{}},{"id":"sc_slot_2","colNum":2,"label":"شقة 2","price":770000,"area":281,"rooms":"5","extras":{}},{"id":"sc_slot_3","colNum":3,"label":"شقة 3","price":369000,"area":97,"rooms":"3","extras":{}},{"id":"sc_slot_4","colNum":4,"label":"شقة 4","price":199000,"area":42,"rooms":"1","extras":{}},{"id":"sc_slot_5","colNum":5,"label":"شقة 5","price":470000,"area":135,"rooms":"4","extras":{}},{"id":"sc_slot_6","colNum":6,"label":"شقة 6","price":369000,"area":97,"rooms":"3","extras":{}}],"floors":[{"id":"fl_1","name":"الدور - 1","prefix":"","units":[{"id":"u_1","col":1,"code":"شقة 1","status":"available","split":null,"override":{"price":790000,"area":281,"rooms":"5"}},{"id":"u_2","col":2,"code":"شقة 2","status":"available","split":null,"override":{"price":770000,"area":281,"rooms":"5"}},{"id":"u_3","col":3,"code":"شقة 3","status":"available","split":null,"override":{"price":369000,"area":97,"rooms":"3"}},{"id":"u_4","col":4,"code":"شقة 4","status":"available","split":null,"override":{"price":199000,"area":42,"rooms":"1"}},{"id":"u_5","col":5,"code":"شقة 5","status":"available","split":null,"override":{"price":470000,"area":135,"rooms":"4"}},{"id":"u_6","col":6,"code":"شقة 6","status":"available","split":null,"override":{"price":369000,"area":97,"rooms":"3"}}]},{"id":"fl_2","name":"الدور - 2","prefix":"","units":[{"id":"u_7","col":1,"code":"شقة 7","status":"available","split":null,"override":{"price":790000,"area":281,"rooms":"5"}},{"id":"u_8","col":2,"code":"شقة 8","status":"available","split":null,"override":{"price":770000,"area":281,"rooms":"5"}},{"id":"u_9","col":3,"code":"شقة 9","status":"sold","split":null,"override":{"price":369000,"area":97,"rooms":"3"}},{"id":"u_10","col":4,"code":"شقة 10","status":"available","split":null,"override":{"price":199000,"area":42,"rooms":"1"}},{"id":"u_11","col":5,"code":"شقة 11","status":"available","split":null,"override":{"price":470000,"area":135,"rooms":"4"}},{"id":"u_12","col":6,"code":"شقة 12","status":"available","split":null,"override":{"price":369000,"area":97,"rooms":"3"}}]},{"id":"fl_3","name":"الدور - 3","prefix":"","units":[{"id":"u_13","col":1,"code":"شقة 13","status":"available","split":null,"override":{"price":790000,"area":281,"rooms":"5"}},{"id":"u_14","col":2,"code":"شقة 14","status":"available","split":null,"override":{"price":770000,"area":281,"rooms":"5"}},{"id":"u_15","col":3,"code":"شقة 15","status":"reserved","split":null,"override":{"price":369000,"area":97,"rooms":"3"}},{"id":"u_16","col":4,"code":"شقة 16","status":"reserved","split":null,"override":{"price":199000,"area":42,"rooms":"1"}},{"id":"u_17","col":5,"code":"شقة 17","status":"available","split":null,"override":{"price":470000,"area":135,"rooms":"4"}},{"id":"u_18","col":6,"code":"شقة 18","status":"sold","split":null,"override":{"price":369000,"area":97,"rooms":"3"}}]},{"id":"fl_4","name":"الدور - 4","prefix":"","units":[{"id":"u_19","col":1,"code":"شقة 19","status":"available","split":null,"override":{"price":790000,"area":281,"rooms":"5"}},{"id":"u_20","col":2,"code":"شقة 20","status":"available","split":null,"override":{"price":770000,"area":281,"rooms":"5"}},{"id":"u_21","col":3,"code":"شقة 21","status":"reserved","split":null,"override":{"price":369000,"area":97,"rooms":"3"}},{"id":"u_22","col":4,"code":"شقة 22","status":"sold","split":null,"override":{"price":199000,"area":42,"rooms":"1"}},{"id":"u_23","col":5,"code":"شقة 23","status":"reserved","split":null,"override":{"price":470000,"area":135,"rooms":"4"}},{"id":"u_24","col":6,"code":"شقة 24","status":"reserved","split":null,"override":{"price":369000,"area":97,"rooms":"3"}}]},{"id":"fl_5","name":"الدور - 5","prefix":"","units":[{"id":"u_25","col":1,"code":"ملحق 25","status":"available","split":null,"override":{"price":790000,"area":281,"rooms":"5"}},{"id":"u_26","col":2,"code":"ملحق 26","status":"available","split":null,"override":{"price":770000,"area":281,"rooms":"5"}}]}],"annexesTitle":"تفاصيل الملاحق","annexLevelName":"دور الملاحق","annexDisplay":"none","annexes":[],"specRows":[{"id":"price","key":"price","label":"السعر","type":"price"},{"id":"area","key":"area","label":"المساحة","type":"area"},{"id":"rooms","key":"rooms","label":"عدد الغرف","type":"text"}],"visibility":{"logo":true,"title":true,"floorRail":true,"floorHeader":false,"sections":false,"unitGrid":true,"columnSpecs":true,"annexTable":false,"annexGridRow":false,"legend":true},"labels":{"price":"السعر","area":"المساحة","rooms":"عدد الغرف","areaUnit":"م²","sold":"مباع","reserved":"محجوز","available":"متاح","floorHeader":"الدور"}};
 
     
 const STORAGE_KEY = 'althiqa_booking_table_v2';
@@ -1977,7 +1987,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         next.push({
           id: prev.id || genId('sc'),
           colNum: i + 1,
-          label: (labelUnit && labelUnit.code) ? String(labelUnit.code) : (prev.label || `شقة ${i + 1}`),
+          label: prev.label || `شقة ${i + 1}`,
           price: ov.price != null && ov.price !== '' ? Number(ov.price) || 0 : (Number(prev.price) || 0),
           area: ov.area != null && ov.area !== '' ? Number(ov.area) || 0 : (Number(prev.area) || 0),
           rooms: ov.rooms != null && ov.rooms !== '' ? String(ov.rooms) : (prev.rooms || ''),
@@ -2196,6 +2206,8 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         matrix.className = 'free-grid';
         matrix.style.gridTemplateColumns = '';
         matrix.style.setProperty('--grid-rail-cols', showFloorRail ? 'var(--rail-w, 96px) minmax(0, 1fr)' : 'minmax(0, 1fr)');
+        const freeMaxCols = Math.max(1, ...floors.map(f => (f.units || []).length), specsCols.length || 0);
+        matrix.style.setProperty('--free-align-cols', String(freeMaxCols));
 
         if (showSecs) {
           const sumPct = drawableSectionsDom.reduce((s, x) => s + (Number(x.widthPct) || 25), 0);
@@ -2233,9 +2245,11 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
                 unitsHtml += renderAlignedOrFreeUnitHtml(u, `--unit-font-size:${fontCss};`, tight);
               });
             }
+            // Same column count as specs when floor is full; fewer units span their own equal columns.
+            const colCountForRow = n > 0 ? n : 1;
             matrixHtml += `<div class="free-row free-floor-row">
               ${showFloorRail ? `<div class="row-rail-badge" data-edit-floor="${escapeHtml(fl.id)}" title="انقر لتعديل اسم الدور"><span>${escapeHtml(fl.name)}</span></div>` : ''}
-              <div class="free-row-body free-units-body">${unitsHtml}</div>
+              <div class="free-row-body free-units-body" style="--free-unit-cols:${colCountForRow};">${unitsHtml}</div>
             </div>`;
           });
         }
@@ -2290,9 +2304,13 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         specsPanel.style.display = '';
         specsCard.style.marginTop = showTray ? '28px' : '0px';
         specsGrid.className = 'specs-grid specs-grid--free';
-        const sRailPx = (state.alignToColumns && showFloorRail) ? railCfg.railW : Math.max(railCfg.railW, 118);
-        specsGrid.style.setProperty('--specs-rail-w', sRailPx + 'px');
+        // Keep specs rail identical to floor rail so شقة columns line up under units.
+        const sRailPx = showFloorRail ? railCfg.railW : 0;
+        specsGrid.style.setProperty('--specs-rail-w', (sRailPx || 0) + 'px');
         specsGrid.style.setProperty('--specs-cols', specsCols.length);
+        if (!showFloorRail) {
+          specsGrid.style.gridTemplateColumns = `repeat(${Math.max(1, specsCols.length)}, minmax(0, 1fr))`;
+        }
 
         let specsHtml = '';
         if (state.specsShowHeaders) {
@@ -2493,12 +2511,12 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       if (base && base.length <= 3 && !/\s/.test(base)) {
         return `${base}${index1Based}`;
       }
-      return `وحدة ${index1Based}`;
+      return `شقة ${index1Based}`;
     }
 
     function isAutoUnitCode(code, fl) {
       const c = String(code || '').trim();
-      if (/^وحدة\s*\d+$/.test(c)) return true;
+      if (/^(وحدة|شقة)\s*\d+$/.test(c)) return true;
       const base = String((fl && (fl.prefix || fl.name)) || '').trim();
       if (base && base.length <= 3 && !/\s/.test(base) && new RegExp('^' + base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\d+$').test(c)) {
         return true;
@@ -2666,7 +2684,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         renderAll();
         showToast(`تمت إضافة الدور "${nextName}"`);
       } else {
-        const nextName = `دور ${idx + 1}`;
+        const nextName = `الدور - ${idx + 1}`;
         const newFl = {
           id: genId('fl'),
           name: nextName,
@@ -4637,11 +4655,14 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           shadowBlur: S(16), shadowY: S(6), specularSheen: false, blurClip: false
         });
 
-        const sRailW = (state.alignToColumns && showFloorRail) ? railW : Math.max(railW, S(118));
-        const sPadX = (state.alignToColumns && showFloorRail) ? 0 : S(10);
+        // Match unit-grid geometry: same rail width, no extra side pad mismatch.
+        const sRailW = showFloorRail ? railW : 0;
+        const sPadX = 0;
         const sInnerW = specsW - sPadX * 2;
         const sColsCount = specsCols.length;
-        const sColW = (sInnerW - sRailW - gapX - gapX * (sColsCount - 1)) / sColsCount;
+        const sColW = sColsCount > 0
+          ? (sInnerW - sRailW - (showFloorRail ? gapX : 0) - gapX * (sColsCount - 1)) / sColsCount
+          : 0;
         const sRailX = specsX + sPadX + sInnerW - sRailW;
         const sLeft = specsX + sPadX;
 
