@@ -1059,7 +1059,8 @@
     .poster-canvas.no-glass, .poster-canvas.no-glass * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
     /* ---- Annex tab ---- */
-    .sidebar-tabs { grid-template-columns: repeat(4, 1fr); }
+    .sidebar-tabs { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .sidebar-tabs .tab-btn { padding-inline: 2px; font-size: 12.5px; }
     .tab-count {
       display: inline-flex; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; align-items: center; justify-content: center;
       background: rgba(56,189,248,0.25); color: #e0f2fe; font-size: 10.5px; font-family: 'IBM Plex Sans Arabic', sans-serif; vertical-align: middle;
@@ -1088,6 +1089,100 @@
     }
     .ax-empty p { margin: 0; font-size: 14px; font-weight: 800; color: #e2e8f0; }
     .ax-empty span { font-size: 12px; color: #94a3b8; line-height: 1.6; margin-bottom: 6px; }
+
+    /* ---- Advanced tab ---- */
+    .adv-opts { display: grid; gap: 5px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); margin-bottom: 4px; }
+    .adv-opt {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 40px;
+      padding: 8px 4px; border-radius: 9px; border: 1px solid transparent; background: transparent;
+      color: #94a3b8; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; transition: background .12s, color .12s;
+    }
+    .adv-opt:hover { background: rgba(255,255,255,0.06); color: #e2e8f0; }
+    .adv-opt.active { background: rgba(56,189,248,0.18); border-color: rgba(56,189,248,0.6); color: #fff; }
+    .pv-row { display: flex; gap: 3px; }
+    .pv-cap { display: block; width: 20px; height: 13px; border-radius: 5px; }
+    .pv-cap.pv-a { --c: #22c55e; } .pv-cap.pv-s { --c: #ef4444; }
+    .pv-glass { background: linear-gradient(155deg, color-mix(in srgb, var(--c) 70%, white) 0%, var(--c) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.55); border: 1px solid color-mix(in srgb, var(--c) 50%, white); }
+    .pv-solid { background: var(--c); }
+    .pv-soft { background: color-mix(in srgb, var(--c) 32%, transparent); border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); }
+    .pv-outline { background: transparent; border: 2px solid var(--c); }
+    .pv-cap.sh-rounded { width: 30px; height: 16px; border-radius: 6px; }
+    .pv-cap.sh-pill { width: 30px; height: 16px; border-radius: 999px; }
+    .pv-cap.sh-square { width: 30px; height: 16px; border-radius: 2px; }
+    .pv-tbl { display: grid; width: 34px; border-radius: 4px; overflow: hidden; }
+    .pv-tbl i { display: block; height: 5px; }
+    .pv-tbl.t-glass { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4); } .pv-tbl.t-glass i + i { border-top: 1px solid rgba(255,255,255,.3); }
+    .pv-tbl.t-solid { background: #0b1326; border: 1px solid rgba(255,255,255,.25); } .pv-tbl.t-solid i + i { border-top: 1px solid rgba(255,255,255,.18); }
+    .pv-tbl.t-zebra { border: 1px solid rgba(255,255,255,.3); } .pv-tbl.t-zebra i:nth-child(odd) { background: rgba(255,255,255,.28); } .pv-tbl.t-zebra i:nth-child(even) { background: rgba(255,255,255,.08); }
+    .pv-tbl.t-lines i { border-bottom: 1px solid rgba(255,255,255,.5); }
+    .pv-den { display: flex; flex-direction: column; gap: 2px; width: 30px; }
+    .pv-den i { display: block; height: var(--h); border-radius: 2px; background: rgba(255,255,255,.28); }
+    .pv-ico { font-size: 18px; line-height: 1; color: #7dd3fc; }
+    .hist-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .hist-btn { justify-content: center; gap: 6px; }
+    .hist-btn:not(:disabled):first-child { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.55); color: #fff; }
+    .hist-list { display: flex; flex-direction: column; gap: 3px; max-height: 260px; overflow-y: auto; padding: 2px; }
+    .hist-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: start;
+      padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03);
+      color: #cbd5e1; font-family: inherit; font-size: 12.5px; font-weight: 700;
+    }
+    button.hist-item { cursor: pointer; }
+    button.hist-item:hover { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.45); color: #fff; }
+    .hist-item small { color: #64748b; font-weight: 700; font-size: 11px; white-space: nowrap; }
+    .hist-now { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.4); color: #bbf7d0; }
+    .hist-future { opacity: .5; text-decoration: line-through; }
+    .hist-empty { padding: 10px; text-align: center; color: #64748b; font-size: 12px; font-weight: 700; }
+
+    /* ---- Poster: capsule styles (per-element colors still win via .ck-bg) ---- */
+    .poster-canvas { --st-available: #22c55e; --st-reserved: #f59e0b; --st-sold: #ef4444; }
+    .poster-canvas .unit-cell--available, .poster-canvas .annex-head-cell--available { --stc: var(--st-available); }
+    .poster-canvas .unit-cell--reserved, .poster-canvas .annex-head-cell--reserved { --stc: var(--st-reserved); }
+    .poster-canvas .unit-cell--sold, .poster-canvas .annex-head-cell--sold { --stc: var(--st-sold); }
+    .poster-canvas.cap-solid [class*="unit-cell--"]:not(.ck-bg), .poster-canvas.cap-solid [class*="annex-head-cell--"]:not(.ck-bg) {
+      background: var(--stc) !important; border-color: color-mix(in srgb, var(--stc) 70%, black) !important;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28) !important;
+    }
+    .poster-canvas.cap-soft [class*="unit-cell--"]:not(.ck-bg), .poster-canvas.cap-soft [class*="annex-head-cell--"]:not(.ck-bg) {
+      background: color-mix(in srgb, var(--stc) 34%, rgba(10,18,36,0.35)) !important; border: 1.5px solid color-mix(in srgb, var(--stc) 80%, white) !important;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18) !important;
+    }
+    .poster-canvas.cap-outline [class*="unit-cell--"]:not(.ck-bg), .poster-canvas.cap-outline [class*="annex-head-cell--"]:not(.ck-bg) {
+      background: rgba(8,14,30,0.42) !important; border: 3px solid var(--stc) !important; box-shadow: none !important;
+    }
+    .poster-canvas.cap-solid [class*="unit-cell--"]::after, .poster-canvas.cap-soft [class*="unit-cell--"]::after, .poster-canvas.cap-outline [class*="unit-cell--"]::after { display: none; }
+    .poster-canvas.cap-outline .legend-swatch, .poster-canvas.cap-soft .legend-swatch { box-shadow: none !important; }
+    .poster-canvas.shape-pill .unit-cell, .poster-canvas.shape-pill .split-half, .poster-canvas.shape-pill .annex-capsule,
+    .poster-canvas.shape-pill .row-rail-badge, .poster-canvas.shape-pill .unit-empty-slot { border-radius: 999px !important; }
+    .poster-canvas.shape-square .unit-cell, .poster-canvas.shape-square .split-half, .poster-canvas.shape-square .annex-capsule,
+    .poster-canvas.shape-square .row-rail-badge, .poster-canvas.shape-square .unit-empty-slot { border-radius: 5px !important; }
+    .poster-canvas.shape-square .legend-swatch { border-radius: 3px; }
+    .poster-canvas.shape-pill .legend-swatch { border-radius: 999px; }
+
+    /* ---- Poster: table styles ---- */
+    .poster-canvas.tbl-solid .specs-panel:not(.ck-bg), .poster-canvas.tbl-solid .annex-panel:not(.ck-bg) {
+      background: rgba(9,16,34,0.88) !important; border-color: rgba(255,255,255,0.22) !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    .poster-canvas.tbl-zebra .specs-row:nth-child(even) > div:not(.ck-bg), .poster-canvas.tbl-zebra .annex-row:nth-child(even) > div:not(.ck-bg):not([class*="annex-head-cell--"]) { background: rgba(255,255,255,0.15); }
+    .poster-canvas.tbl-zebra .specs-row:nth-child(odd) > div:not(.ck-bg):not(.specs-head-cell):not(.specs-head-corner), .poster-canvas.tbl-zebra .annex-row:nth-child(odd) > div:not(.ck-bg):not([class*="annex-head-cell--"]) { background: rgba(4,10,24,0.2); }
+    .poster-canvas.tbl-zebra .specs-row > div, .poster-canvas.tbl-zebra .annex-row > div { border-bottom-color: transparent !important; }
+    .poster-canvas.tbl-lines .specs-panel:not(.ck-bg), .poster-canvas.tbl-lines .annex-panel:not(.ck-bg) {
+      background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0 !important;
+    }
+    .poster-canvas.tbl-lines .spec-label:not(.ck-bg), .poster-canvas.tbl-lines .specs-head-corner:not(.ck-bg), .poster-canvas.tbl-lines .specs-head-cell:not(.ck-bg),
+    .poster-canvas.tbl-lines .annex-head-corner:not(.ck-bg) { background: transparent !important; }
+    .poster-canvas.tbl-lines .specs-row > div, .poster-canvas.tbl-lines .annex-row > div { border-bottom: 1.5px solid rgba(255,255,255,0.45) !important; border-left-color: transparent !important; text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+    .poster-canvas.tbl-lines .annex-card { background: transparent; box-shadow: none; border-color: transparent; }
+    .poster-canvas.dens-compact .spec-label, .poster-canvas.dens-compact .spec-cell, .poster-canvas.dens-compact .specs-head-cell, .poster-canvas.dens-compact .specs-head-corner,
+    .poster-canvas.dens-compact .annex-head-cell, .poster-canvas.dens-compact .annex-head-corner { padding-top: 9px !important; padding-bottom: 9px !important; }
+    .poster-canvas.dens-roomy .spec-label, .poster-canvas.dens-roomy .spec-cell, .poster-canvas.dens-roomy .specs-head-cell, .poster-canvas.dens-roomy .specs-head-corner,
+    .poster-canvas.dens-roomy .annex-head-cell, .poster-canvas.dens-roomy .annex-head-corner { padding-top: 24px !important; padding-bottom: 24px !important; }
+    .specs-grid--rows { display: grid; }
+    .specs-grid--rows .spec-label--top { background: rgba(255,255,255,0.13); border-left: 0; font-weight: 800; }
+    .specs-grid--rows .specs-head-cell { border-left: 1px solid rgba(255,255,255,0.24) !important; }
+    .specs-grid--rows .spec-cell:not(:last-child), .specs-grid--rows .spec-label--top:not(:last-child) { border-left: 1px solid rgba(255,255,255,0.13); }
 
     /* ---- Theme card ---- */
     .theme-rows { display: flex; flex-direction: column; gap: 6px; }
@@ -1191,8 +1286,9 @@
     <div class="toolbar-actions">
       <span class="save-status" id="saveStatus">محفوظ تلقائياً ✓</span>
       <div class="tb-cluster">
-        <button class="btn btn-ghost btn-iconic" id="btnUndo" title="تراجع (Ctrl+Z)" disabled>
+        <button class="btn btn-ghost" id="btnUndo" title="تراجع خطوة (Ctrl+Z)" disabled>
           <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>
+          <span>تراجع</span>
         </button>
         <button class="btn btn-ghost btn-iconic" id="btnRedo" title="إعادة (Ctrl+Y)" disabled>
           <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>
@@ -1235,6 +1331,7 @@
         <button class="tab-btn" data-tab="specs">الأسعار</button>
         <button class="tab-btn" data-tab="annex">الملاحق <span class="tab-count" id="tabAnnexCount"></span></button>
         <button class="tab-btn" data-tab="brand">إعدادات</button>
+        <button class="tab-btn" data-tab="adv">متقدم</button>
       </div>
 
       <div class="sidebar-body">
@@ -1360,19 +1457,6 @@
             <div id="specRowsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
 
-          <details class="adv-details">
-          <summary>خيارات متقدمة — أقسام الواجهة</summary>
-          <div class="panel-card">
-            <div class="panel-title">
-              <span>أقسام الواجهة (<span id="lblSectionCount">0</span>)</span>
-              <div class="chip-row" style="align-items:center;">
-                <button type="button" class="toggle" id="togSectionsVis" title="إظهار/إخفاء"></button>
-                <button class="btn btn-sm" id="btnAddSection">+ قسم</button>
-              </div>
-            </div>
-            <div id="sectionsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>
-          </details>
         </div>
 
         <!-- TAB: SETTINGS -->
@@ -1459,10 +1543,97 @@
             <div class="toggle-row"><span class="tr-text">احتساب الملاحق في العدد<small>يضيف الملاحق الظاهرة في جدول الملاحق أو الكبسولات</small></span><button type="button" class="toggle" data-opt="legendAnnexes"></button></div>
           </div>
 
+        </div>
+
+        <!-- TAB: ADVANCED -->
+        <div class="tab-pane" id="tab-adv">
           <div class="panel-card">
-            <div class="panel-title"><span>المظهر</span></div>
+            <div class="panel-title">
+              <span>سجل التعديلات</span>
+              <span class="ax-badge" id="lblHistCount">0 خطوة</span>
+            </div>
+            <div class="hist-actions">
+              <button type="button" class="btn hist-btn" id="btnHistUndo" disabled>
+                <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>
+                <span>تراجع خطوة</span>
+              </button>
+              <button type="button" class="btn hist-btn" id="btnHistRedo" disabled>
+                <span>إعادة</span>
+                <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>
+              </button>
+            </div>
+            <div class="hist-list" id="histList"></div>
+            <p class="field-label" style="margin:0;line-height:1.6;">انقر أي خطوة للرجوع إلى ما قبلها مباشرة. الاختصارات: <b>Ctrl+Z</b> تراجع · <b>Ctrl+Y</b> إعادة.</p>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title"><span>كبسولات الحقول</span></div>
+            <label class="field-label">النمط</label>
+            <div class="adv-opts" data-adv="capStyle" style="grid-template-columns:repeat(4,1fr);">
+              <button type="button" class="adv-opt" data-v="glass"><span class="pv-row"><i class="pv-cap pv-glass pv-a"></i><i class="pv-cap pv-glass pv-s"></i></span><span>زجاجي</span></button>
+              <button type="button" class="adv-opt" data-v="solid"><span class="pv-row"><i class="pv-cap pv-solid pv-a"></i><i class="pv-cap pv-solid pv-s"></i></span><span>مصمت</span></button>
+              <button type="button" class="adv-opt" data-v="soft"><span class="pv-row"><i class="pv-cap pv-soft pv-a"></i><i class="pv-cap pv-soft pv-s"></i></span><span>ناعم</span></button>
+              <button type="button" class="adv-opt" data-v="outline"><span class="pv-row"><i class="pv-cap pv-outline pv-a"></i><i class="pv-cap pv-outline pv-s"></i></span><span>إطار</span></button>
+            </div>
+            <label class="field-label">الشكل</label>
+            <div class="adv-opts" data-adv="capShape" style="grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="adv-opt" data-v="rounded"><span class="pv-row"><i class="pv-cap pv-glass sh-rounded pv-a"></i></span><span>مستدير</span></button>
+              <button type="button" class="adv-opt" data-v="pill"><span class="pv-row"><i class="pv-cap pv-glass sh-pill pv-a"></i></span><span>كبسولة</span></button>
+              <button type="button" class="adv-opt" data-v="square"><span class="pv-row"><i class="pv-cap pv-glass sh-square pv-a"></i></span><span>مربع</span></button>
+            </div>
             <div class="toggle-row"><span class="tr-text">تأثير الزجاج الضبابي<small>أوقفه للحصول على ألوان أوضح وتصدير أسرع</small></span><button type="button" class="toggle" data-opt="glass"></button></div>
           </div>
+
+          <div class="panel-card">
+            <div class="panel-title"><span>تصميم الجداول</span></div>
+            <label class="field-label">النمط — جدول الأسعار وجدول الملاحق</label>
+            <div class="adv-opts" data-adv="tableStyle" style="grid-template-columns:repeat(4,1fr);">
+              <button type="button" class="adv-opt" data-v="glass"><span class="pv-tbl t-glass"><i></i><i></i><i></i></span><span>زجاجي</span></button>
+              <button type="button" class="adv-opt" data-v="solid"><span class="pv-tbl t-solid"><i></i><i></i><i></i></span><span>داكن</span></button>
+              <button type="button" class="adv-opt" data-v="zebra"><span class="pv-tbl t-zebra"><i></i><i></i><i></i></span><span>مخطط</span></button>
+              <button type="button" class="adv-opt" data-v="lines"><span class="pv-tbl t-lines"><i></i><i></i><i></i></span><span>خطوط</span></button>
+            </div>
+            <label class="field-label">المسافات</label>
+            <div class="adv-opts" data-adv="tableDensity" style="grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="adv-opt" data-v="compact"><span class="pv-den" style="--h:4px"><i></i><i></i></span><span>مضغوط</span></button>
+              <button type="button" class="adv-opt" data-v="normal"><span class="pv-den" style="--h:7px"><i></i><i></i></span><span>عادي</span></button>
+              <button type="button" class="adv-opt" data-v="roomy"><span class="pv-den" style="--h:10px"><i></i><i></i></span><span>واسع</span></button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title"><span>طريقة عرض جدول الأسعار</span></div>
+            <label class="field-label">الاتجاه</label>
+            <div class="adv-opts" data-adv="specsLayout" style="grid-template-columns:repeat(2,1fr);">
+              <button type="button" class="adv-opt" data-v="cols"><span class="pv-ico">▥</span><span>الشقق أعمدة</span></button>
+              <button type="button" class="adv-opt" data-v="rows"><span class="pv-ico">▤</span><span>الشقق صفوف</span></button>
+            </div>
+            <p class="field-label" id="advLayoutHint" style="margin:0 0 4px;line-height:1.55;"></p>
+            <label class="field-label">صيغة السعر</label>
+            <div class="adv-opts" data-adv="priceFormat" style="grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="adv-opt" data-v="full"><span>790,000</span></button>
+              <button type="button" class="adv-opt" data-v="short"><span>790 ألف</span></button>
+              <button type="button" class="adv-opt" data-v="million"><span>0.79 مليون</span></button>
+            </div>
+          </div>
+
+          <div class="panel-card" style="padding:10px 12px;">
+            <button type="button" class="btn btn-sm btn-ghost" id="btnAdvReset" style="width:100%;justify-content:center;">إعادة الخيارات المتقدمة للافتراضي</button>
+          </div>
+
+          <details class="adv-details">
+          <summary>أقسام الواجهة (للنماذج القديمة)</summary>
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>أقسام الواجهة (<span id="lblSectionCount">0</span>)</span>
+              <div class="chip-row" style="align-items:center;">
+                <button type="button" class="toggle" id="togSectionsVis" title="إظهار/إخفاء"></button>
+                <button class="btn btn-sm" id="btnAddSection">+ قسم</button>
+              </div>
+            </div>
+            <div id="sectionsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+          </details>
         </div>
       </div>
     </aside>
@@ -2209,6 +2380,19 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       if (k === 'specsHeaders') { state.specsShowHeaders = !!v; return; }
       state.options = Object.assign({}, state.options || {}, { [k]: !!v });
     }
+    const ADV_DEFAULTS = { capStyle: 'glass', capShape: 'rounded', tableStyle: 'glass', tableDensity: 'normal', specsLayout: 'cols', priceFormat: 'full' };
+    function getAdv(k) { const a = (state && state.adv) || {}; return a[k] || ADV_DEFAULTS[k]; }
+    function setAdv(k, v) { state.adv = Object.assign({}, state.adv || {}, { [k]: v }); }
+    function formatPosterPrice(v) {
+      const n = Number(String(v == null ? '' : v).replace(/[^0-9.]/g, ''));
+      const fmt = getAdv('priceFormat');
+      if (!n || Number.isNaN(n) || fmt === 'full') return formatPrice(v || 0);
+      const trim = (x, d) => String(Number(x.toFixed(d)));
+      if (fmt === 'million') return trim(n / 1e6, n >= 1e7 ? 1 : 2) + ' مليون';
+      if (n >= 1e6) return trim(n / 1e6, 2) + ' مليون';
+      return trim(n / 1e3, 1) + ' ألف';
+    }
+
     function countStatuses() {
       const c = { available: 0, reserved: 0, sold: 0 };
       const add = (st) => { const k = st || 'available'; if (c[k] != null) c[k] += 1; };
@@ -2267,7 +2451,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       const attr = editAttr ? ' ' + editAttr : '';
       if (row.type === 'price' || row.key === 'price') {
         return `<div class="spec-cell spec-cell--price"${attr}>
-          <span class="price-wrap" dir="ltr">${getOpt('sarIcon') ? PRESETS.sarSvgInline : ''}<span class="num">${formatPrice(value || 0)}</span></span>
+          <span class="price-wrap" dir="ltr">${getOpt('sarIcon') ? PRESETS.sarSvgInline : ''}<span class="num">${formatPosterPrice(value)}</span></span>
         </div>`;
       }
       if (row.type === 'area' || row.key === 'area') {
@@ -2819,10 +3003,27 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         specRows.forEach(row => {
           specsHtml += `<div class="specs-row"><div class="spec-label" data-edit-spec-row="${escapeHtml(row.id)}">${escapeHtml(row.label)}</div>`;
           specsCols.forEach((sc, cIdx) => {
-            specsHtml += renderSpecCellHtml(row, getSpecValue(sc, row), labels, `data-edit-spec-col="${cIdx}"`);
+            specsHtml += renderSpecCellHtml(row, getSpecValue(sc, row), labels, `data-edit-spec-col="${cIdx}" data-sr="${escapeHtml(row.id)}"`);
           });
           specsHtml += `</div>`;
         });
+        if (getAdv('specsLayout') === 'rows') {
+          // Transposed: one row per apartment, one column per detail row.
+          specsGrid.className = 'specs-grid specs-grid--rows';
+          specsGrid.style.gridTemplateColumns = `minmax(0, 1.15fr) repeat(${Math.max(1, specRows.length)}, minmax(0, 1fr))`;
+          specsHtml = `<div class="specs-row"><div class="specs-head-corner" data-edit-specs-corner="1">${escapeHtml(state.specsCornerLabel || 'المواصفات')}</div>`;
+          specRows.forEach(row => { specsHtml += `<div class="spec-label spec-label--top" data-edit-spec-row="${escapeHtml(row.id)}">${escapeHtml(row.label)}</div>`; });
+          specsHtml += `</div>`;
+          specsCols.forEach((sc, cIdx) => {
+            specsHtml += `<div class="specs-row"><div class="specs-head-cell" data-edit-spec-col="${cIdx}">${escapeHtml(sc.label || `شقة ${cIdx + 1}`)}</div>`;
+            specRows.forEach(row => {
+              specsHtml += renderSpecCellHtml(row, getSpecValue(sc, row), labels, `data-edit-spec-col="${cIdx}" data-sr="${escapeHtml(row.id)}"`);
+            });
+            specsHtml += `</div>`;
+          });
+        } else {
+          specsGrid.style.gridTemplateColumns = showFloorRail ? '' : specsGrid.style.gridTemplateColumns;
+        }
         specsGrid.innerHTML = specsHtml;
         specsGrid.querySelectorAll('[data-edit-spec-col]').forEach(el => {
           el.addEventListener('click', () => openSpecColumnModal(Number(el.dataset.editSpecCol)));
@@ -4664,15 +4865,17 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       });
     });
 
-    document.getElementById('btnSaveJson').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${(state.building || 'project').replace(/\s+/g, '_')}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم حفظ ملف المشروع JSON');
+    document.getElementById('btnSaveJson').addEventListener('click', async () => {
+      const target = await pickSaveTarget(exportBaseName() + '.json', 'ملف مشروع JSON', 'application/json', '.json');
+      if (!target) return;
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const name = await writeSaveTarget(target, blob);
+        showToast('تم حفظ ملف المشروع: ' + name);
+      } catch (err) {
+        console.error(err);
+        showToast('حدث خطأ أثناء حفظ المشروع');
+      }
     });
     document.getElementById('btnLoadJson').addEventListener('click', () => document.getElementById('fileLoadJson').click());
     document.getElementById('fileLoadJson').addEventListener('change', e => {
@@ -5668,19 +5871,79 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
 
       return canvas;
     }
+    // ---- Save-as: native "Save" dialog (location + name) where supported, download fallback elsewhere
+    function exportBaseName() {
+      return `${(state.titlePrefix || 'تحديثات') + '_' + (state.building || 'جدول')}`
+        .replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, '_');
+    }
+    async function pickSaveTarget(suggestedName, description, mime, ext) {
+      if (typeof window.showSaveFilePicker === 'function') {
+        try {
+          return await window.showSaveFilePicker({
+            suggestedName, id: 'bt-export-' + ext.replace('.', ''), startIn: 'downloads',
+            types: [{ description, accept: { [mime]: [ext] } }]
+          });
+        } catch (err) {
+          if (err && err.name === 'AbortError') return null; // user cancelled
+          console.warn('Save dialog unavailable, falling back to download', err);
+        }
+      }
+      // No native dialog in this browser: ask for the file name, then the browser downloads it
+      // (it asks for the location too if "Ask where to save each file" is on in its settings).
+      const base = suggestedName.slice(0, suggestedName.length - ext.length);
+      return await new Promise(resolve => {
+        let done = false;
+        const finish = (v) => { if (done) return; done = true; obs.disconnect(); resolve(v); };
+        openModal('حفظ باسم', `
+          <div class="field-group"><label class="field-label">اسم الملف</label>
+            <div style="display:flex;gap:6px;align-items:center;" dir="ltr">
+              <span style="color:#94a3b8;font-weight:800;">${ext}</span>
+              <input type="text" id="mSaveName" dir="rtl" style="flex:1;" value="${escapeHtml(base)}" />
+            </div>
+          </div>
+          <p class="field-label" style="margin:0;">سيُحفظ في مجلد التنزيلات، أو يسألك المتصفح عن المكان إذا كان خيار «السؤال عن مكان الحفظ» مفعّلاً في إعداداته.</p>`,
+          `<button class="btn btn-sm" id="inlineModalCancel">إلغاء</button>
+           <button class="btn btn-sm btn-primary" id="inlineModalSave">حفظ</button>`,
+          () => {
+            const raw = (document.getElementById('mSaveName').value || '').trim().replace(/[\\/:*?"<>|]+/g, '-');
+            const name = raw ? (raw.toLowerCase().endsWith(ext) ? raw : raw + ext) : suggestedName;
+            finish({ fallbackName: name });
+          });
+        const backdrop = document.getElementById('inlineModalBackdrop');
+        const obs = new MutationObserver(() => { if (!backdrop.classList.contains('open')) finish(null); });
+        obs.observe(backdrop, { attributes: true, attributeFilter: ['class'] });
+        const inp = document.getElementById('mSaveName');
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('inlineModalSave').click(); });
+        setTimeout(() => { inp.focus(); inp.select(); }, 30);
+      });
+    }
+    async function writeSaveTarget(target, blob) {
+      if (target && typeof target.createWritable === 'function') {
+        const w = await target.createWritable();
+        await w.write(blob);
+        await w.close();
+        return target.name;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = target.fallbackName;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return target.fallbackName;
+    }
+
     document.getElementById('btnExportPng').addEventListener('click', async () => {
       const btn = document.getElementById('btnExportPng');
+      const target = await pickSaveTarget(exportBaseName() + '.png', 'صورة PNG', 'image/png', '.png');
+      if (!target) return;
       btn.disabled = true;
       btn._html = btn._html || btn.innerHTML;
       btn.innerHTML = '<span class="spinner"></span><span>جاري التجهيز…</span>';
       try {
         const canvas = await renderPosterExport(2);
-        const url = canvas.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${(state.titlePrefix || 'تحديثات') + '_' + (state.building || 'جدول')}.png`.replace(/\s+/g, '_');
-        a.click();
-        showToast('تم تصدير الصورة بنجاح (2160×3840)');
+        const blob = await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('toBlob failed')), 'image/png'));
+        const name = await writeSaveTarget(target, blob);
+        showToast('تم حفظ الصورة: ' + name);
       } catch (err) {
         console.error(err);
         showToast('حدث خطأ أثناء تصدير الصورة');
@@ -5692,6 +5955,8 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
 
     document.getElementById('btnExportPdf').addEventListener('click', async () => {
       const btn = document.getElementById('btnExportPdf');
+      const target = await pickSaveTarget(exportBaseName() + '.pdf', 'ملف PDF', 'application/pdf', '.pdf');
+      if (!target) return;
       btn.disabled = true;
       btn._html = btn._html || btn.innerHTML;
       btn.innerHTML = '<span class="spinner"></span><span>جاري التجهيز…</span>';
@@ -5701,9 +5966,8 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [540, 960], compress: true });
         pdf.addImage(imgData, 'PNG', 0, 0, 540, 960, undefined, 'FAST');
-        const fname = `${(state.titlePrefix || 'تحديثات') + '_' + (state.building || 'جدول')}.pdf`.replace(/\s+/g, '_');
-        pdf.save(fname);
-        showToast('تم تصدير ملف PDF بنجاح');
+        const name = await writeSaveTarget(target, pdf.output('blob'));
+        showToast('تم حفظ ملف PDF: ' + name);
       } catch (err) {
         console.error(err);
         showToast('حدث خطأ أثناء تصدير PDF');
@@ -5873,14 +6137,14 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           const cols = getSpecsColumns();
           sg.querySelectorAll('.specs-head-corner').forEach(el => ck(el, 'specsCorner', 'ركن جدول الأسعار'));
           sg.querySelectorAll('.specs-row').forEach(row => {
-            const lab = row.querySelector('[data-edit-spec-row]');
-            const rowId = lab ? lab.dataset.editSpecRow : 'head';
-            if (lab) ck(lab, 'sl:' + rowId, 'عنوان صف «' + lab.textContent.trim() + '»');
+            const labs = row.querySelectorAll('[data-edit-spec-row]');
+            const rowId = labs.length ? labs[0].dataset.editSpecRow : 'head';
+            labs.forEach(lab => ck(lab, 'sl:' + lab.dataset.editSpecRow, 'عنوان صف «' + lab.textContent.trim() + '»'));
             row.querySelectorAll('[data-edit-spec-col]').forEach(el => {
               const c = cols[Number(el.dataset.editSpecCol)];
               const cid = c ? c.id : el.dataset.editSpecCol;
               if (el.classList.contains('specs-head-cell')) ck(el, 'sh:' + cid, 'عنوان «' + el.textContent.trim() + '»');
-              else ck(el, 'sc:' + cid + ':' + rowId, 'خلية ' + ((c && c.label) || ''));
+              else ck(el, 'sc:' + cid + ':' + (el.dataset.sr || rowId), 'خلية ' + ((c && c.label) || ''));
             });
           });
         }
@@ -6033,16 +6297,65 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         syncThemeWells();
         posterEl().classList.toggle('no-glass', !getOpt('glass'));
         document.querySelectorAll('.toggle[data-opt]').forEach(t => t.classList.toggle('on', getOpt(t.dataset.opt)));
+        applyAdvanced();
         if (cinspOpen) refreshInspectorWells();
         updateLayoutInspector();
       };
 
+      // ---------------------------------------------------------------- advanced options
+      const ADV_CLASSES = { capStyle: 'cap-', capShape: 'shape-', tableStyle: 'tbl-', tableDensity: 'dens-' };
+      function applyAdvanced() {
+        const P = posterEl();
+        if (!P) return;
+        Object.entries(ADV_CLASSES).forEach(([k, pre]) => {
+          [...P.classList].filter(c => c.startsWith(pre)).forEach(c => P.classList.remove(c));
+          P.classList.add(pre + getAdv(k));
+        });
+        const th = (state.theme && state.theme.status) || {};
+        ['available', 'reserved', 'sold'].forEach(st => P.style.setProperty('--st-' + st, th[st] || STATUS_DEFAULT[st]));
+        document.querySelectorAll('.adv-opts[data-adv]').forEach(g => {
+          const cur = getAdv(g.dataset.adv);
+          g.querySelectorAll('.adv-opt').forEach(b => b.classList.toggle('active', b.dataset.v === cur));
+        });
+        const hint = $('advLayoutHint');
+        if (hint) hint.textContent = getAdv('specsLayout') === 'rows'
+          ? 'كل شقة في صف مستقل وتفاصيلها في أعمدة — مناسب لعدد شقق كبير أو أسماء طويلة.'
+          : 'كل شقة في عمود تحت موقعها في جدول الشقق — الوضع الافتراضي.';
+      }
+
       // ---------------------------------------------------------------- undo / redo
-      const undoStack = [];
+      const undoStack = [];   // entries: { s: snapshot before the step, t: time, label }
       const redoStack = [];
       let lastSnap = JSON.stringify(state);
       let lastPushAt = 0;
       let restoring = false;
+      const HIST_KEYS = [
+        [['floors'], 'الشقق والأدوار'], [['annexes', 'annexDisplay', 'annexDisplayLast', 'annexesTitle', 'annexLevelName'], 'الملاحق'],
+        [['specsColumns', 'specRows', 'specsCornerLabel', 'specsShowHeaders'], 'جدول الأسعار'],
+        [['colors', 'theme'], 'الألوان'], [['layout'], 'التخطيط'], [['adv'], 'الخيارات المتقدمة'],
+        [['visibility', 'options'], 'إظهار العناصر'], [['labels', 'building', 'titlePrefix'], 'النصوص والمسميات'],
+        [['background', 'backgroundPreset', 'logo', 'logoPreset'], 'الخلفية والشعار'], [['sections'], 'الأقسام']
+      ];
+      function describeChange(prevSnap, b) {
+        try {
+          const a = JSON.parse(prevSnap);
+          const hit = HIST_KEYS.filter(([keys]) => keys.some(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]))).map(x => x[1]);
+          if (!hit.length) return 'تعديل';
+          if (hit.length === 1 && hit[0] === 'الخيارات المتقدمة') {
+            const names = { capStyle: 'نمط الكبسولات', capShape: 'شكل الكبسولات', tableStyle: 'تصميم الجداول', tableDensity: 'مسافات الجداول', specsLayout: 'اتجاه جدول الأسعار', priceFormat: 'صيغة السعر' };
+            const ch = Object.keys(names).filter(k => ((a.adv || {})[k] || '') !== ((b.adv || {})[k] || '')).map(k => names[k]);
+            if (ch.length) return ch.slice(0, 2).join(' · ');
+          }
+          if (hit[0] === 'الشقق والأدوار') {
+            const st = (o) => JSON.stringify((o.floors || []).map(f => (f.units || []).map(u => [u.status, u.split && u.split.rightStatus, u.split && u.split.leftStatus])));
+            const cnt = (o) => (o.floors || []).reduce((n, f) => n + (f.units || []).length, 0);
+            if ((a.floors || []).length !== (b.floors || []).length) return 'إضافة / حذف دور';
+            if (cnt(a) !== cnt(b)) return 'إضافة / حذف شقة';
+            if (st(a) !== st(b)) return 'تغيير حالة شقة';
+          }
+          return hit.slice(0, 2).join(' · ');
+        } catch (e) { return 'تعديل'; }
+      }
       const baseSave = saveState;
       saveState = function () {
         baseSave();
@@ -6051,7 +6364,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         if (cur === lastSnap) return;
         const now = Date.now();
         if (now - lastPushAt > 700 || !undoStack.length) {
-          undoStack.push(lastSnap);
+          undoStack.push({ s: lastSnap, t: now, label: describeChange(lastSnap, state) });
           if (undoStack.length > 60) undoStack.shift();
         }
         lastPushAt = now;
@@ -6070,26 +6383,62 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         colorSel = colorSel.filter(Boolean);
         renderAll();
       }
-      function undo() {
-        if (!undoStack.length) return;
-        redoStack.push(JSON.stringify(state));
-        restoreSnap(undoStack.pop());
+      function undo(steps) {
+        const n = Math.min(Number(steps) > 0 ? Number(steps) : 1, undoStack.length);
+        if (!n) return;
+        let cur = JSON.stringify(state);
+        for (let i = 0; i < n; i++) {
+          const e = undoStack.pop();
+          redoStack.push({ s: cur, t: e.t, label: e.label });
+          cur = e.s;
+        }
+        restoreSnap(cur);
         lastPushAt = 0;
         updateUndoUi();
-        showToast('تم التراجع');
+        showToast(n > 1 ? `تم التراجع ${n} خطوات` : 'تم التراجع خطوة');
       }
       function redo() {
         if (!redoStack.length) return;
-        undoStack.push(JSON.stringify(state));
-        restoreSnap(redoStack.pop());
+        const e = redoStack.pop();
+        undoStack.push({ s: JSON.stringify(state), t: e.t, label: e.label });
+        restoreSnap(e.s);
         lastPushAt = 0;
         updateUndoUi();
         showToast('تمت الإعادة');
+      }
+      function relTime(t) {
+        const sec = Math.round((Date.now() - t) / 1000);
+        if (sec < 10) return 'الآن';
+        if (sec < 60) return `قبل ${sec} ث`;
+        if (sec < 3600) return `قبل ${Math.round(sec / 60)} د`;
+        return new Date(t).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
       }
       function updateUndoUi() {
         const u = $('btnUndo'), r = $('btnRedo');
         if (u) u.disabled = !undoStack.length;
         if (r) r.disabled = !redoStack.length;
+        const hu = $('btnHistUndo'), hr = $('btnHistRedo');
+        if (hu) hu.disabled = !undoStack.length;
+        if (hr) hr.disabled = !redoStack.length;
+        const cnt = $('lblHistCount');
+        if (cnt) cnt.textContent = undoStack.length + ' خطوة';
+        const list = $('histList');
+        if (!list) return;
+        if (!undoStack.length && !redoStack.length) {
+          list.innerHTML = '<div class="hist-empty">لا توجد تعديلات بعد في هذه الجلسة</div>';
+          return;
+        }
+        let html = '';
+        redoStack.slice().reverse().forEach(e => {
+          html += `<div class="hist-item hist-future" title="تمّ التراجع عنها — اضغط «إعادة»"><span>${escapeHtml(e.label)}</span><small>${relTime(e.t)}</small></div>`;
+        });
+        html += '<div class="hist-item hist-now"><span>● الوضع الحالي</span></div>';
+        for (let i = undoStack.length - 1; i >= 0; i--) {
+          const e = undoStack[i];
+          const steps = undoStack.length - i;
+          html += `<button type="button" class="hist-item" data-hist-steps="${steps}" title="الرجوع إلى ما قبل هذه الخطوة"><span>${escapeHtml(e.label)}</span><small>${relTime(e.t)}</small></button>`;
+        }
+        list.innerHTML = html;
       }
 
       // ---------------------------------------------------------------- zoom
@@ -6679,8 +7028,26 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           state.layout = {}; saveState(); renderAll();
           showToast('أُعيد توزيع الأقسام — للتراجع Ctrl+Z');
         });
-        $('btnUndo').addEventListener('click', undo);
+        $('btnUndo').addEventListener('click', () => undo(1));
         $('btnRedo').addEventListener('click', redo);
+        $('btnHistUndo').addEventListener('click', () => undo(1));
+        $('btnHistRedo').addEventListener('click', redo);
+        $('histList').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-hist-steps]');
+          if (b) undo(Number(b.dataset.histSteps));
+        });
+        setInterval(() => { if ($('tab-adv').classList.contains('active')) updateUndoUi(); }, 20000);
+        document.querySelectorAll('.adv-opts[data-adv]').forEach(g => g.addEventListener('click', (e) => {
+          const b = e.target.closest('.adv-opt');
+          if (!b || getAdv(g.dataset.adv) === b.dataset.v) return;
+          setAdv(g.dataset.adv, b.dataset.v);
+          saveState(); renderAll();
+        }));
+        $('btnAdvReset').addEventListener('click', () => {
+          state.adv = {}; saveState(); renderAll();
+          showToast('أُعيدت الخيارات المتقدمة — للتراجع Ctrl+Z');
+        });
+        updateUndoUi();
         $('btnZoomIn').addEventListener('click', () => zoomStep(1));
         $('btnZoomOut').addEventListener('click', () => zoomStep(-1));
         $('btnZoomFit').addEventListener('click', () => zoomTo('fit'));
