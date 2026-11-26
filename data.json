@@ -1,0 +1,67 @@
+{
+  "building": "المشروع ١",
+  "titlePrefix": "تحديثات الحجوزات",
+  "background": "assets/building_dusk.png",
+  "logo": "assets/logo_reversed.svg",
+  "rows": ["D", "C", "B", "A"],
+  "sections": [
+    { "name": "ملحق شمالي غربي", "columns": [1] },
+    { "name": "ملحق جنوبي غربي", "columns": [2, 3, 4] },
+    { "name": "ملحق جنوبي شرقي", "columns": [5, 6, 7] }
+  ],
+  "units": {
+    "D1": "sold",
+    "D2": "available",
+    "D3": "sold",
+    "D4": "sold",
+    "D5": "available",
+    "D6": "sold",
+    "D7": "available",
+    "C1": "sold",
+    "C2": "reserved",
+    "C3": "sold",
+    "C4": "sold",
+    "C5": "reserved",
+    "C6": "available",
+    "C7": "available",
+    "B1": "sold",
+    "B2": "available",
+    "B3": "reserved",
+    "B4": "available",
+    "B5": "available",
+    "B6": "available",
+    "B7": "available",
+    "A1": "sold",
+    "A2": "available",
+    "A3": "available",
+    "A4": "available",
+    "A5": "available",
+    "A6": "available",
+    "A7": "available"
+  },
+  "columns": {
+    "1": { "price": 249000, "area": 63, "rooms": "غرفتين" },
+    "2": { "price": 399000, "area": 100, "rooms": "3 غرف" },
+    "3": { "price": 289000, "area": 67, "rooms": "غرفتين" },
+    "4": { "price": 379000, "area": 93, "rooms": "3 غرف" },
+    "5": { "price": 269000, "area": 70, "rooms": "غرفتين" },
+    "6": { "price": 269000, "area": 70, "rooms": "غرفتين" },
+    "7": { "price": 269000, "area": 70, "rooms": "غرفتين" }
+  },
+  "annexesTitle": "تفاصيل الملاحق",
+  "annexes": [
+    { "name": "ملحق شمالي غربي", "price": 599000, "area": 132, "rooms": "3 غرف" },
+    { "name": "ملحق جنوبي غربي", "price": 579000, "area": 113, "rooms": "3 غرف" },
+    { "name": "ملحق جنوبي شرقي", "price": 589000, "area": 108, "rooms": "3 غرف" }
+  ],
+  "labels": {
+    "price": "السعر",
+    "area": "المساحة",
+    "rooms": "عدد الغرف",
+    "areaUnit": "م²",
+    "sold": "مباع",
+    "reserved": "محجوز",
+    "available": "متاح",
+    "floorPrefix": "الدور"
+  }
+}
