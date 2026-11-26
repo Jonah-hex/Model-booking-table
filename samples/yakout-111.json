@@ -1,0 +1,115 @@
+{
+  "version": 4,
+  "building": "ياقوت 111",
+  "titlePrefix": "تحديثات حجوزات",
+  "backgroundPreset": "dusk",
+  "background": "",
+  "logoPreset": "default",
+  "logo": "",
+  "alignToColumns": false,
+  "specsShowHeaders": true,
+  "specsCornerLabel": "المواصفات",
+  "sections": [],
+  "specsColumns": [
+    { "id": "sc_slot_1", "colNum": 1, "label": "وحدة 1", "price": 0, "area": 0, "rooms": "", "extras": {} },
+    { "id": "sc_slot_2", "colNum": 2, "label": "وحدة 2", "price": 0, "area": 0, "rooms": "", "extras": {} },
+    { "id": "sc_slot_3", "colNum": 3, "label": "وحدة 3", "price": 0, "area": 0, "rooms": "", "extras": {} },
+    { "id": "sc_slot_4", "colNum": 4, "label": "وحدة 4", "price": 0, "area": 0, "rooms": "", "extras": {} },
+    { "id": "sc_slot_5", "colNum": 5, "label": "وحدة 5", "price": 0, "area": 0, "rooms": "", "extras": {} },
+    { "id": "sc_slot_6", "colNum": 6, "label": "وحدة 6", "price": 0, "area": 0, "rooms": "", "extras": {} }
+  ],
+  "floors": [
+    {
+      "id": "fl_1",
+      "name": "دور 1",
+      "prefix": "",
+      "units": [
+        { "id": "u_1", "col": 1, "code": "وحدة 1", "status": "available", "split": null, "override": null },
+        { "id": "u_2", "col": 2, "code": "وحدة 2", "status": "available", "split": null, "override": null },
+        { "id": "u_3", "col": 3, "code": "وحدة 3", "status": "available", "split": null, "override": null },
+        { "id": "u_4", "col": 4, "code": "وحدة 4", "status": "available", "split": null, "override": null },
+        { "id": "u_5", "col": 5, "code": "وحدة 5", "status": "available", "split": null, "override": null },
+        { "id": "u_6", "col": 6, "code": "وحدة 6", "status": "available", "split": null, "override": null }
+      ]
+    },
+    {
+      "id": "fl_2",
+      "name": "دور 2",
+      "prefix": "",
+      "units": [
+        { "id": "u_7", "col": 1, "code": "وحدة 7", "status": "available", "split": null, "override": null },
+        { "id": "u_8", "col": 2, "code": "وحدة 8", "status": "available", "split": null, "override": null },
+        { "id": "u_9", "col": 3, "code": "وحدة 9", "status": "sold", "split": null, "override": null },
+        { "id": "u_10", "col": 4, "code": "وحدة 10", "status": "available", "split": null, "override": null },
+        { "id": "u_11", "col": 5, "code": "وحدة 11", "status": "available", "split": null, "override": null },
+        { "id": "u_12", "col": 6, "code": "وحدة 12", "status": "available", "split": null, "override": null }
+      ]
+    },
+    {
+      "id": "fl_3",
+      "name": "دور 3",
+      "prefix": "",
+      "units": [
+        { "id": "u_13", "col": 1, "code": "وحدة 13", "status": "available", "split": null, "override": null },
+        { "id": "u_14", "col": 2, "code": "وحدة 14", "status": "available", "split": null, "override": null },
+        { "id": "u_15", "col": 3, "code": "وحدة 15", "status": "reserved", "split": null, "override": null },
+        { "id": "u_16", "col": 4, "code": "وحدة 16", "status": "reserved", "split": null, "override": null },
+        { "id": "u_17", "col": 5, "code": "وحدة 17", "status": "available", "split": null, "override": null },
+        { "id": "u_18", "col": 6, "code": "وحدة 18", "status": "sold", "split": null, "override": null }
+      ]
+    },
+    {
+      "id": "fl_4",
+      "name": "دور 4",
+      "prefix": "",
+      "units": [
+        { "id": "u_19", "col": 1, "code": "وحدة 19", "status": "available", "split": null, "override": null },
+        { "id": "u_20", "col": 2, "code": "وحدة 20", "status": "available", "split": null, "override": null },
+        { "id": "u_21", "col": 3, "code": "وحدة 21", "status": "reserved", "split": null, "override": null },
+        { "id": "u_22", "col": 4, "code": "وحدة 22", "status": "sold", "split": null, "override": null },
+        { "id": "u_23", "col": 5, "code": "وحدة 23", "status": "reserved", "split": null, "override": null },
+        { "id": "u_24", "col": 6, "code": "وحدة 24", "status": "reserved", "split": null, "override": null }
+      ]
+    },
+    {
+      "id": "fl_5",
+      "name": "دور 5",
+      "prefix": "",
+      "units": [
+        { "id": "u_25", "col": 1, "code": "ملحق 25", "status": "available", "split": null, "override": null },
+        { "id": "u_26", "col": 2, "code": "ملحق 26", "status": "available", "split": null, "override": null }
+      ]
+    }
+  ],
+  "annexesTitle": "تفاصيل الملاحق",
+  "annexLevelName": "دور الملاحق",
+  "annexDisplay": "none",
+  "annexes": [],
+  "specRows": [
+    { "id": "price", "key": "price", "label": "السعر", "type": "price" },
+    { "id": "area", "key": "area", "label": "المساحة", "type": "area" },
+    { "id": "rooms", "key": "rooms", "label": "عدد الغرف", "type": "text" }
+  ],
+  "visibility": {
+    "logo": true,
+    "title": true,
+    "floorRail": true,
+    "floorHeader": false,
+    "sections": false,
+    "unitGrid": true,
+    "columnSpecs": true,
+    "annexTable": false,
+    "annexGridRow": false,
+    "legend": true
+  },
+  "labels": {
+    "price": "السعر",
+    "area": "المساحة",
+    "rooms": "عدد الغرف",
+    "areaUnit": "م²",
+    "sold": "مباع",
+    "reserved": "محجوز",
+    "available": "متاح",
+    "floorHeader": "الدور"
+  }
+}
