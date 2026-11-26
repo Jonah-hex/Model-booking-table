@@ -755,6 +755,350 @@
 
     .legend-item { cursor:pointer; }
 
+
+    /* =====================================================================
+       PRO UI LAYER — toolbar, modes, free layout, color wells
+    ===================================================================== */
+    .topbar { gap: 14px; }
+    .toolbar-actions { flex-wrap: nowrap; gap: 10px; min-width: 0; }
+    .tb-cluster {
+      display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 12px;
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .tb-divider { width: 1px; height: 26px; background: rgba(255,255,255,0.12); flex-shrink: 0; }
+    .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.14); transform: none; }
+    .btn-iconic { width: 34px; height: 34px; padding: 0; }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none !important; }
+    .spinner {
+      width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff; animation: spin 0.8s linear infinite; display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 1560px) {
+      .tb-cluster .btn .lbl { display: none; }
+      .tb-cluster .btn { width: 36px; height: 34px; padding: 0; }
+    }
+    @media (max-width: 1280px) { .brand-title { display: none; } }
+
+    /* ---- Stage toolbar ---- */
+    .stage-wrap { position: relative; }
+    .stage-toolbar {
+      flex-wrap: nowrap; padding: 9px 14px; gap: 12px; min-height: 56px;
+      background: rgba(8, 15, 32, 0.82);
+    }
+    .mode-seg {
+      display: flex; gap: 2px; padding: 3px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+    }
+    .mode-tab {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px; border: 0;
+      background: transparent; color: #94a3b8; font-family: inherit; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; transition: background .15s, color .15s;
+    }
+    .mode-tab svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .mode-tab:hover { color: #e2e8f0; background: rgba(255,255,255,0.06); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, rgba(14,165,233,0.95), rgba(37,99,235,0.95)); color: #fff;
+      box-shadow: 0 2px 10px rgba(37,99,235,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .mode-tab kbd {
+      font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 10px; font-weight: 700; opacity: .55;
+      border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; line-height: 14px;
+    }
+    .mode-sub { flex: 1; min-width: 0; display: flex; align-items: center; overflow: hidden; }
+    .stage-wrap { container-type: inline-size; }
+    @container (max-width: 820px) { .sub-hint { display: none; } }
+    @container (max-width: 520px) {
+      .mode-tab span { display: none; }
+      .mode-tab { padding: 7px 10px; }
+      .sub-pane .btn { display: none; }
+    }
+    .sub-pane { display: none; align-items: center; gap: 6px; min-width: 0; width: 100%; }
+    .sub-pane.active { display: flex; }
+    .sub-hint {
+      font-size: 12px; color: #94a3b8; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+    .sub-hint b { color: #e2e8f0; }
+    .sub-spacer { flex: 1; }
+    .st-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #cbd5e1;
+      font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .st-chip:hover { background: rgba(255,255,255,0.09); }
+    .st-chip.active { border-color: #38bdf8; background: rgba(56,189,248,0.18); color: #fff; }
+    .st-chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .zoom-ctl {
+      display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); direction: ltr;
+    }
+    .zoom-ctl button {
+      height: 30px; min-width: 30px; border: 0; border-radius: 8px; background: transparent; color: #cbd5e1;
+      font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .zoom-ctl button:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .zoom-ctl .zoom-val { min-width: 58px; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px; }
+
+    .stage-viewport { align-items: flex-start; justify-content: flex-start; }
+    .poster-scale-box { margin: auto; }
+
+    /* ---- Poster interaction modes (outline widths compensate the preview scale) ---- */
+    .poster-canvas { --inv: 4; }
+    .poster-canvas.mode-color, .poster-canvas.mode-color * { cursor: crosshair !important; }
+    .poster-canvas.mode-color .unit-cell:hover,
+    .poster-canvas.mode-color .split-half:hover,
+    .poster-canvas.mode-color .annex-capsule:hover,
+    .poster-canvas.mode-layout .unit-cell:hover,
+    .poster-canvas.mode-layout .split-half:hover,
+    .poster-canvas.mode-layout .annex-capsule:hover { transform: none; filter: none; }
+    .poster-canvas [data-ck].ck-hover {
+      outline: calc(2px * var(--inv)) dashed rgba(255,255,255,0.9) !important;
+      outline-offset: calc(1px * var(--inv)) !important;
+    }
+    .poster-canvas [data-ck].ck-selected {
+      outline: calc(2.5px * var(--inv)) solid #38bdf8 !important;
+      outline-offset: calc(1px * var(--inv)) !important;
+    }
+    .poster-canvas.mode-layout [data-block] {
+      outline: calc(1.5px * var(--inv)) dashed rgba(56,189,248,0.7);
+      outline-offset: calc(3px * var(--inv)); cursor: grab !important;
+    }
+    .poster-canvas.mode-layout [data-block] * { cursor: grab !important; }
+    .poster-canvas.mode-layout [data-block]:hover { outline-color: rgba(125,211,252,1); }
+    .poster-canvas.mode-layout [data-block].blk-selected {
+      outline: calc(2.5px * var(--inv)) solid #38bdf8; outline-offset: calc(3px * var(--inv));
+    }
+    .poster-canvas.mode-layout.is-dragging [data-block], .poster-canvas.mode-layout.is-dragging * { cursor: grabbing !important; }
+    .snap-guide { position: absolute; z-index: 60; pointer-events: none; display: none; background: #f472b6; }
+    .snap-guide.v { top: 0; bottom: 0; left: 540px; width: calc(1px * var(--inv)); }
+    .snap-guide.h { left: 0; right: 0; height: calc(1px * var(--inv)); }
+    .snap-guide.show { display: block; }
+
+    /* Per-element colors */
+    .poster-canvas [data-ck].ck-bg { background: var(--ck-bg) !important; border-color: var(--ck-bd) !important; }
+    .poster-canvas [data-ck].ck-fg, .poster-canvas [data-ck].ck-fg * { color: var(--ck-fg) !important; }
+
+    /* ---- Layout inspector (floating) ---- */
+    .layout-inspector {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 40;
+      display: none; align-items: center; justify-content: center; flex-wrap: wrap; row-gap: 6px;
+      max-width: calc(100% - 24px); gap: 10px; padding: 8px 10px 8px 12px; border-radius: 16px;
+      background: rgba(10, 18, 36, 0.92); border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.55); backdrop-filter: blur(16px); white-space: nowrap; width: max-content;
+    }
+    .layout-inspector.show { display: flex; }
+    .li-title { font-size: 13px; font-weight: 800; color: #fff; min-width: 90px; }
+    .li-title small { display: block; font-size: 10.5px; color: #94a3b8; font-weight: 600; }
+    .li-field { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: #94a3b8; font-weight: 700; }
+    .li-field input[type=number] {
+      width: 64px; padding: 5px 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: #fff; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px; direction: ltr;
+    }
+    .li-field input[type=range] { width: 92px; accent-color: #38bdf8; }
+    .li-field .li-val { min-width: 36px; color: #e2e8f0; font-family: 'IBM Plex Sans Arabic', sans-serif; direction: ltr; }
+    .li-sep { width: 1px; height: 24px; background: rgba(255,255,255,0.12); }
+    .li-empty { font-size: 12.5px; color: #94a3b8; font-weight: 600; padding: 4px 6px; }
+
+    /* ---- Color well (two-part, expanded style) ---- */
+    .cwell {
+      display: inline-flex; align-items: stretch; height: 30px; border-radius: 9px; overflow: hidden; direction: ltr;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .cwell button { border: 0; background: transparent; cursor: pointer; padding: 0; color: #cbd5e1; }
+    .cwell-swatch { padding: 4px !important; }
+    .cwell-swatch:hover, .cwell-caret:hover { background: rgba(255,255,255,0.10) !important; }
+    .cwell-chip {
+      display: block; width: 38px; height: 100%; border-radius: 5px; position: relative; overflow: hidden;
+      background: repeating-conic-gradient(#cbd5e1 0% 25%, #fff 0% 50%) 50% / 8px 8px;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25);
+    }
+    .cwell-fill { position: absolute; inset: 0; }
+    .cwell.is-empty .cwell-fill {
+      background: linear-gradient(to top right, transparent calc(50% - 1px), #ef4444 calc(50% - 1px), #ef4444 calc(50% + 1px), transparent calc(50% + 1px)) !important;
+    }
+    .cwell-caret { width: 22px; border-left: 1px solid rgba(255,255,255,0.14) !important; display: flex; align-items: center; justify-content: center; }
+    .cwell-caret svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .cw-popover {
+      position: fixed; z-index: 300; display: none; padding: 10px; border-radius: 14px; width: 266px;
+      background: rgba(18, 26, 46, 0.98); border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6); backdrop-filter: blur(20px);
+    }
+    .cw-popover.show { display: block; }
+    .cw-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+    .cw-sw {
+      aspect-ratio: 1 / 1; border: 0; border-radius: 3px; cursor: pointer; padding: 0;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .cw-sw:hover { transform: scale(1.25); position: relative; z-index: 1; box-shadow: 0 0 0 2px #fff, 0 4px 10px rgba(0,0,0,0.5); }
+    .cw-sw.is-current { box-shadow: 0 0 0 2px #38bdf8; position: relative; z-index: 1; }
+    .cw-sub { font-size: 10.5px; color: #94a3b8; font-weight: 700; margin: 9px 2px 5px; direction: rtl; text-align: right; }
+    .cw-recent { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; min-height: 19px; }
+    .cw-pop-foot { display: flex; gap: 6px; margin-top: 10px; direction: rtl; }
+    .cw-foot-btn {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 6px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05); color: #e2e8f0; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .cw-foot-btn:hover { background: rgba(255,255,255,0.12); }
+    .cw-foot-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .cw-eye { flex: 0 0 38px; }
+
+    .cw-panel {
+      position: fixed; z-index: 310; display: none; width: 288px; border-radius: 14px; overflow: hidden;
+      background: rgba(18, 26, 46, 0.98); border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65); backdrop-filter: blur(20px); user-select: none;
+    }
+    .cw-panel.show { display: block; }
+    .cw-panel-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; cursor: move;
+      background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.10);
+      font-size: 12.5px; font-weight: 800; color: #e2e8f0; direction: rtl;
+    }
+    .cw-x { border: 0; background: transparent; color: #94a3b8; cursor: pointer; font-size: 14px; width: 24px; height: 24px; border-radius: 6px; }
+    .cw-x:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .cw-panel-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .cw-sv { position: relative; height: 150px; border-radius: 9px; overflow: hidden; cursor: crosshair; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); }
+    .cw-sv canvas { width: 100%; height: 100%; display: block; }
+    .cw-knob {
+      position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.5); transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .cw-range { position: relative; height: 14px; border-radius: 999px; }
+    .cw-range.hue { background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+    .cw-range.alpha { background: repeating-conic-gradient(#94a3b8 0% 25%, #e2e8f0 0% 50%) 50% / 10px 10px; }
+    .cw-range .cw-alpha-fill { position: absolute; inset: 0; border-radius: inherit; }
+    .cw-range input {
+      position: absolute; inset: -4px 0; width: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer;
+    }
+    .cw-range input::-webkit-slider-runnable-track { height: 22px; background: transparent; }
+    .cw-range input::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px; margin-top: 3px; border-radius: 50%;
+      background: #fff; border: 0; box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .cw-row { display: flex; align-items: center; gap: 6px; }
+    .cw-compare { display: flex; width: 52px; height: 30px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
+      background: repeating-conic-gradient(#94a3b8 0% 25%, #e2e8f0 0% 50%) 50% / 8px 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15); }
+    .cw-compare span { flex: 1; }
+    .cw-hex, .cw-num {
+      min-width: 0; padding: 6px 7px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: #fff; font-family: 'IBM Plex Sans Arabic', monospace; font-size: 12px;
+    }
+    .cw-hex { flex: 1; text-transform: uppercase; }
+    .cw-rgb { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .cw-rgb label { display: flex; flex-direction: column; gap: 3px; font-size: 10px; color: #94a3b8; font-weight: 700; text-align: center; }
+    .cw-num { width: 100%; text-align: center; padding: 5px 2px; -moz-appearance: textfield; }
+    .cw-num::-webkit-inner-spin-button, .cw-num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .cw-icon-btn {
+      width: 32px; height: 30px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #e2e8f0; cursor: pointer;
+    }
+    .cw-icon-btn:hover { background: rgba(255,255,255,0.14); }
+    .cw-icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .cw-panel-foot { display: flex; gap: 6px; justify-content: flex-end; padding: 0 10px 10px; direction: rtl; }
+
+    /* ---- Element color inspector ---- */
+    .cinsp {
+      position: fixed; z-index: 250; display: none; width: 268px; padding: 12px; border-radius: 16px;
+      background: rgba(14, 22, 42, 0.97); border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 26px 70px rgba(0,0,0,0.6); backdrop-filter: blur(20px);
+    }
+    .cinsp.show { display: block; }
+    .cinsp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .cinsp-kicker { font-size: 10.5px; font-weight: 800; color: #38bdf8; letter-spacing: .2px; }
+    .cinsp-title { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.35; }
+    .cinsp-row {
+      display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 6px;
+    }
+    .cinsp-lbl { flex: 1; font-size: 12.5px; font-weight: 700; color: #cbd5e1; }
+    .cinsp-reset {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+      background: transparent; color: #94a3b8; cursor: pointer; font-size: 14px;
+    }
+    .cinsp-reset:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .cinsp-scope {
+      display: none; align-items: center; gap: 8px; font-size: 12px; color: #e2e8f0; font-weight: 700;
+      padding: 6px 4px; cursor: pointer;
+    }
+    .cinsp-scope.show { display: flex; }
+    .cinsp-scope input { accent-color: #38bdf8; width: 15px; height: 15px; }
+    .cinsp-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+    .cinsp-count { font-size: 11px; color: #94a3b8; font-weight: 700; }
+
+    /* ---- Spec row options ---- */
+    .seg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+    .seg-opt { padding: 7px 6px; border-radius: 8px; border: 0; background: transparent; color: #94a3b8; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .seg-opt.active { background: rgba(56,189,248,0.22); color: #fff; box-shadow: inset 0 0 0 1px rgba(56,189,248,0.6); }
+    .row-opt-bar { display: flex; gap: 6px; align-items: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2px; }
+    .adv-details { margin-top: 4px; }
+    .adv-details > summary {
+      cursor: pointer; list-style: none; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; color: #94a3b8;
+      background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.14);
+    }
+    .adv-details > summary::-webkit-details-marker { display: none; }
+    .adv-details > summary::before { content: '◂ '; }
+    .adv-details[open] > summary::before { content: '▾ '; }
+    .adv-details[open] > summary { margin-bottom: 10px; color: #e2e8f0; }
+
+    /* ---- Visibility panel ---- */
+    .vis-group-title {
+      font-size: 11px; font-weight: 800; color: #7dd3fc; letter-spacing: .3px;
+      margin: 10px 2px 2px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .panel-title + .vis-group-title { border-top: 0; padding-top: 0; margin-top: 2px; }
+    .tr-text { display: flex; flex-direction: column; gap: 2px; font-size: 13px; font-weight: 700; color: #e2e8f0; }
+    .tr-text small { font-size: 11px; font-weight: 600; color: #94a3b8; }
+    .legend-count {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 38px; padding: 2px 10px;
+      border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.3;
+    }
+    .poster-canvas.no-glass, .poster-canvas.no-glass * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+    /* ---- Annex tab ---- */
+    .sidebar-tabs { grid-template-columns: repeat(4, 1fr); }
+    .tab-count {
+      display: inline-flex; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; align-items: center; justify-content: center;
+      background: rgba(56,189,248,0.25); color: #e0f2fe; font-size: 10.5px; font-family: 'IBM Plex Sans Arabic', sans-serif; vertical-align: middle;
+    }
+    .tab-count:empty { display: none; }
+    .ax-badge {
+      font-size: 11px; font-weight: 700; color: #94a3b8; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); margin-inline-start: 6px; font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+    .ax-display { display: flex; flex-direction: column; gap: 8px; transition: opacity .15s; }
+    .ax-display.is-off { opacity: 0.4; }
+    .ax-hint { margin: 0; font-size: 11.5px; color: #94a3b8; line-height: 1.6; }
+    .ax-summary { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ax-summary:empty { display: none; }
+    .ax-summary span {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); font-size: 12px; font-weight: 700; color: #cbd5e1;
+    }
+    .ax-summary b { color: #fff; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+    .ax-summary .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .ax-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ax-actions .st-chip:disabled, .ax-actions .btn:disabled, .ax-actions input:disabled { opacity: 0.4; cursor: not-allowed; }
+    .ax-empty {
+      display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 22px 16px;
+      border-radius: 14px; border: 1px dashed rgba(255,255,255,0.18); background: rgba(255,255,255,0.025);
+    }
+    .ax-empty p { margin: 0; font-size: 14px; font-weight: 800; color: #e2e8f0; }
+    .ax-empty span { font-size: 12px; color: #94a3b8; line-height: 1.6; margin-bottom: 6px; }
+
+    /* ---- Theme card ---- */
+    .theme-rows { display: flex; flex-direction: column; gap: 6px; }
+    .theme-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px;
+      border-radius: 10px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07);
+      font-size: 12.5px; font-weight: 700; color: #e2e8f0;
+    }
+    .theme-row .dot { width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 6px; }
+    .theme-row-l { display: flex; align-items: center; }
+
     @media (max-width: 960px) {
       .workspace { flex-direction: column-reverse; overflow: auto; height: auto; }
       .sidebar { width: 100%; max-width: none; height: auto; border-left: none; border-top: 1px solid var(--ui-border); }
@@ -846,30 +1190,40 @@
     </div>
     <div class="toolbar-actions">
       <span class="save-status" id="saveStatus">محفوظ تلقائياً ✓</span>
-      <button class="btn" id="btnSaveJson" title="حفظ ملف المشروع JSON">
-        <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5V4z"/><path d="M8 4v5h8V4"/><path d="M8 15h8v5H8z"/></svg>
-        <span>حفظ مشروع</span>
-      </button>
-      <button class="btn" id="btnLoadJson" title="فتح مشروع محفوظ">
-        <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3V7z"/><path d="M3 11h18"/></svg>
-        <span>فتح مشروع</span>
-      </button>
-      <input type="file" id="fileLoadJson" accept=".json,application/json" style="display:none" />
-      <button class="btn" id="btnNewProject" title="بدء مشروع فارغ">
-        <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
-        <span>مشروع جديد</span>
-      </button>
-      <button class="btn" id="btnLoadSample" title="تحميل صيغة ياقوت 111">
-        <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
-        <span>صيغة ياقوت 111</span>
-      </button>
-      <button class="btn btn-primary" id="btnExportPng" title="تصدير صورة عالية الدقة PNG">
+      <div class="tb-cluster">
+        <button class="btn btn-ghost btn-iconic" id="btnUndo" title="تراجع (Ctrl+Z)" disabled>
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-iconic" id="btnRedo" title="إعادة (Ctrl+Y)" disabled>
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>
+        </button>
+      </div>
+      <div class="tb-cluster">
+        <button class="btn btn-ghost" id="btnNewProject" title="بدء مشروع فارغ">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v8"/><path d="M8 12h8"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+          <span class="lbl">جديد</span>
+        </button>
+        <button class="btn btn-ghost" id="btnLoadJson" title="فتح مشروع محفوظ">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3V7z"/><path d="M3 11h18"/></svg>
+          <span class="lbl">فتح</span>
+        </button>
+        <input type="file" id="fileLoadJson" accept=".json,application/json" style="display:none" />
+        <button class="btn btn-ghost" id="btnSaveJson" title="حفظ ملف المشروع JSON">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5V4z"/><path d="M8 4v5h8V4"/><path d="M8 15h8v5H8z"/></svg>
+          <span class="lbl">حفظ</span>
+        </button>
+        <button class="btn btn-ghost" id="btnLoadSample" title="تحميل صيغة ياقوت 111">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+          <span class="lbl">صيغة ياقوت 111</span>
+        </button>
+      </div>
+      <button class="btn btn-primary" id="btnExportPng" title="تصدير صورة عالية الدقة PNG (2160×3840)">
         <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 16l5-4 4 3 3-2 6 3"/></svg>
-        <span>تصدير PNG</span>
+        <span>PNG</span>
       </button>
       <button class="btn btn-pdf" id="btnExportPdf" title="تصدير ملف PDF">
         <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7V3z"/><path d="M14 3v5h5"/><path d="M9 14h6"/><path d="M9 17h4"/></svg>
-        <span>تصدير PDF</span>
+        <span>PDF</span>
       </button>
     </div>
   </header>
@@ -879,6 +1233,7 @@
       <div class="sidebar-tabs">
         <button class="tab-btn active" data-tab="floors">الشقق</button>
         <button class="tab-btn" data-tab="specs">الأسعار</button>
+        <button class="tab-btn" data-tab="annex">الملاحق <span class="tab-count" id="tabAnnexCount"></span></button>
         <button class="tab-btn" data-tab="brand">إعدادات</button>
       </div>
 
@@ -907,27 +1262,63 @@
           <div id="floorsEditor" style="display:flex;flex-direction:column;gap:10px;"></div>
           <button class="btn btn-primary btn-block" id="btnAddFloor">+ إضافة دور</button>
 
-          <div class="soft-section">
-            <div class="soft-section-title">الملاحق (اختياري)</div>
-            <div class="display-mode-grid">
-              <button type="button" class="mode-btn" data-annex-display="table">جدول</button>
-              <button type="button" class="mode-btn" data-annex-display="grid">كبسولات</button>
-              <button type="button" class="mode-btn" data-annex-display="both">الاثنين</button>
-              <button type="button" class="mode-btn" data-annex-display="none">إخفاء</button>
+        </div>
+
+        <!-- TAB: ANNEXES -->
+        <div class="tab-pane" id="tab-annex">
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>الملاحق على البوستر <span class="ax-badge" id="lblAnnexBadge">0 / 8</span></span>
+              <button type="button" class="toggle" id="togAnnexShow" title="إظهار / إخفاء الملاحق في البوستر"></button>
             </div>
-            <div class="floor-controls-row">
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span class="field-label">العدد:</span>
-                <div class="stepper">
-                  <button type="button" id="btnRemAnnexStepper">-</button>
-                  <span id="lblAnnexCount">0</span>
-                  <button type="button" id="btnAddAnnexStepper">+</button>
-                </div>
+            <div class="ax-display" id="axDisplayBox">
+              <label class="field-label">طريقة العرض</label>
+              <div class="seg-row">
+                <button type="button" class="seg-opt" data-annex-display="table">جدول أسعار</button>
+                <button type="button" class="seg-opt" data-annex-display="grid">كبسولات</button>
+                <button type="button" class="seg-opt" data-annex-display="both">الاثنين</button>
               </div>
-              <button class="btn btn-sm" id="btnAddAnnex">+ ملحق</button>
+              <p class="ax-hint" id="axDisplayHint"></p>
+              <div class="field-row">
+                <div class="field-group" id="grpAxTitle"><label class="field-label">عنوان جدول الملاحق</label><input type="text" id="inpAxTitle" placeholder="تفاصيل الملاحق" /></div>
+                <div class="field-group" id="grpAxLevel"><label class="field-label">اسم دور الملاحق</label><input type="text" id="inpAxLevel" placeholder="دور الملاحق" /></div>
+              </div>
             </div>
-            <div id="annexesEditor" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>إجراءات سريعة</span>
+              <div class="stepper" title="عدد الملاحق">
+                <button type="button" id="btnRemAnnexStepper">-</button>
+                <span id="lblAnnexCount">0</span>
+                <button type="button" id="btnAddAnnexStepper">+</button>
+              </div>
+            </div>
+            <div class="ax-summary" id="axSummary"></div>
+            <div class="ax-actions">
+              <span class="field-label">حالة كل الملاحق:</span>
+              <button type="button" class="st-chip" data-ax-bulk="available"><span class="dot dot-available"></span>متاح</button>
+              <button type="button" class="st-chip" data-ax-bulk="reserved"><span class="dot dot-reserved"></span>محجوز</button>
+              <button type="button" class="st-chip" data-ax-bulk="sold"><span class="dot dot-sold"></span>مباع</button>
+            </div>
+            <div class="ax-actions">
+              <span class="field-label">سعر موحّد:</span>
+              <input type="number" id="inpAxUniformPrice" placeholder="مثال 550000" style="flex:1;min-width:0;" />
+              <button type="button" class="btn btn-sm" id="btnAxUniformPrice">تطبيق على الكل</button>
+            </div>
+            <div class="ax-actions" style="justify-content:space-between;">
+              <button type="button" class="btn btn-sm btn-primary" id="btnAddAnnex">+ إضافة ملحق</button>
+              <button type="button" class="btn btn-sm btn-danger" id="btnAxClear">حذف كل الملاحق</button>
+            </div>
+          </div>
+
+          <div id="axEmpty" class="ax-empty">
+            <p>لا توجد ملاحق بعد</p>
+            <span>أضف ملحقاً هنا، أو قسّم أي شقة في الشبكة وفعّل «إضافة لجدول الملاحق».</span>
+            <button type="button" class="btn btn-primary" id="btnAddAnnexEmpty">+ إضافة أول ملحق</button>
+          </div>
+          <div id="annexesEditor" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
 
         <!-- TAB: PRICES -->
@@ -964,11 +1355,13 @@
           <div class="panel-card">
             <div class="panel-title">
               <span>صفوف التفاصيل</span>
-              <button class="btn btn-sm" id="btnAddSpecRow">+ صف</button>
+              <button class="btn btn-sm btn-primary" id="btnAddSpecRow">+ صف اختياري</button>
             </div>
             <div id="specRowsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
 
+          <details class="adv-details">
+          <summary>خيارات متقدمة — أقسام الواجهة</summary>
           <div class="panel-card">
             <div class="panel-title">
               <span>أقسام الواجهة (<span id="lblSectionCount">0</span>)</span>
@@ -979,6 +1372,7 @@
             </div>
             <div id="sectionsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
+          </details>
         </div>
 
         <!-- TAB: SETTINGS -->
@@ -1017,6 +1411,23 @@
           </div>
 
           <div class="panel-card">
+            <div class="panel-title">
+              <span>الألوان</span>
+              <button type="button" class="btn btn-sm btn-ghost" id="btnResetTheme">إعادة الكل</button>
+            </div>
+            <p class="field-label" style="margin:0;line-height:1.6;">ألوان الحالات تنطبق على كل الوحدات والدليل. لتلوين أي عنصر بعينه اختر <b>تلوين</b> من شريط الأدوات ثم انقر عليه.</p>
+            <div class="theme-rows">
+              <div class="theme-row" data-theme="status:available"><span class="theme-row-l"><span class="dot dot-available"></span>حالة متاح</span><span class="well-slot"></span></div>
+              <div class="theme-row" data-theme="status:reserved"><span class="theme-row-l"><span class="dot dot-reserved"></span>حالة محجوز</span><span class="well-slot"></span></div>
+              <div class="theme-row" data-theme="status:sold"><span class="theme-row-l"><span class="dot dot-sold"></span>حالة مباع</span><span class="well-slot"></span></div>
+              <div class="theme-row" data-theme="el:title:fg"><span>نص العنوان</span><span class="well-slot"></span></div>
+              <div class="theme-row" data-theme="el:title:bg"><span>خلفية العنوان</span><span class="well-slot"></span></div>
+              <div class="theme-row" data-theme="el:tray:bg"><span>خلفية جدول الشقق</span><span class="well-slot"></span></div>
+              <div class="theme-row" data-theme="el:specsPanel:bg"><span>خلفية جدول الأسعار</span><span class="well-slot"></span></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
             <div class="panel-title"><span>مسميات الحالات</span></div>
             <div class="field-row" style="grid-template-columns:1fr 1fr 1fr;">
               <div class="field-group"><label class="field-label">متاح</label><input type="text" id="inpLblAvailable" /></div>
@@ -1031,16 +1442,26 @@
 
           <div class="panel-card">
             <div class="panel-title"><span>إظهار العناصر</span></div>
-            <div class="toggle-row"><span>الشعار</span><button type="button" class="toggle" data-vis="logo" id="vis-logo"></button></div>
-            <div class="toggle-row"><span>العنوان</span><button type="button" class="toggle" data-vis="title" id="vis-title"></button></div>
-            <div class="toggle-row"><span>مسميات الأدوار</span><button type="button" class="toggle" data-vis="floorRail" id="vis-floorRail"></button></div>
-            <div class="toggle-row"><span>رأس مسمى الدور</span><button type="button" class="toggle" data-vis="floorHeader" id="vis-floorHeader"></button></div>
-            <div class="toggle-row"><span>أقسام الواجهة</span><button type="button" class="toggle" data-vis="sections" id="vis-sections"></button></div>
-            <div class="toggle-row"><span>شبكة الشقق</span><button type="button" class="toggle" data-vis="unitGrid" id="vis-unitGrid"></button></div>
-            <div class="toggle-row"><span>أسعار الشقق</span><button type="button" class="toggle" data-vis="columnSpecs" id="vis-columnSpecs"></button></div>
-            <div class="toggle-row"><span>جدول الملاحق</span><button type="button" class="toggle" data-vis="annexTable" id="vis-annexTable"></button></div>
-            <div class="toggle-row"><span>كبسولات الملاحق</span><button type="button" class="toggle" data-vis="annexGridRow" id="vis-annexGridRow"></button></div>
-            <div class="toggle-row"><span>دليل الحالات</span><button type="button" class="toggle" data-vis="legend" id="vis-legend"></button></div>
+            <div class="vis-group-title">رأس البوستر</div>
+            <div class="toggle-row"><span class="tr-text">الشعار</span><button type="button" class="toggle" data-vis="logo" id="vis-logo"></button></div>
+            <div class="toggle-row"><span class="tr-text">العنوان</span><button type="button" class="toggle" data-vis="title" id="vis-title"></button></div>
+            <div class="vis-group-title">جدول الشقق</div>
+            <div class="toggle-row"><span class="tr-text">جدول الشقق</span><button type="button" class="toggle" data-vis="unitGrid" id="vis-unitGrid"></button></div>
+            <div class="toggle-row"><span class="tr-text">مسميات الأدوار<small>عمود «الدور ١، الدور ٢…» بجانب الشقق</small></span><button type="button" class="toggle" data-vis="floorRail" id="vis-floorRail"></button></div>
+            <div class="toggle-row"><span class="tr-text">السعر تحت رقم الشقة<small>يظهر للشقق التي لها سعر أو مساحة خاصة</small></span><button type="button" class="toggle" data-opt="unitDetails"></button></div>
+            <div class="vis-group-title">جدول الأسعار</div>
+            <div class="toggle-row"><span class="tr-text">جدول الأسعار</span><button type="button" class="toggle" data-vis="columnSpecs" id="vis-columnSpecs"></button></div>
+            <div class="toggle-row"><span class="tr-text">عناوين الشقق<small>صف «شقة ١، شقة ٢…» أعلى الجدول</small></span><button type="button" class="toggle" data-opt="specsHeaders"></button></div>
+            <div class="toggle-row"><span class="tr-text">رمز الريال<small>بجانب الأسعار</small></span><button type="button" class="toggle" data-opt="sarIcon"></button></div>
+            <div class="vis-group-title">دليل الحالات</div>
+            <div class="toggle-row"><span class="tr-text">دليل الحالات<small>متاح · محجوز · مباع أسفل البوستر</small></span><button type="button" class="toggle" data-vis="legend" id="vis-legend"></button></div>
+            <div class="toggle-row"><span class="tr-text">عدد الشقق لكل حالة<small>مثال: متاح ١٢ · مباع ٨</small></span><button type="button" class="toggle" data-opt="legendCounts"></button></div>
+            <div class="toggle-row"><span class="tr-text">احتساب الملاحق في العدد<small>يضيف الملاحق الظاهرة في جدول الملاحق أو الكبسولات</small></span><button type="button" class="toggle" data-opt="legendAnnexes"></button></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title"><span>المظهر</span></div>
+            <div class="toggle-row"><span class="tr-text">تأثير الزجاج الضبابي<small>أوقفه للحصول على ألوان أوضح وتصدير أسرع</small></span><button type="button" class="toggle" data-opt="glass"></button></div>
           </div>
         </div>
       </div>
@@ -1048,33 +1469,60 @@
 
     <section class="stage-wrap">
       <div class="stage-toolbar">
-        <div class="paint-bar">
-          <span class="paint-label">عند النقر على وحدة:</span>
-          <button class="paint-btn active" data-paint="edit" title="فتح نافذة تحرير الوحدة والتقسيم">
-            <svg class="paint-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16v4z"/><path d="M13 5l4 4"/></svg>
-            <span>تحرير / تقسيم</span>
+        <div class="mode-seg" role="tablist" aria-label="وضع النقر على البوستر">
+          <button type="button" class="mode-tab active" data-mode="edit" title="تحرير — انقر أي عنصر لتعديل نصه أو بياناته (1)">
+            <svg viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4z"/><path d="M13 5l4 4"/></svg><span>تحرير</span>
           </button>
-          <button class="paint-btn" data-paint="cycle" title="بدّل الحالة بالترتيب: متاح ثم مباع ثم محجوز">
-            <span class="paint-flow" aria-hidden="true">
-              <span class="pf pf-a"></span><span class="pf-arrow">←</span>
-              <span class="pf pf-s"></span><span class="pf-arrow">←</span>
-              <span class="pf pf-r"></span>
-            </span>
-            <span>تبديل سريع</span>
+          <button type="button" class="mode-tab" data-mode="status" title="الحالة — انقر الوحدات لتغيير حالتها (2)">
+            <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/></svg><span>الحالة</span>
           </button>
-          <button class="paint-btn" data-paint="available" title="تعيين الحالة: متاح">
-            <span class="dot dot-available"></span>
-            <span>متاح</span>
+          <button type="button" class="mode-tab" data-mode="color" title="تلوين — انقر أي عنصر لتغيير لونه (3)">
+            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 005-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg><span>تلوين</span>
           </button>
-          <button class="paint-btn" data-paint="sold" title="تعيين الحالة: مباع">
-            <span class="dot dot-sold"></span>
-            <span>مباع</span>
-          </button>
-          <button class="paint-btn" data-paint="reserved" title="تعيين الحالة: محجوز">
-            <span class="dot dot-reserved"></span>
-            <span>محجوز</span>
+          <button type="button" class="mode-tab" data-mode="layout" title="تخطيط — اسحب الجداول والأقسام بحرية (4)">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 12h18"/><path d="M9 6l3-3 3 3"/><path d="M9 18l3 3 3-3"/><path d="M6 9l-3 3 3 3"/><path d="M18 9l3 3-3 3"/></svg><span>تخطيط</span>
           </button>
         </div>
+        <div class="mode-sub">
+          <div class="sub-pane active" data-sub="edit"><span class="sub-hint">انقر أي وحدة أو عنوان أو خلية على البوستر لتعديلها</span></div>
+          <div class="sub-pane" data-sub="status">
+            <button type="button" class="st-chip active" data-status="cycle" title="كل نقرة تنقل الوحدة للحالة التالية">
+              <span class="paint-flow" aria-hidden="true"><span class="pf pf-a"></span><span class="pf-arrow">←</span><span class="pf pf-s"></span><span class="pf-arrow">←</span><span class="pf pf-r"></span></span>
+              <span class="st-lbl">تبديل</span>
+            </button>
+            <button type="button" class="st-chip" data-status="available"><span class="dot dot-available"></span><span class="st-lbl">متاح</span></button>
+            <button type="button" class="st-chip" data-status="reserved"><span class="dot dot-reserved"></span><span class="st-lbl">محجوز</span></button>
+            <button type="button" class="st-chip" data-status="sold"><span class="dot dot-sold"></span><span class="st-lbl">مباع</span></button>
+          </div>
+          <div class="sub-pane" data-sub="color">
+            <span class="sub-hint">انقر أي عنصر لتلوينه · <b>Shift</b> + نقر لتحديد عدة عناصر</span>
+            <span class="sub-spacer"></span>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnResetAllColors">إعادة الألوان</button>
+          </div>
+          <div class="sub-pane" data-sub="layout">
+            <span class="sub-hint">اسحب أي قسم بحرية · الأسهم للتحريك الدقيق · <b>Alt</b> لإلغاء المحاذاة</span>
+            <span class="sub-spacer"></span>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnResetLayout">إعادة التوزيع</button>
+          </div>
+        </div>
+        <div class="zoom-ctl" title="التكبير (Ctrl + عجلة الماوس)">
+          <button type="button" id="btnZoomOut" title="تصغير (Ctrl -)">−</button>
+          <button type="button" id="btnZoomFit" class="zoom-val" title="ملاءمة الشاشة (Ctrl 0)">100%</button>
+          <button type="button" id="btnZoomIn" title="تكبير (Ctrl +)">+</button>
+        </div>
+      </div>
+
+      <div class="layout-inspector" id="layoutInspector">
+        <span class="li-empty">انقر على أي قسم في البوستر لتحديده ثم اسحبه</span>
+        <div class="li-title li-when"><small>القسم المحدد</small><span id="liName"></span></div>
+        <span class="li-sep li-when"></span>
+        <label class="li-field li-when">أفقي <input type="number" id="liX" step="1"></label>
+        <label class="li-field li-when">رأسي <input type="number" id="liY" step="1"></label>
+        <span class="li-sep li-when"></span>
+        <label class="li-field li-when">الحجم <input type="range" id="liS" min="40" max="180" step="1"><span class="li-val" id="liSVal">100%</span></label>
+        <span class="li-sep li-when"></span>
+        <button type="button" class="btn btn-sm btn-ghost li-when" id="liCenter" title="توسيط أفقي في البوستر">توسيط</button>
+        <button type="button" class="btn btn-sm btn-ghost li-when" id="liReset" title="إعادة القسم لمكانه وحجمه">إعادة</button>
       </div>
 
       <div class="stage-viewport" id="stageViewport">
@@ -1719,6 +2167,21 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       return (state.specRows && state.specRows.length) ? state.specRows : defaultSpecRows();
     }
 
+    function ensureSpecRows() {
+      if (!Array.isArray(state.specRows) || !state.specRows.length) state.specRows = defaultSpecRows();
+      return state.specRows;
+    }
+    const BASE_SPEC_KEYS = ['price', 'area', 'rooms'];
+    function addOptionalSpecRow(afterIdx) {
+      const rows = ensureSpecRows();
+      const id = genId('sp');
+      const row = { id, key: id, label: 'صف جديد', type: 'text', optional: true };
+      const at = (afterIdx == null || afterIdx < 0) ? rows.length : afterIdx + 1;
+      rows.splice(at, 0, row);
+      saveState(); renderAll();
+      return row;
+    }
+
     function getSpecsColumns() {
       return Array.isArray(state.specsColumns) ? state.specsColumns : [];
     }
@@ -1736,10 +2199,42 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       }, (state && state.visibility) || {});
     }
 
+    const OPT_DEFAULTS = { unitDetails: true, sarIcon: true, legendCounts: false, legendAnnexes: false, glass: true };
+    function getOpt(k) {
+      if (k === 'specsHeaders') return !!state.specsShowHeaders;
+      const o = (state && state.options) || {};
+      return o[k] === undefined ? OPT_DEFAULTS[k] : !!o[k];
+    }
+    function setOpt(k, v) {
+      if (k === 'specsHeaders') { state.specsShowHeaders = !!v; return; }
+      state.options = Object.assign({}, state.options || {}, { [k]: !!v });
+    }
+    function countStatuses() {
+      const c = { available: 0, reserved: 0, sold: 0 };
+      const add = (st) => { const k = st || 'available'; if (c[k] != null) c[k] += 1; };
+      const vis = getVis();
+      // Units — only when the unit grid is on the poster. A split unit counts as two places.
+      if (vis.unitGrid !== false) {
+        (state.floors || []).forEach(fl => (fl.units || []).forEach(u => {
+          if (u.split) { add(u.split.rightStatus); add(u.split.leftStatus); } else add(u.status);
+        }));
+      }
+      // Standalone annexes — only when shown on the poster (table and/or capsules), counted once each.
+      // Linked annexes are the left half of a split unit and are already counted above.
+      const annexShown = getOpt('legendAnnexes') && (showAnnexTable() || showAnnexGridRow());
+      if (annexShown) {
+        (state.annexes || []).forEach(a => { if (!a.linkedUnitId) add(a.status); });
+      }
+      return c;
+    }
+    function legendCountHtml(st, counts) {
+      return getOpt('legendCounts') ? `<b class="legend-count">${counts[st] || 0}</b>` : '';
+    }
+
     function showAnnexTable() {
       const vis = getVis();
       const mode = state.annexDisplay || 'table';
-      return vis.annexTable !== false && (mode === 'table' || mode === 'both') && (state.annexes || []).length > 0;
+      return (mode === 'table' || mode === 'both') && (state.annexes || []).length > 0;
     }
 
     function showAnnexGridRow() {
@@ -1772,7 +2267,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       const attr = editAttr ? ' ' + editAttr : '';
       if (row.type === 'price' || row.key === 'price') {
         return `<div class="spec-cell spec-cell--price"${attr}>
-          <span class="price-wrap" dir="ltr">${PRESETS.sarSvgInline}<span class="num">${formatPrice(value || 0)}</span></span>
+          <span class="price-wrap" dir="ltr">${getOpt('sarIcon') ? PRESETS.sarSvgInline : ''}<span class="num">${formatPrice(value || 0)}</span></span>
         </div>`;
       }
       if (row.type === 'area' || row.key === 'area') {
@@ -1903,6 +2398,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
 
     function addNewAnnex(fromStepper) {
       if ((state.annexes || []).length >= 8) return showToast('الحد الأقصى 8 ملاحق');
+      if (!state.annexDisplay || state.annexDisplay === 'none') state.annexDisplay = state.annexDisplayLast || 'table';
       const n = (state.annexes || []).length + 1;
       const last = state.annexes[state.annexes.length - 1] || { price: 550000, area: 110, rooms: '3 غرف' };
       state.annexes.push({
@@ -2083,7 +2579,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     function renderPosterDOM() {
       const floors = state.floors || [];
       const vis = getVis();
-      const specRows = getSpecRows();
+      const specRows = getSpecRows().filter(r => !r.hidden);
       const specsCols = getSpecsColumns();
       const colKeys = getColumnKeys();
       const colCount = Math.max(1, specsCols.length);
@@ -2379,10 +2875,11 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         legendDock.style.display = 'none';
       } else {
         legendDock.style.display = 'inline-flex';
+        const lgCounts = countStatuses();
         legendDock.innerHTML = `
-          <div class="legend-item" data-edit-legend="available"><span class="legend-swatch legend-swatch--available"></span><span>${escapeHtml(labels.available || 'متاح')}</span></div>
-          <div class="legend-item" data-edit-legend="reserved"><span class="legend-swatch legend-swatch--reserved"></span><span>${escapeHtml(labels.reserved || 'محجوز')}</span></div>
-          <div class="legend-item" data-edit-legend="sold"><span class="legend-swatch legend-swatch--sold"></span><span>${escapeHtml(labels.sold || 'مباع')}</span></div>
+          <div class="legend-item" data-edit-legend="available"><span class="legend-swatch legend-swatch--available"></span><span>${escapeHtml(labels.available || 'متاح')}</span>${legendCountHtml('available', lgCounts)}</div>
+          <div class="legend-item" data-edit-legend="reserved"><span class="legend-swatch legend-swatch--reserved"></span><span>${escapeHtml(labels.reserved || 'محجوز')}</span>${legendCountHtml('reserved', lgCounts)}</div>
+          <div class="legend-item" data-edit-legend="sold"><span class="legend-swatch legend-swatch--sold"></span><span>${escapeHtml(labels.sold || 'مباع')}</span>${legendCountHtml('sold', lgCounts)}</div>
         `;
         legendDock.querySelectorAll('[data-edit-legend]').forEach(el => {
           el.addEventListener('click', () => openLegendModal());
@@ -2477,7 +2974,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           </div>
         </div>`;
       }
-      const sub = formatOverrideBadge(u);
+      const sub = getOpt('unitDetails') ? formatOverrideBadge(u) : '';
       return `<div class="unit-cell unit-cell--${escapeHtml(u.status)} ${selCls}" data-unit-id="${escapeHtml(u.id)}"${styleAttr}>
         ${formatUnitCapsuleHtml(u.code, isDenseOrTight)}
         ${sub ? `<span class="unit-override-sub">${escapeHtml(sub)}</span>` : ''}
@@ -2491,6 +2988,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       selectedAnnexId = a.id;
       selectedUnitId = null;
       if (clickMode === 'edit') {
+        activateSidebarTab('annex');
         renderSidebar();
         renderPosterDOM();
         openAnnexModal(idx);
@@ -3198,28 +3696,30 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       // Spec rows editor
       const srBox = document.getElementById('specRowsEditor');
       if (srBox) {
+        ensureSpecRows();
         srBox.innerHTML = '';
         specRows.forEach((row, idx) => {
           const div = document.createElement('div');
           div.className = 'section-item';
           div.innerHTML = `
             <div class="item-head">
-              <span>صف ${idx + 1}</span>
+              <span>${escapeHtml(row.label || ('صف ' + (idx + 1)))}${BASE_SPEC_KEYS.includes(row.key) ? '' : ' <small style="color:#7dd3fc;font-weight:700;">اختياري</small>'}</span>
               <div style="display:flex;gap:4px;">
+                <button type="button" class="btn btn-icon" data-sr-vis="${idx}" title="${row.hidden ? 'إظهار الصف' : 'إخفاء الصف'}" style="${row.hidden ? 'opacity:0.45' : ''}">${row.hidden ? '🚫' : '👁'}</button>
                 <button type="button" class="btn btn-icon" data-sr-up="${idx}" ${idx===0?'disabled style="opacity:0.35"':''}>▲</button>
                 <button type="button" class="btn btn-icon" data-sr-dn="${idx}" ${idx===specRows.length-1?'disabled style="opacity:0.35"':''}>▼</button>
                 ${specRows.length>1?`<button type="button" class="btn btn-icon btn-danger" data-sr-del="${idx}">×</button>`:''}
               </div>
             </div>
-            <div class="field-row">
+            <div class="field-row" style="${BASE_SPEC_KEYS.includes(row.key) ? 'grid-template-columns:1fr;' : ''}">
               <div class="field-group"><label class="field-label">المسمى المعروض</label><input type="text" value="${escapeHtml(row.label)}" data-sr-label="${idx}" /></div>
-              <div class="field-group"><label class="field-label">نوع القيمة</label>
+              ${BASE_SPEC_KEYS.includes(row.key) ? '' : `<div class="field-group"><label class="field-label">نوع القيمة</label>
                 <select data-sr-type="${idx}">
                   <option value="text" ${row.type==='text'?'selected':''}>نص</option>
                   <option value="price" ${row.type==='price'?'selected':''}>سعر (مع رمز الريال)</option>
                   <option value="area" ${row.type==='area'?'selected':''}>مساحة (مع الوحدة)</option>
                 </select>
-              </div>
+              </div>`}
             </div>`;
           srBox.appendChild(div);
         });
@@ -3230,6 +3730,11 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           if (state.specRows[i].key === 'area') state.labels.area = e.target.value;
           if (state.specRows[i].key === 'rooms') state.labels.rooms = e.target.value;
           saveState(); renderPosterDOM();
+        }));
+        srBox.querySelectorAll('[data-sr-vis]').forEach(btn => btn.addEventListener('click', () => {
+          const r = state.specRows[Number(btn.dataset.srVis)];
+          if (r.hidden) delete r.hidden; else r.hidden = true;
+          saveState(); renderAll();
         }));
         srBox.querySelectorAll('[data-sr-type]').forEach(sel => sel.addEventListener('change', e => {
           state.specRows[Number(e.target.dataset.srType)].type = e.target.value;
@@ -3284,6 +3789,42 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       });
       const countEl = document.getElementById('lblAnnexCount');
       if (countEl) countEl.textContent = (state.annexes || []).length;
+      const axN = (state.annexes || []).length;
+      const mode = state.annexDisplay || 'table';
+      const shown = mode !== 'none';
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      setTxt('lblAnnexBadge', axN + ' / 8');
+      setTxt('tabAnnexCount', axN ? String(axN) : '');
+      const tog = document.getElementById('togAnnexShow');
+      if (tog) tog.classList.toggle('on', shown);
+      const dBox = document.getElementById('axDisplayBox');
+      if (dBox) dBox.classList.toggle('is-off', !shown);
+      const hints = {
+        table: 'جدول بأسعار ومساحات الملاحق أسفل جدول الأسعار.',
+        grid: 'صف كبسولات ملوّنة بالحالة مثل الشقق («دور الملاحق»).',
+        both: 'صف الكبسولات + جدول الأسعار معاً.',
+        none: 'الملاحق مخفية من البوستر — بياناتها محفوظة.'
+      };
+      setTxt('axDisplayHint', axN ? hints[mode] : 'أضف ملحقاً ليظهر على البوستر.');
+      const showTitle = mode === 'table' || mode === 'both';
+      const showLevel = mode === 'grid' || mode === 'both';
+      const gT = document.getElementById('grpAxTitle'); if (gT) gT.style.display = showTitle ? '' : 'none';
+      const gL = document.getElementById('grpAxLevel'); if (gL) gL.style.display = showLevel ? '' : 'none';
+      const iT = document.getElementById('inpAxTitle');
+      if (iT && document.activeElement !== iT) iT.value = state.annexesTitle || '';
+      const iL = document.getElementById('inpAxLevel');
+      if (iL && document.activeElement !== iL) iL.value = state.annexLevelName || '';
+      const cnt = { available: 0, reserved: 0, sold: 0 };
+      (state.annexes || []).forEach(a => { if (cnt[a.status || 'available'] != null) cnt[a.status || 'available'] += 1; });
+      const lbl = (k, d) => escapeHtml((state.labels && state.labels[k]) || d);
+      const sum = document.getElementById('axSummary');
+      if (sum) sum.innerHTML = axN ? `
+        <span><i class="dot dot-available"></i>${lbl('available', 'متاح')} <b>${cnt.available}</b></span>
+        <span><i class="dot dot-reserved"></i>${lbl('reserved', 'محجوز')} <b>${cnt.reserved}</b></span>
+        <span><i class="dot dot-sold"></i>${lbl('sold', 'مباع')} <b>${cnt.sold}</b></span>` : '';
+      document.querySelectorAll('[data-ax-bulk], #btnAxUniformPrice, #btnAxClear, #inpAxUniformPrice').forEach(el => { el.disabled = !axN; });
+      const empty = document.getElementById('axEmpty');
+      if (empty) empty.style.display = axN ? 'none' : '';
 
       const annexBox = document.getElementById('annexesEditor');
       if (!annexBox) return;
@@ -3768,17 +4309,71 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     }
 
     function openSpecRowLabelModal(rowId) {
-      const row = getSpecRows().find(r => r.id === rowId);
+      const rows = ensureSpecRows();
+      const idx = rows.findIndex(r => r.id === rowId);
+      const row = rows[idx];
       if (!row) return;
-      openModal('تعديل مسمى صف المواصفات', `
-        <div class="field-group"><label class="field-label">المسمى المعروض</label><input type="text" id="mSrLabel" value="${escapeHtml(row.label || '')}" /></div>
-      `, null, () => {
+      const isBase = BASE_SPEC_KEYS.includes(row.key);
+      const typeSeg = isBase ? '' : `
+        <div class="field-group"><label class="field-label">نوع القيمة</label>
+          <div class="seg-row" id="mSrType">
+            ${[['text', 'نص'], ['price', 'سعر ﷼'], ['area', 'مساحة']].map(([v, l]) =>
+              `<button type="button" class="seg-opt ${(row.type || 'text') === v ? 'active' : ''}" data-v="${v}">${l}</button>`).join('')}
+          </div>
+        </div>`;
+      const body = `
+        <div class="field-group"><label class="field-label">اسم الصف</label><input type="text" id="mSrLabel" value="${escapeHtml(row.label || '')}" /></div>
+        ${typeSeg}
+        <div class="toggle-row" style="padding:2px 0;"><span>إظهار الصف في الجدول</span><button type="button" class="toggle ${row.hidden ? '' : 'on'}" id="mSrVis"></button></div>
+        <div class="row-opt-bar">
+          <button type="button" class="btn btn-sm" id="mSrUp" ${idx === 0 ? 'disabled' : ''}>▲ لأعلى</button>
+          <button type="button" class="btn btn-sm" id="mSrDn" ${idx === rows.length - 1 ? 'disabled' : ''}>▼ لأسفل</button>
+          <button type="button" class="btn btn-sm btn-primary" id="mSrAdd" style="margin-inline-start:auto;">+ صف اختياري جديد</button>
+        </div>`;
+      const footer = `
+        ${rows.length > 1 ? '<button type="button" class="btn btn-sm btn-danger" id="mSrDel" style="margin-inline-end:auto;">حذف الصف</button>' : ''}
+        <button type="button" class="btn btn-sm" id="inlineModalCancel">إلغاء</button>
+        <button type="button" class="btn btn-sm btn-primary" id="inlineModalSave">حفظ</button>`;
+      let pendingType = row.type || 'text';
+      let pendingHidden = !!row.hidden;
+      const apply = () => {
         row.label = document.getElementById('mSrLabel').value;
         if (row.key === 'price') state.labels.price = row.label;
         if (row.key === 'area') state.labels.area = row.label;
         if (row.key === 'rooms') state.labels.rooms = row.label;
-        saveState(); renderAll();
+        if (!isBase) row.type = pendingType;
+        if (pendingHidden) row.hidden = true; else delete row.hidden;
+      };
+      openModal('خيارات صف «' + (row.label || '') + '»', body, footer, () => { apply(); saveState(); renderAll(); });
+      const segs = document.querySelectorAll('#mSrType .seg-opt');
+      segs.forEach(btn => btn.addEventListener('click', () => {
+        pendingType = btn.dataset.v;
+        segs.forEach(x => x.classList.toggle('active', x === btn));
+      }));
+      const vis = document.getElementById('mSrVis');
+      vis.addEventListener('click', () => { pendingHidden = !pendingHidden; vis.classList.toggle('on', !pendingHidden); });
+      const move = (d) => {
+        apply();
+        const j = idx + d;
+        if (j < 0 || j >= rows.length) return;
+        [rows[idx], rows[j]] = [rows[j], rows[idx]];
+        saveState(); renderAll(); closeModal(); openSpecRowLabelModal(row.id);
+      };
+      document.getElementById('mSrUp').addEventListener('click', () => move(-1));
+      document.getElementById('mSrDn').addEventListener('click', () => move(1));
+      document.getElementById('mSrAdd').addEventListener('click', () => {
+        apply();
+        const nr = addOptionalSpecRow(idx);
+        closeModal();
+        openSpecRowLabelModal(nr.id);
       });
+      const del = document.getElementById('mSrDel');
+      if (del) del.addEventListener('click', () => {
+        rows.splice(idx, 1);
+        closeModal(); saveState(); renderAll();
+        showToast('حُذف الصف — للتراجع Ctrl+Z');
+      });
+      setTimeout(() => { const i = document.getElementById('mSrLabel'); if (i) { i.focus(); i.select(); } }, 30);
     }
 
     function fitPosterScale() {
@@ -3786,12 +4381,18 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       const box = document.getElementById('posterScaleBox');
       const availW = Math.max(240, vp.clientWidth - 30);
       const availH = Math.max(360, vp.clientHeight - 30);
-      const scale = Math.min(availW / 1080, availH / 1920, 1);
+      const fitScale = Math.min(availW / 1080, availH / 1920, 1);
+      const z = window.__zoomLevel;
+      const scale = (typeof z === 'number' && z > 0) ? z : fitScale;
+      window.__posterScale = scale;
+      const zl = document.getElementById('btnZoomFit');
+      if (zl) zl.textContent = Math.round(scale * 100) + '%';
       box.style.width = Math.round(1080 * scale) + 'px';
       box.style.height = Math.round(1920 * scale) + 'px';
       const poster = document.getElementById('posterCanvas');
       poster.style.transformOrigin = 'top right';
       poster.style.transform = `scale(${scale})`;
+      poster.style.setProperty('--inv', (1 / scale).toFixed(3));
     }
     window.addEventListener('resize', fitPosterScale);
 
@@ -3964,6 +4565,43 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       saveState(); renderAll();
     });
     document.getElementById('btnAddAnnex').addEventListener('click', () => addNewAnnex());
+    document.getElementById('btnAddAnnexEmpty').addEventListener('click', () => addNewAnnex());
+    document.getElementById('togAnnexShow').addEventListener('click', () => {
+      const cur = state.annexDisplay || 'table';
+      if (cur === 'none') state.annexDisplay = state.annexDisplayLast || 'table';
+      else { state.annexDisplayLast = cur; state.annexDisplay = 'none'; }
+      saveState(); renderAll();
+    });
+    document.getElementById('inpAxTitle').addEventListener('input', (e) => {
+      state.annexesTitle = e.target.value; saveState(); renderPosterDOM();
+    });
+    document.getElementById('inpAxLevel').addEventListener('input', (e) => {
+      state.annexLevelName = e.target.value; saveState(); renderPosterDOM();
+    });
+    document.querySelectorAll('[data-ax-bulk]').forEach(btn => btn.addEventListener('click', () => {
+      (state.annexes || []).forEach(a => { a.status = btn.dataset.axBulk; syncAnnexBackToUnit(a); });
+      saveState(); renderAll();
+      showToast('تم تحديث حالة كل الملاحق');
+    }));
+    document.getElementById('btnAxUniformPrice').addEventListener('click', () => {
+      const v = Number(document.getElementById('inpAxUniformPrice').value);
+      if (!v) return showToast('اكتب السعر أولاً');
+      (state.annexes || []).forEach(a => { a.price = v; });
+      saveState(); renderAll();
+      showToast('تم توحيد سعر الملاحق');
+    });
+    document.getElementById('btnAxClear').addEventListener('click', () => {
+      if (!(state.annexes || []).length) return;
+      if (!confirm('حذف كل الملاحق؟ (يمكنك التراجع بـ Ctrl+Z)')) return;
+      (state.annexes || []).forEach(a => {
+        if (!a.linkedUnitId) return;
+        const found = findUnitById(a.linkedUnitId);
+        if (found && found.unit.split) found.unit.split.addToAnnexTable = false;
+      });
+      state.annexes = [];
+      selectedAnnexId = null;
+      saveState(); renderAll();
+    });
     const btnAxStpAdd = document.getElementById('btnAddAnnexStepper');
     const btnAxStpRem = document.getElementById('btnRemAnnexStepper');
     if (btnAxStpAdd) btnAxStpAdd.addEventListener('click', () => addNewAnnex(true));
@@ -3972,6 +4610,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     document.querySelectorAll('[data-annex-display]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.annexDisplay = btn.dataset.annexDisplay;
+        if (state.annexDisplay !== 'none') state.annexDisplayLast = state.annexDisplay;
         if (state.annexDisplay === 'none') {
         } else if (state.annexDisplay === 'grid') {
           state.visibility.annexTable = true;
@@ -3986,10 +4625,8 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       });
     });
     document.getElementById('btnAddSpecRow').addEventListener('click', () => {
-      if (!state.specRows) state.specRows = defaultSpecRows();
-      const id = genId('sp');
-      state.specRows.push({ id, key: id, label: 'صف جديد', type: 'text' });
-      saveState(); renderAll();
+      const nr = addOptionalSpecRow(null);
+      openSpecRowLabelModal(nr.id);
     });
 
     ['inpLblSold','inpLblReserved','inpLblAvailable','inpAreaUnit'].forEach(id => {
@@ -4261,7 +4898,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       const floors = state.floors || [];
       const sections = state.sections || [];
       const specsCols = getSpecsColumns();
-      const specRows = getSpecRows();
+      const specRows = getSpecRows().filter(r => !r.hidden);
       const annexes = (state.annexes || []).slice(0, 8);
       const axGrid = showAnnexGridRow() && annexes.length > 0;
       const axTable = showAnnexTable() && annexes.length > 0;
@@ -5034,9 +5671,10 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     document.getElementById('btnExportPng').addEventListener('click', async () => {
       const btn = document.getElementById('btnExportPng');
       btn.disabled = true;
-      btn.textContent = '⏳ جاري تجهيز الصورة...';
+      btn._html = btn._html || btn.innerHTML;
+      btn.innerHTML = '<span class="spinner"></span><span>جاري التجهيز…</span>';
       try {
-        const canvas = await renderPosterToCanvas(2);
+        const canvas = await renderPosterExport(2);
         const url = canvas.toDataURL('image/png');
         const a = document.createElement('a');
         a.href = url;
@@ -5048,16 +5686,17 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         showToast('حدث خطأ أثناء تصدير الصورة');
       } finally {
         btn.disabled = false;
-        btn.textContent = '🖼️ تصدير صورة PNG';
+        btn.innerHTML = btn._html;
       }
     });
 
     document.getElementById('btnExportPdf').addEventListener('click', async () => {
       const btn = document.getElementById('btnExportPdf');
       btn.disabled = true;
-      btn.textContent = '⏳ جاري تجهيز PDF...';
+      btn._html = btn._html || btn.innerHTML;
+      btn.innerHTML = '<span class="spinner"></span><span>جاري التجهيز…</span>';
       try {
-        const canvas = await renderPosterToCanvas(2);
+        const canvas = await renderPosterExport(2);
         const imgData = canvas.toDataURL('image/png');
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [540, 960], compress: true });
@@ -5070,9 +5709,1034 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         showToast('حدث خطأ أثناء تصدير PDF');
       } finally {
         btn.disabled = false;
-        btn.textContent = '📄 تصدير PDF';
+        btn.innerHTML = btn._html;
       }
     });
+
+    // =========================================================================
+    // PRO LAYER — modes, free layout, color wells, undo/redo, zoom, WYSIWYG export
+    // =========================================================================
+    (function proLayer() {
+      const $ = (id) => document.getElementById(id);
+      const posterEl = () => $('posterCanvas');
+      const STATUS_DEFAULT = { available: '#22c55e', sold: '#ef4444', reserved: '#f59e0b' };
+      const BLOCKS = [
+        { key: 'logo', sel: '#posterLogoImg', name: 'الشعار' },
+        { key: 'title', sel: '#posterTitlePill', name: 'العنوان' },
+        { key: 'tray', sel: '#posterMainTray', name: 'جدول الشقق' },
+        { key: 'specs', sel: '#posterSpecsCard', name: 'جدول الأسعار' },
+        { key: 'annexLevel', sel: '#posterAnnexLevelCard', name: 'دور الملاحق' },
+        { key: 'annexTable', sel: '#posterAnnexCard', name: 'جدول الملاحق' },
+        { key: 'legend', sel: '#posterLegendDock', name: 'دليل الحالات' }
+      ];
+      let uiMode = 'edit';
+      let statusPaint = 'cycle';
+      let colorSel = [];
+      let selectedBlock = null;
+      let hoverEl = null;
+
+      const isTyping = (t) => {
+        const tag = ((t && t.tagName) || '').toLowerCase();
+        return tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable);
+      };
+      const statusLabel = (st) => ((state.labels || {})[st]) || ({ available: 'متاح', sold: 'مباع', reserved: 'محجوز' })[st] || st;
+
+      // ---------------------------------------------------------------- color math
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      function parseColor(str) {
+        if (!str) return null;
+        const s = String(str).trim();
+        let m = s.match(/^#([0-9a-f]{3,8})$/i);
+        if (m) {
+          let h = m[1];
+          if (h.length === 3 || h.length === 4) h = h.split('').map(c => c + c).join('');
+          if (h.length !== 6 && h.length !== 8) return null;
+          return {
+            r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16),
+            a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1
+          };
+        }
+        m = s.match(/^rgba?\(([^)]+)\)$/i);
+        if (m) {
+          const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);
+          return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+        }
+        return null;
+      }
+      const hex2 = (n) => clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0');
+      function toHex(c, withAlpha = true) {
+        if (!c) return '';
+        let h = '#' + hex2(c.r) + hex2(c.g) + hex2(c.b);
+        if (withAlpha && c.a < 0.995) h += hex2(c.a * 255);
+        return h;
+      }
+      const mix = (c, t, p) => ({ r: c.r + (t.r - c.r) * p, g: c.g + (t.g - c.g) * p, b: c.b + (t.b - c.b) * p, a: c.a });
+      const WHITE = { r: 255, g: 255, b: 255, a: 1 };
+      const BLACK = { r: 0, g: 0, b: 0, a: 1 };
+      const rgba = (c, a) => `rgba(${Math.round(c.r)}, ${Math.round(c.g)}, ${Math.round(c.b)}, ${(+a).toFixed(3)})`;
+      function glassFill(str, baseAlpha) {
+        const c = parseColor(str);
+        if (!c) return null;
+        const a = baseAlpha != null ? baseAlpha * c.a : c.a;
+        const top = mix(c, WHITE, 0.14);
+        const bot = mix(c, BLACK, 0.16);
+        return {
+          bg: `linear-gradient(155deg, ${rgba(top, a)} 0%, ${rgba(bot, a * 0.9)} 100%)`,
+          bd: rgba(mix(c, WHITE, 0.5), Math.min(1, a + 0.2)),
+          glow: rgba(mix(c, BLACK, 0.45), 0.34),
+          inner: rgba(mix(c, WHITE, 0.75), 0.58)
+        };
+      }
+      function rgbToHsv({ r, g, b }) {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+        let h = 0;
+        if (d) {
+          if (max === r) h = ((g - b) / d) % 6;
+          else if (max === g) h = (b - r) / d + 2;
+          else h = (r - g) / d + 4;
+          h *= 60; if (h < 0) h += 360;
+        }
+        return { h, s: max ? d / max : 0, v: max };
+      }
+      function hsvToRgb(h, s, v) {
+        const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) [r, g, b] = [c, x, 0];
+        else if (h < 120) [r, g, b] = [x, c, 0];
+        else if (h < 180) [r, g, b] = [0, c, x];
+        else if (h < 240) [r, g, b] = [0, x, c];
+        else if (h < 300) [r, g, b] = [x, 0, c];
+        else [r, g, b] = [c, 0, x];
+        return { r: (r + m) * 255, g: (g + m) * 255, b: (b + m) * 255 };
+      }
+      function hslHex(h, s, l) {
+        s /= 100; l /= 100;
+        const k = (n) => (n + h / 30) % 12;
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        return toHex({ r: f(0) * 255, g: f(8) * 255, b: f(4) * 255, a: 1 });
+      }
+
+      // ---------------------------------------------------------------- recent colors
+      const RECENT_KEY = 'bt_recent_colors';
+      function getRecent() { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch (e) { return []; } }
+      function pushRecent(c) {
+        if (!c) return;
+        const list = getRecent().filter(x => x.toLowerCase() !== c.toLowerCase());
+        list.unshift(c);
+        try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 12))); } catch (e) {}
+      }
+
+      // ---------------------------------------------------------------- tagging
+      function ck(el, key, name, status) {
+        if (!el) return;
+        el.dataset.ck = key;
+        if (name) el.dataset.ckName = name;
+        if (status) el.dataset.ckStatus = status; else delete el.dataset.ckStatus;
+      }
+      function tagPoster() {
+        const P = posterEl();
+        if (!P) return;
+        ck($('posterTitlePill'), 'title', 'العنوان');
+        ck($('posterMainTray'), 'tray', 'خلفية جدول الشقق');
+        ck(P.querySelector('.specs-panel'), 'specsPanel', 'خلفية جدول الأسعار');
+        ck($('posterAnnexLevelCard'), 'annexLevel', 'خلفية دور الملاحق');
+        ck(P.querySelector('.annex-panel'), 'annexPanel', 'خلفية جدول الملاحق');
+        ck($('posterLegendDock'), 'legendDock', 'خلفية دليل الحالات');
+
+        P.querySelectorAll('[data-unit-id]').forEach(el => {
+          const f = findUnitById(el.dataset.unitId);
+          const u = f && f.unit;
+          const half = el.dataset.half;
+          let name = '', st = '';
+          if (u) {
+            if (u.split && half) {
+              name = half === 'left' ? u.split.leftName : u.split.rightName;
+              st = half === 'left' ? u.split.leftStatus : u.split.rightStatus;
+            } else { name = u.code; st = u.status; }
+          }
+          ck(el, 'u:' + el.dataset.unitId + (half ? ':' + half : ''), 'الوحدة ' + (name || ''), st);
+        });
+        P.querySelectorAll('[data-edit-floor]').forEach(el => {
+          const fl = (state.floors || []).find(f => f.id === el.dataset.editFloor);
+          ck(el, 'fl:' + el.dataset.editFloor, 'مسمى ' + (fl ? fl.name : 'الدور'));
+        });
+        P.querySelectorAll('[data-edit-section]').forEach(el => {
+          const s = (state.sections || [])[Number(el.dataset.editSection)];
+          ck(el, 'sec:' + (s ? s.id : el.dataset.editSection), 'القسم ' + (s ? s.name : ''), s && s.status === 'sold' ? 'sold' : '');
+        });
+        P.querySelectorAll('[data-edit-floor-header]').forEach(el => ck(el, 'railCorner', 'رأس عمود الأدوار'));
+
+        const sg = $('posterSpecsGrid');
+        if (sg) {
+          const cols = getSpecsColumns();
+          sg.querySelectorAll('.specs-head-corner').forEach(el => ck(el, 'specsCorner', 'ركن جدول الأسعار'));
+          sg.querySelectorAll('.specs-row').forEach(row => {
+            const lab = row.querySelector('[data-edit-spec-row]');
+            const rowId = lab ? lab.dataset.editSpecRow : 'head';
+            if (lab) ck(lab, 'sl:' + rowId, 'عنوان صف «' + lab.textContent.trim() + '»');
+            row.querySelectorAll('[data-edit-spec-col]').forEach(el => {
+              const c = cols[Number(el.dataset.editSpecCol)];
+              const cid = c ? c.id : el.dataset.editSpecCol;
+              if (el.classList.contains('specs-head-cell')) ck(el, 'sh:' + cid, 'عنوان «' + el.textContent.trim() + '»');
+              else ck(el, 'sc:' + cid + ':' + rowId, 'خلية ' + ((c && c.label) || ''));
+            });
+          });
+        }
+        const ag = $('posterAnnexGrid');
+        if (ag) {
+          ag.querySelectorAll('.annex-head-corner').forEach(el => ck(el, 'axCorner', 'عنوان جدول الملاحق'));
+          ag.querySelectorAll('.annex-row').forEach(row => {
+            const lab = row.querySelector('[data-edit-spec-row]');
+            const rowId = lab ? lab.dataset.editSpecRow : 'head';
+            if (lab) ck(lab, 'axl:' + rowId, 'عنوان صف «' + lab.textContent.trim() + '»');
+            row.querySelectorAll('[data-edit-annex-id]').forEach(el => {
+              const a = (state.annexes || []).find(x => x.id === el.dataset.editAnnexId);
+              if (el.classList.contains('annex-head-cell')) ck(el, 'axh:' + el.dataset.editAnnexId, (a ? a.name : 'ملحق'), a ? a.status : '');
+              else ck(el, 'axv:' + el.dataset.editAnnexId + ':' + rowId, 'خلية ' + (a ? a.name : ''));
+            });
+          });
+        }
+        const al = $('posterAnnexLevelCard');
+        if (al) {
+          al.querySelectorAll('.annex-capsule[data-edit-annex-id]').forEach(el => {
+            const a = (state.annexes || []).find(x => x.id === el.dataset.editAnnexId);
+            ck(el, 'axc:' + el.dataset.editAnnexId, (a ? a.name : 'ملحق'), a ? a.status : '');
+          });
+          al.querySelectorAll('[data-edit-annex-level]').forEach(el => ck(el, 'axLevelBadge', 'مسمى دور الملاحق'));
+        }
+        P.querySelectorAll('#posterLegendDock [data-edit-legend]').forEach(el => {
+          const st = el.dataset.editLegend;
+          ck(el, 'lg:' + st, 'نص «' + statusLabel(st) + '» في الدليل');
+          ck(el.querySelector('.legend-swatch'), 'lgs:' + st, 'لون حالة «' + statusLabel(st) + '»', st);
+        });
+
+        BLOCKS.forEach(b => { const el = P.querySelector(b.sel); if (el) el.dataset.block = b.key; });
+        if (!$('snapGuideV')) {
+          const g = document.createElement('div'); g.className = 'snap-guide v'; g.id = 'snapGuideV'; P.appendChild(g);
+          const h = document.createElement('div'); h.className = 'snap-guide h'; h.id = 'snapGuideH'; P.appendChild(h);
+        }
+      }
+
+      // ---------------------------------------------------------------- colors
+      let themeStyleEl = null;
+      function applyTheme() {
+        if (!themeStyleEl) {
+          themeStyleEl = document.createElement('style');
+          themeStyleEl.id = 'themeOverrides';
+          document.head.appendChild(themeStyleEl);
+        }
+        const th = (state.theme && state.theme.status) || {};
+        let css = '';
+        ['available', 'sold', 'reserved'].forEach(st => {
+          const c = th[st];
+          if (!c) return;
+          const g = glassFill(c, 0.88);
+          if (!g) return;
+          css += `.poster-canvas .unit-cell--${st}, .poster-canvas .annex-head-cell--${st}, .poster-canvas .legend-swatch--${st} {
+            background: ${g.bg} !important; border-color: ${g.bd} !important;
+            box-shadow: inset 0 1.5px 1px ${g.inner}, 0 8px 22px ${g.glow} !important; }\n`;
+          css += `.dot-${st}, .pf-${st[0]} { background: ${c} !important; border-color: ${toHex(mix(parseColor(c), WHITE, 0.4), false)} !important; }\n`;
+        });
+        themeStyleEl.textContent = css;
+      }
+      function applyColors() {
+        const P = posterEl();
+        if (!P) return;
+        const colors = state.colors || {};
+        P.querySelectorAll('[data-ck]').forEach(el => {
+          const c = colors[el.dataset.ck];
+          const g = c && c.bg ? glassFill(c.bg) : null;
+          el.classList.toggle('ck-bg', !!g);
+          el.classList.toggle('ck-fg', !!(c && c.fg));
+          if (g) { el.style.setProperty('--ck-bg', g.bg); el.style.setProperty('--ck-bd', g.bd); }
+          else { el.style.removeProperty('--ck-bg'); el.style.removeProperty('--ck-bd'); }
+          if (c && c.fg) el.style.setProperty('--ck-fg', c.fg); else el.style.removeProperty('--ck-fg');
+        });
+        applyTheme();
+      }
+      function getElColor(key, prop) { const c = (state.colors || {})[key]; return (c && c[prop]) || null; }
+      function setElColors(keys, prop, value) {
+        state.colors = state.colors || {};
+        keys.forEach(k => {
+          const c = Object.assign({}, state.colors[k] || {});
+          if (value) c[prop] = value; else delete c[prop];
+          if (c.bg || c.fg) state.colors[k] = c; else delete state.colors[k];
+        });
+      }
+      function setThemeStatus(st, value) {
+        state.theme = state.theme || {};
+        state.theme.status = Object.assign({}, state.theme.status || {});
+        if (value) state.theme.status[st] = value; else delete state.theme.status[st];
+      }
+      const themeStatus = (st) => (state.theme && state.theme.status && state.theme.status[st]) || null;
+
+      // ---------------------------------------------------------------- layout
+      const getLayout = (k) => Object.assign({ x: 0, y: 0, s: 1 }, (state.layout && state.layout[k]) || {});
+      function setLayout(k, L) {
+        state.layout = state.layout || {};
+        const clean = { x: Math.round(L.x || 0), y: Math.round(L.y || 0), s: Math.round((L.s || 1) * 100) / 100 };
+        if (!clean.x && !clean.y && clean.s === 1) delete state.layout[k]; else state.layout[k] = clean;
+      }
+      const blockEl = (k) => { const b = BLOCKS.find(x => x.key === k); return b ? posterEl().querySelector(b.sel) : null; };
+      function applyBlockTransform(k) {
+        const el = blockEl(k);
+        if (!el) return;
+        const L = getLayout(k);
+        const on = L.x || L.y || L.s !== 1;
+        el.style.transform = on ? `translate(${L.x}px, ${L.y}px) scale(${L.s})` : '';
+        el.style.transformOrigin = on ? 'center center' : '';
+        el.style.position = on ? 'relative' : '';
+        el.style.zIndex = on ? '3' : '';
+      }
+      function applyLayout() { BLOCKS.forEach(b => applyBlockTransform(b.key)); }
+      function blockBase(k) {
+        const el = blockEl(k);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        if (!r.width) return null;
+        const pr = posterEl().getBoundingClientRect();
+        const sc = window.__posterScale || 1;
+        const L = getLayout(k);
+        return {
+          cx: ((r.left + r.right) / 2 - pr.left) / sc - L.x,
+          cy: ((r.top + r.bottom) / 2 - pr.top) / sc - L.y,
+          h: r.height / sc / (L.s || 1)
+        };
+      }
+
+      // ---------------------------------------------------------------- selection marks
+      function refreshMarks() {
+        const P = posterEl();
+        if (!P) return;
+        P.querySelectorAll('.ck-selected').forEach(n => n.classList.remove('ck-selected'));
+        P.querySelectorAll('.blk-selected').forEach(n => n.classList.remove('blk-selected'));
+        if (uiMode === 'color') {
+          colorSel.forEach(k => P.querySelectorAll(`[data-ck="${CSS.escape(k)}"]`).forEach(n => n.classList.add('ck-selected')));
+        }
+        if (uiMode === 'layout' && selectedBlock) {
+          const el = blockEl(selectedBlock);
+          if (el) el.classList.add('blk-selected');
+        }
+      }
+
+      // ---------------------------------------------------------------- render hook
+      const baseRenderPoster = renderPosterDOM;
+      renderPosterDOM = function () {
+        baseRenderPoster();
+        tagPoster();
+        applyColors();
+        applyLayout();
+        refreshMarks();
+        syncStatusChips();
+        syncThemeWells();
+        posterEl().classList.toggle('no-glass', !getOpt('glass'));
+        document.querySelectorAll('.toggle[data-opt]').forEach(t => t.classList.toggle('on', getOpt(t.dataset.opt)));
+        if (cinspOpen) refreshInspectorWells();
+        updateLayoutInspector();
+      };
+
+      // ---------------------------------------------------------------- undo / redo
+      const undoStack = [];
+      const redoStack = [];
+      let lastSnap = JSON.stringify(state);
+      let lastPushAt = 0;
+      let restoring = false;
+      const baseSave = saveState;
+      saveState = function () {
+        baseSave();
+        if (restoring) return;
+        const cur = JSON.stringify(state);
+        if (cur === lastSnap) return;
+        const now = Date.now();
+        if (now - lastPushAt > 700 || !undoStack.length) {
+          undoStack.push(lastSnap);
+          if (undoStack.length > 60) undoStack.shift();
+        }
+        lastPushAt = now;
+        lastSnap = cur;
+        redoStack.length = 0;
+        updateUndoUi();
+      };
+      function restoreSnap(snap) {
+        restoring = true;
+        state = JSON.parse(snap);
+        lastSnap = snap;
+        baseSave();
+        restoring = false;
+        selectedUnitId = null;
+        selectedAnnexId = null;
+        colorSel = colorSel.filter(Boolean);
+        renderAll();
+      }
+      function undo() {
+        if (!undoStack.length) return;
+        redoStack.push(JSON.stringify(state));
+        restoreSnap(undoStack.pop());
+        lastPushAt = 0;
+        updateUndoUi();
+        showToast('تم التراجع');
+      }
+      function redo() {
+        if (!redoStack.length) return;
+        undoStack.push(JSON.stringify(state));
+        restoreSnap(redoStack.pop());
+        lastPushAt = 0;
+        updateUndoUi();
+        showToast('تمت الإعادة');
+      }
+      function updateUndoUi() {
+        const u = $('btnUndo'), r = $('btnRedo');
+        if (u) u.disabled = !undoStack.length;
+        if (r) r.disabled = !redoStack.length;
+      }
+
+      // ---------------------------------------------------------------- zoom
+      function zoomTo(z) { window.__zoomLevel = z; fitPosterScale(); }
+      function zoomStep(dir) {
+        const cur = window.__posterScale || 0.3;
+        const next = dir > 0 ? cur * 1.2 : cur / 1.2;
+        zoomTo(clamp(next, 0.1, 2));
+      }
+
+      // ---------------------------------------------------------------- modes
+      function setMode(m) {
+        uiMode = m;
+        clickMode = m === 'status' ? statusPaint : (m === 'edit' ? 'edit' : m);
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+        document.querySelectorAll('.sub-pane').forEach(p => p.classList.toggle('active', p.dataset.sub === m));
+        const P = posterEl();
+        P.classList.toggle('mode-color', m === 'color');
+        P.classList.toggle('mode-layout', m === 'layout');
+        if (m !== 'color') { colorSel = []; closeInspector(); if (hoverEl) { hoverEl.classList.remove('ck-hover'); hoverEl = null; } }
+        if (m !== 'layout') selectedBlock = null;
+        refreshMarks();
+        updateLayoutInspector();
+      }
+      function syncStatusChips() {
+        document.querySelectorAll('.st-chip[data-status]').forEach(ch => {
+          const st = ch.dataset.status;
+          const lbl = ch.querySelector('.st-lbl');
+          if (lbl && st !== 'cycle') lbl.textContent = statusLabel(st);
+        });
+      }
+
+      // ---------------------------------------------------------------- poster interactions
+      function onPosterClickCapture(e) {
+        if (uiMode !== 'color' && uiMode !== 'layout') return;
+        e.stopPropagation();
+        e.preventDefault();
+        if (uiMode !== 'color') return;
+        const el = e.target.closest('[data-ck]');
+        if (!el) { colorSel = []; closeInspector(); refreshMarks(); return; }
+        const key = el.dataset.ck;
+        if (e.shiftKey || e.ctrlKey || e.metaKey) {
+          colorSel = colorSel.includes(key) ? colorSel.filter(k => k !== key) : colorSel.concat(key);
+        } else {
+          colorSel = [key];
+        }
+        refreshMarks();
+        if (!colorSel.length) { closeInspector(); return; }
+        openInspector(el);
+      }
+
+      let drag = null;
+      function onPosterPointerDown(e) {
+        if (uiMode !== 'layout' || e.button !== 0) return;
+        const el = e.target.closest('[data-block]');
+        e.preventDefault();
+        e.stopPropagation();
+        if (!el) { selectedBlock = null; refreshMarks(); updateLayoutInspector(); return; }
+        const k = el.dataset.block;
+        selectedBlock = k;
+        refreshMarks();
+        updateLayoutInspector();
+        const L = getLayout(k);
+        drag = { k, sx: e.clientX, sy: e.clientY, lx: L.x, ly: L.y, s: L.s, base: blockBase(k), moved: false };
+        window.addEventListener('pointermove', onDragMove);
+        window.addEventListener('pointerup', onDragEnd, { once: true });
+      }
+      function onDragMove(e) {
+        if (!drag) return;
+        const sc = window.__posterScale || 1;
+        let nx = drag.lx + (e.clientX - drag.sx) / sc;
+        let ny = drag.ly + (e.clientY - drag.sy) / sc;
+        if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 3) return;
+        drag.moved = true;
+        posterEl().classList.add('is-dragging');
+        let snapV = false, snapH = false;
+        if (!e.altKey && drag.base) {
+          const tol = 8 / Math.max(0.35, sc * 2);
+          if (Math.abs(drag.base.cx + nx - 540) < tol) { nx = 540 - drag.base.cx; snapV = true; }
+          if (Math.abs(nx) < tol) nx = 0;
+          if (Math.abs(ny) < tol) { ny = 0; snapH = true; }
+        }
+        setLayout(drag.k, { x: nx, y: ny, s: drag.s });
+        applyBlockTransform(drag.k);
+        $('snapGuideV').classList.toggle('show', snapV);
+        const gh = $('snapGuideH');
+        if (snapH && drag.base) { gh.style.top = drag.base.cy + 'px'; gh.classList.add('show'); } else gh.classList.remove('show');
+        updateLayoutInspector();
+      }
+      function onDragEnd() {
+        window.removeEventListener('pointermove', onDragMove);
+        posterEl().classList.remove('is-dragging');
+        $('snapGuideV').classList.remove('show');
+        $('snapGuideH').classList.remove('show');
+        if (drag && drag.moved) saveState();
+        drag = null;
+      }
+      function onPosterHover(e) {
+        if (uiMode !== 'color') return;
+        const el = e.target.closest('[data-ck]');
+        if (el === hoverEl) return;
+        if (hoverEl) hoverEl.classList.remove('ck-hover');
+        hoverEl = el;
+        if (el) el.classList.add('ck-hover');
+      }
+
+      // ---------------------------------------------------------------- layout inspector
+      function updateLayoutInspector() {
+        const box = $('layoutInspector');
+        if (!box) return;
+        box.classList.toggle('show', uiMode === 'layout');
+        if (uiMode !== 'layout') return;
+        const has = !!selectedBlock && !!blockEl(selectedBlock);
+        box.querySelector('.li-empty').style.display = has ? 'none' : '';
+        box.querySelectorAll('.li-when').forEach(n => { n.style.display = has ? '' : 'none'; });
+        if (!has) return;
+        const L = getLayout(selectedBlock);
+        const b = BLOCKS.find(x => x.key === selectedBlock);
+        $('liName').textContent = b ? b.name : '';
+        const ix = $('liX'), iy = $('liY');
+        if (document.activeElement !== ix) ix.value = Math.round(L.x);
+        if (document.activeElement !== iy) iy.value = Math.round(-L.y);
+        $('liS').value = Math.round(L.s * 100);
+        $('liSVal').textContent = Math.round(L.s * 100) + '%';
+      }
+      function bindLayoutInspector() {
+        const commit = (live) => {
+          if (!selectedBlock) return;
+          const L = getLayout(selectedBlock);
+          L.x = Number($('liX').value) || 0;
+          L.y = -(Number($('liY').value) || 0);
+          L.s = clamp((Number($('liS').value) || 100) / 100, 0.4, 1.8);
+          setLayout(selectedBlock, L);
+          applyBlockTransform(selectedBlock);
+          $('liSVal').textContent = Math.round(L.s * 100) + '%';
+          if (!live) saveState();
+        };
+        ['liX', 'liY'].forEach(id => {
+          $(id).addEventListener('input', () => commit(true));
+          $(id).addEventListener('change', () => commit(false));
+        });
+        $('liS').addEventListener('input', () => commit(true));
+        $('liS').addEventListener('change', () => commit(false));
+        $('liCenter').addEventListener('click', () => {
+          if (!selectedBlock) return;
+          const base = blockBase(selectedBlock);
+          if (!base) return;
+          const L = getLayout(selectedBlock);
+          L.x = 540 - base.cx;
+          setLayout(selectedBlock, L); applyBlockTransform(selectedBlock); saveState(); updateLayoutInspector();
+        });
+        $('liReset').addEventListener('click', () => {
+          if (!selectedBlock) return;
+          setLayout(selectedBlock, { x: 0, y: 0, s: 1 }); applyBlockTransform(selectedBlock); saveState(); updateLayoutInspector();
+        });
+      }
+      function nudge(dx, dy) {
+        if (!selectedBlock) return;
+        const L = getLayout(selectedBlock);
+        L.x += dx; L.y += dy;
+        setLayout(selectedBlock, L);
+        applyBlockTransform(selectedBlock);
+        updateLayoutInspector();
+        saveState();
+      }
+
+      // ---------------------------------------------------------------- color well component
+      function createColorWell(opts) {
+        const el = document.createElement('div');
+        el.className = 'cwell is-empty';
+        el.innerHTML = `<button type="button" class="cwell-swatch" title="ألوان سريعة + قطّارة"><span class="cwell-chip"><span class="cwell-fill"></span></span></button><button type="button" class="cwell-caret" title="لوحة الألوان الكاملة"><svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></button>`;
+        const fill = el.querySelector('.cwell-fill');
+        let value = null;
+        const api = {
+          el,
+          seed: opts.seed || (() => '#ffffff'),
+          get value() { return value; },
+          set(v) { value = v || null; fill.style.background = value || ''; el.classList.toggle('is-empty', !value); },
+          emit(v, live) {
+            api.set(v);
+            if (opts.onChange) opts.onChange(v, !!live);
+            if (!live && v) pushRecent(v);
+          }
+        };
+        el.querySelector('.cwell-swatch').addEventListener('click', (e) => { e.stopPropagation(); openPopover(api); });
+        el.querySelector('.cwell-caret').addEventListener('click', (e) => { e.stopPropagation(); openPanel(api); });
+        return api;
+      }
+
+      // ---- quick grid popover
+      const GRAYS = Array.from({ length: 12 }, (_, i) => hslHex(0, 0, 100 - Math.round(i * 100 / 11)));
+      const HUES = [0, 22, 40, 52, 85, 140, 168, 190, 212, 238, 268, 318];
+      const LIGHTS = [90, 78, 64, 52, 40, 28];
+      let popover = null, popTarget = null;
+      function buildPopover() {
+        popover = document.createElement('div');
+        popover.className = 'cw-popover';
+        popover.dir = 'ltr';
+        let grid = GRAYS.map(c => `<button type="button" class="cw-sw" data-c="${c}" style="background:${c}" title="${c}"></button>`).join('');
+        LIGHTS.forEach(l => HUES.forEach(h => {
+          const c = hslHex(h, h === 52 ? 92 : 82, l);
+          grid += `<button type="button" class="cw-sw" data-c="${c}" style="background:${c}" title="${c}"></button>`;
+        }));
+        popover.innerHTML = `<div class="cw-grid">${grid}</div>
+          <div class="cw-sub">ألوان مستخدمة مؤخراً</div><div class="cw-recent"></div>
+          <div class="cw-pop-foot">
+            <button type="button" class="cw-foot-btn" data-act="more">ألوان أخرى…</button>
+            <button type="button" class="cw-foot-btn" data-act="none">افتراضي</button>
+            <button type="button" class="cw-foot-btn cw-eye" data-act="eye" title="قطّارة — التقط لوناً من أي مكان على الشاشة"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5"/><path d="M17 2.5a2.1 2.1 0 013 3l-2 2-3-3z"/><path d="M15 7.5L6 16.5 5 20l3.5-1 9-9"/></svg></button>
+          </div>`;
+        document.body.appendChild(popover);
+        popover.addEventListener('mousedown', e => e.stopPropagation());
+        popover.addEventListener('click', async (e) => {
+          const sw = e.target.closest('.cw-sw');
+          if (sw && popTarget) { popTarget.emit(sw.dataset.c, false); closePopover(); return; }
+          const act = e.target.closest('[data-act]');
+          if (!act || !popTarget) return;
+          const t = popTarget;
+          if (act.dataset.act === 'none') { t.emit(null, false); closePopover(); }
+          else if (act.dataset.act === 'more') { closePopover(); openPanel(t); }
+          else if (act.dataset.act === 'eye') {
+            closePopover();
+            const c = await pickFromScreen();
+            if (c) t.emit(c, false);
+          }
+        });
+      }
+      function placeNear(box, anchorRect, w, h) {
+        let x = anchorRect.left;
+        let y = anchorRect.bottom + 6;
+        if (x + w > innerWidth - 8) x = innerWidth - w - 8;
+        if (y + h > innerHeight - 8) y = Math.max(8, anchorRect.top - h - 6);
+        box.style.left = Math.max(8, x) + 'px';
+        box.style.top = Math.max(8, y) + 'px';
+      }
+      function openPopover(api) {
+        if (!popover) buildPopover();
+        popTarget = api;
+        const cur = (api.value || '').toLowerCase();
+        popover.querySelectorAll('.cw-grid .cw-sw').forEach(s => s.classList.toggle('is-current', s.dataset.c.toLowerCase() === cur));
+        popover.querySelector('.cw-recent').innerHTML = getRecent().map(c => `<button type="button" class="cw-sw" data-c="${c}" style="background:${c}" title="${c}"></button>`).join('');
+        popover.querySelector('.cw-eye').style.display = window.EyeDropper ? '' : 'none';
+        popover.classList.add('show');
+        placeNear(popover, api.el.getBoundingClientRect(), popover.offsetWidth, popover.offsetHeight);
+      }
+      function closePopover() { if (popover) popover.classList.remove('show'); popTarget = null; }
+      async function pickFromScreen() {
+        if (!window.EyeDropper) { showToast('القطّارة غير مدعومة في هذا المتصفح — استخدم Chrome أو Edge'); return null; }
+        try { const r = await new window.EyeDropper().open(); return r && r.sRGBHex ? toHex(parseColor(r.sRGBHex) || { r: 0, g: 0, b: 0, a: 1 }) : null; }
+        catch (e) { return null; }
+      }
+
+      // ---- full color panel
+      let panel = null, panelTarget = null, hsv = { h: 0, s: 0, v: 1, a: 1 }, panelOrig = null, svCtx = null;
+      function buildPanel() {
+        panel = document.createElement('div');
+        panel.className = 'cw-panel';
+        panel.dir = 'ltr';
+        panel.innerHTML = `
+          <div class="cw-panel-head"><span>لوحة الألوان</span><button type="button" class="cw-x" title="إغلاق">✕</button></div>
+          <div class="cw-panel-body">
+            <div class="cw-sv"><canvas width="248" height="150"></canvas><div class="cw-knob"></div></div>
+            <div class="cw-range hue"><input type="range" min="0" max="360" step="1" class="cw-hue"></div>
+            <div class="cw-range alpha"><div class="cw-alpha-fill"></div><input type="range" min="0" max="100" step="1" class="cw-alpha"></div>
+            <div class="cw-row">
+              <div class="cw-compare" title="يسار: اللون الأصلي — يمين: الجديد"><span class="cw-old"></span><span class="cw-new"></span></div>
+              <input class="cw-hex" maxlength="9" spellcheck="false">
+              <button type="button" class="cw-icon-btn cw-eye2" title="قطّارة"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5"/><path d="M17 2.5a2.1 2.1 0 013 3l-2 2-3-3z"/><path d="M15 7.5L6 16.5 5 20l3.5-1 9-9"/></svg></button>
+            </div>
+            <div class="cw-rgb">
+              <label>R<input class="cw-num" data-ch="r" type="number" min="0" max="255"></label>
+              <label>G<input class="cw-num" data-ch="g" type="number" min="0" max="255"></label>
+              <label>B<input class="cw-num" data-ch="b" type="number" min="0" max="255"></label>
+              <label>A%<input class="cw-num" data-ch="a" type="number" min="0" max="100"></label>
+            </div>
+            <div class="cw-recent"></div>
+          </div>
+          <div class="cw-panel-foot">
+            <button type="button" class="btn btn-sm btn-primary" data-act="done">تم</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-act="revert">استرجاع الأصلي</button>
+          </div>`;
+        document.body.appendChild(panel);
+        panel.addEventListener('mousedown', e => e.stopPropagation());
+        svCtx = panel.querySelector('canvas').getContext('2d');
+
+        // drag window by header
+        const head = panel.querySelector('.cw-panel-head');
+        head.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('.cw-x')) return;
+          const r = panel.getBoundingClientRect();
+          const ox = e.clientX - r.left, oy = e.clientY - r.top;
+          const mv = (ev) => {
+            panel.style.left = clamp(ev.clientX - ox, 0, innerWidth - r.width) + 'px';
+            panel.style.top = clamp(ev.clientY - oy, 0, innerHeight - 40) + 'px';
+          };
+          window.addEventListener('pointermove', mv);
+          window.addEventListener('pointerup', () => window.removeEventListener('pointermove', mv), { once: true });
+        });
+        panel.querySelector('.cw-x').addEventListener('click', closePanel);
+
+        const sv = panel.querySelector('.cw-sv');
+        const svPick = (ev) => {
+          const r = sv.getBoundingClientRect();
+          hsv.s = clamp((ev.clientX - r.left) / r.width, 0, 1);
+          hsv.v = clamp(1 - (ev.clientY - r.top) / r.height, 0, 1);
+          syncPanel(true);
+        };
+        sv.addEventListener('pointerdown', (e) => {
+          svPick(e);
+          const mv = (ev) => svPick(ev);
+          window.addEventListener('pointermove', mv);
+          window.addEventListener('pointerup', () => { window.removeEventListener('pointermove', mv); syncPanel(false); }, { once: true });
+        });
+        const hue = panel.querySelector('.cw-hue');
+        hue.addEventListener('input', () => { hsv.h = Number(hue.value); syncPanel(true); });
+        hue.addEventListener('change', () => syncPanel(false));
+        const al = panel.querySelector('.cw-alpha');
+        al.addEventListener('input', () => { hsv.a = Number(al.value) / 100; syncPanel(true); });
+        al.addEventListener('change', () => syncPanel(false));
+        panel.querySelector('.cw-hex').addEventListener('change', (e) => {
+          let v = e.target.value.trim();
+          if (v && v[0] !== '#') v = '#' + v;
+          const c = parseColor(v);
+          if (c) { setHsvFrom(c); syncPanel(false); } else syncPanel(true, true);
+        });
+        panel.querySelectorAll('.cw-num').forEach(inp => inp.addEventListener('change', () => {
+          const c = currentRgb();
+          const ch = inp.dataset.ch;
+          const n = Number(inp.value) || 0;
+          if (ch === 'a') c.a = clamp(n, 0, 100) / 100; else c[ch] = clamp(n, 0, 255);
+          setHsvFrom(c); syncPanel(false);
+        }));
+        panel.querySelector('.cw-eye2').addEventListener('click', async () => {
+          const c = await pickFromScreen();
+          if (c) { setHsvFrom(parseColor(c)); syncPanel(false); }
+        });
+        panel.querySelector('.cw-recent').addEventListener('click', (e) => {
+          const sw = e.target.closest('.cw-sw');
+          if (sw) { setHsvFrom(parseColor(sw.dataset.c)); syncPanel(false); }
+        });
+        panel.querySelector('[data-act="done"]').addEventListener('click', closePanel);
+        panel.querySelector('[data-act="revert"]').addEventListener('click', () => {
+          if (!panelTarget) return;
+          panelTarget.emit(panelOrig, false);
+          if (panelOrig) { setHsvFrom(parseColor(panelOrig)); syncPanel(true, true); }
+        });
+      }
+      function setHsvFrom(c) {
+        if (!c) return;
+        const h = rgbToHsv(c);
+        hsv = { h: h.s ? h.h : hsv.h, s: h.s, v: h.v, a: c.a == null ? 1 : c.a };
+      }
+      function currentRgb() { const c = hsvToRgb(hsv.h, hsv.s, hsv.v); c.a = hsv.a; return c; }
+      let rafPending = false;
+      function syncPanel(live, noEmit) {
+        const c = currentRgb();
+        const hex = toHex(c);
+        // SV field
+        const cv = panel.querySelector('canvas');
+        const w = cv.width, h = cv.height;
+        svCtx.fillStyle = toHex(Object.assign(hsvToRgb(hsv.h, 1, 1), { a: 1 }), false);
+        svCtx.fillRect(0, 0, w, h);
+        let g = svCtx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        svCtx.fillStyle = g; svCtx.fillRect(0, 0, w, h);
+        g = svCtx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+        svCtx.fillStyle = g; svCtx.fillRect(0, 0, w, h);
+        const knob = panel.querySelector('.cw-knob');
+        knob.style.left = (hsv.s * 100) + '%';
+        knob.style.top = ((1 - hsv.v) * 100) + '%';
+        knob.style.background = toHex(c, false);
+        panel.querySelector('.cw-hue').value = Math.round(hsv.h);
+        panel.querySelector('.cw-alpha').value = Math.round(hsv.a * 100);
+        panel.querySelector('.cw-alpha-fill').style.background = `linear-gradient(to right, ${rgba(c, 0)}, ${rgba(c, 1)})`;
+        const hexIn = panel.querySelector('.cw-hex');
+        if (document.activeElement !== hexIn) hexIn.value = hex.toUpperCase();
+        panel.querySelectorAll('.cw-num').forEach(inp => {
+          if (document.activeElement === inp) return;
+          inp.value = inp.dataset.ch === 'a' ? Math.round(hsv.a * 100) : Math.round(c[inp.dataset.ch]);
+        });
+        panel.querySelector('.cw-new').style.background = rgba(c, c.a);
+        if (noEmit || !panelTarget) return;
+        if (live) {
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(() => { rafPending = false; if (panelTarget) panelTarget.emit(toHex(currentRgb()), true); });
+        } else {
+          panelTarget.emit(hex, false);
+        }
+      }
+      function openPanel(api) {
+        if (!panel) buildPanel();
+        panelTarget = api;
+        panelOrig = api.value;
+        const start = parseColor(api.value || api.seed()) || { r: 255, g: 255, b: 255, a: 1 };
+        setHsvFrom(start);
+        panel.querySelector('.cw-old').style.background = api.value || 'transparent';
+        panel.querySelector('.cw-recent').innerHTML = getRecent().map(c => `<button type="button" class="cw-sw" data-c="${c}" style="background:${c}" title="${c}"></button>`).join('');
+        panel.querySelector('.cw-eye2').style.display = window.EyeDropper ? '' : 'none';
+        const wasShown = panel.classList.contains('show');
+        panel.classList.add('show');
+        if (!wasShown) {
+          const host = api.el.closest('.cinsp, .panel-card') || api.el;
+          const r = host.getBoundingClientRect();
+          let x = r.left - panel.offsetWidth - 12;
+          if (x < 8) x = Math.min(innerWidth - panel.offsetWidth - 8, r.right + 12);
+          panel.style.left = x + 'px';
+          panel.style.top = clamp(r.top - 120, 8, innerHeight - panel.offsetHeight - 8) + 'px';
+        }
+        syncPanel(true, true);
+      }
+      function closePanel() { if (panel) panel.classList.remove('show'); panelTarget = null; }
+
+      // ---------------------------------------------------------------- element color inspector
+      let cinsp = null, cinspOpen = false, ciBg = null, ciFg = null, ciStatus = '';
+      function buildInspector() {
+        cinsp = document.createElement('div');
+        cinsp.className = 'cinsp';
+        cinsp.innerHTML = `
+          <div class="cinsp-head">
+            <div><div class="cinsp-kicker">تلوين العنصر</div><div class="cinsp-title"></div></div>
+            <button type="button" class="cw-x" title="إغلاق (Esc)">✕</button>
+          </div>
+          <div class="cinsp-row"><span class="cinsp-lbl">لون الخلفية</span><span class="ci-slot-bg"></span><button type="button" class="cinsp-reset" data-reset="bg" title="إعادة الافتراضي">↺</button></div>
+          <div class="cinsp-row"><span class="cinsp-lbl">لون النص</span><span class="ci-slot-fg"></span><button type="button" class="cinsp-reset" data-reset="fg" title="إعادة الافتراضي">↺</button></div>
+          <label class="cinsp-scope"><input type="checkbox" class="ci-scope"><span class="ci-scope-lbl"></span></label>
+          <div class="cinsp-foot"><span class="cinsp-count"></span><button type="button" class="btn btn-sm btn-ghost" data-act="clear">إعادة للافتراضي</button></div>`;
+        document.body.appendChild(cinsp);
+        cinsp.addEventListener('mousedown', e => e.stopPropagation());
+        ciBg = createColorWell({
+          seed: () => (ciStatus && (themeStatus(ciStatus) || STATUS_DEFAULT[ciStatus])) || '#1e3a8a',
+          onChange: (v, live) => {
+            if (scopeOn()) { setThemeStatus(ciStatus, v); setElColors(colorSel, 'bg', null); }
+            else setElColors(colorSel, 'bg', v);
+            applyColors();
+            if (!live) saveState();
+          }
+        });
+        ciFg = createColorWell({
+          seed: () => {
+            const el = posterEl().querySelector(`[data-ck="${CSS.escape(colorSel[0] || '')}"]`);
+            const c = el ? parseColor(getComputedStyle(el).color) : null;
+            return c ? toHex(c) : '#ffffff';
+          },
+          onChange: (v, live) => { setElColors(colorSel, 'fg', v); applyColors(); if (!live) saveState(); }
+        });
+        cinsp.querySelector('.ci-slot-bg').appendChild(ciBg.el);
+        cinsp.querySelector('.ci-slot-fg').appendChild(ciFg.el);
+        cinsp.querySelector('.cw-x').addEventListener('click', () => { colorSel = []; refreshMarks(); closeInspector(); });
+        cinsp.querySelector('.ci-scope').addEventListener('change', refreshInspectorWells);
+        cinsp.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
+          (b.dataset.reset === 'bg' ? ciBg : ciFg).emit(null, false);
+        }));
+        cinsp.querySelector('[data-act="clear"]').addEventListener('click', () => {
+          setElColors(colorSel, 'bg', null); setElColors(colorSel, 'fg', null);
+          if (scopeOn()) setThemeStatus(ciStatus, null);
+          applyColors(); saveState(); refreshInspectorWells();
+        });
+      }
+      const scopeOn = () => !!(ciStatus && cinsp && cinsp.querySelector('.ci-scope').checked);
+      function refreshInspectorWells() {
+        if (!cinsp) return;
+        const k = colorSel[0];
+        ciBg.set(scopeOn() ? themeStatus(ciStatus) : getElColor(k, 'bg'));
+        ciFg.set(getElColor(k, 'fg'));
+      }
+      function openInspector(el) {
+        if (!cinsp) buildInspector();
+        const single = colorSel.length === 1;
+        const first = posterEl().querySelector(`[data-ck="${CSS.escape(colorSel[0])}"]`) || el;
+        ciStatus = single ? (first.dataset.ckStatus || '') : '';
+        cinsp.querySelector('.cinsp-title').textContent = single ? (first.dataset.ckName || 'عنصر') : `${colorSel.length} عناصر محددة`;
+        cinsp.querySelector('.cinsp-count').textContent = single ? 'Shift + نقر لتحديد المزيد' : 'نفس اللون لكل العناصر المحددة';
+        const scope = cinsp.querySelector('.cinsp-scope');
+        scope.classList.toggle('show', !!ciStatus);
+        const scopeBox = cinsp.querySelector('.ci-scope');
+        if (ciStatus) {
+          cinsp.querySelector('.ci-scope-lbl').textContent = `تطبيق الخلفية على كل «${statusLabel(ciStatus)}»`;
+          scopeBox.checked = String(colorSel[0]).startsWith('lgs:');
+        } else scopeBox.checked = false;
+        refreshInspectorWells();
+        cinsp.classList.add('show');
+        cinspOpen = true;
+        const r = el.getBoundingClientRect();
+        const w = cinsp.offsetWidth, h = cinsp.offsetHeight;
+        let x = r.left - w - 16;
+        if (x < 8) x = r.right + 16;
+        if (x + w > innerWidth - 8) x = innerWidth - w - 8;
+        const y = clamp(r.top + r.height / 2 - h / 2, 70, innerHeight - h - 8);
+        cinsp.style.left = x + 'px';
+        cinsp.style.top = y + 'px';
+      }
+      function closeInspector() {
+        if (cinsp) cinsp.classList.remove('show');
+        cinspOpen = false;
+        closePopover();
+        closePanel();
+      }
+
+      // ---------------------------------------------------------------- theme wells in sidebar
+      const themeWells = [];
+      function buildThemeWells() {
+        document.querySelectorAll('.theme-row[data-theme]').forEach(row => {
+          const spec = row.dataset.theme; // status:available | el:title:fg
+          const parts = spec.split(':');
+          const slot = row.querySelector('.well-slot');
+          let api;
+          if (parts[0] === 'status') {
+            const st = parts[1];
+            api = createColorWell({
+              seed: () => themeStatus(st) || STATUS_DEFAULT[st],
+              onChange: (v, live) => { setThemeStatus(st, v); applyColors(); if (!live) saveState(); }
+            });
+            api.read = () => themeStatus(st);
+          } else {
+            const key = parts[1], prop = parts[2];
+            api = createColorWell({
+              seed: () => prop === 'fg' ? '#ffffff' : '#0f1d3a',
+              onChange: (v, live) => { setElColors([key], prop, v); applyColors(); if (!live) saveState(); }
+            });
+            api.read = () => getElColor(key, prop);
+          }
+          slot.appendChild(api.el);
+          themeWells.push(api);
+        });
+      }
+      function syncThemeWells() { themeWells.forEach(w => w.set(w.read())); }
+
+      // ---------------------------------------------------------------- WYSIWYG export
+      async function snapshotPoster(scale) {
+        await document.fonts.ready;
+        const P = posterEl();
+        const clone = P.cloneNode(true);
+        clone.style.transform = 'none';
+        clone.classList.remove('mode-color', 'mode-layout', 'is-dragging');
+        clone.querySelectorAll('.selected-unit, .ck-selected, .ck-hover, .blk-selected').forEach(n => {
+          n.classList.remove('selected-unit', 'ck-selected', 'ck-hover', 'blk-selected');
+        });
+        clone.querySelectorAll('.snap-guide, .empty-stage-hint').forEach(n => n.remove());
+        clone.querySelectorAll('.unit-empty-slot, .free-empty-floor').forEach(n => { n.style.visibility = 'hidden'; });
+        const css = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
+        const xml = new XMLSerializer().serializeToString(clone);
+        const W = 1080 * scale, H = 1920 * scale;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 1080 1920"><foreignObject x="0" y="0" width="1080" height="1920"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="width:1080px;height:1920px;"><style>${css.replace(/<\/?style[^>]*>/gi, '')}</style>${xml}</div></foreignObject></svg>`;
+        const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        const img = new Image();
+        img.decoding = 'sync';
+        await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('svg load failed')); img.src = url; });
+        await new Promise(r => setTimeout(r, 60));
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#070e1d';
+        ctx.fillRect(0, 0, W, H);
+        ctx.drawImage(img, 0, 0, W, H);
+        canvas.toDataURL('image/png').length; // throws if tainted -> triggers fallback
+        return canvas;
+      }
+      window.renderPosterExport = async function (scale = 2) {
+        try { return await snapshotPoster(scale); }
+        catch (e) { console.warn('Snapshot export failed, using canvas renderer', e); return renderPosterToCanvas(scale); }
+      };
+
+      // ---------------------------------------------------------------- wiring
+      function init() {
+        const P = posterEl();
+        P.addEventListener('click', onPosterClickCapture, true);
+        P.addEventListener('pointerdown', onPosterPointerDown, true);
+        P.addEventListener('mousemove', onPosterHover);
+        P.addEventListener('mouseleave', () => { if (hoverEl) { hoverEl.classList.remove('ck-hover'); hoverEl = null; } });
+
+        document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+        document.querySelectorAll('.st-chip[data-status]').forEach(ch => ch.addEventListener('click', () => {
+          statusPaint = ch.dataset.status;
+          document.querySelectorAll('.st-chip[data-status]').forEach(x => x.classList.toggle('active', x === ch));
+          if (uiMode === 'status') clickMode = statusPaint;
+        }));
+        const resetColors = () => {
+          state.colors = {}; state.theme = {};
+          saveState(); renderAll(); refreshInspectorWells();
+          showToast('أُعيدت كل الألوان — للتراجع Ctrl+Z');
+        };
+        $('btnResetAllColors').addEventListener('click', resetColors);
+        $('btnResetTheme').addEventListener('click', resetColors);
+        $('btnResetLayout').addEventListener('click', () => {
+          state.layout = {}; saveState(); renderAll();
+          showToast('أُعيد توزيع الأقسام — للتراجع Ctrl+Z');
+        });
+        $('btnUndo').addEventListener('click', undo);
+        $('btnRedo').addEventListener('click', redo);
+        $('btnZoomIn').addEventListener('click', () => zoomStep(1));
+        $('btnZoomOut').addEventListener('click', () => zoomStep(-1));
+        $('btnZoomFit').addEventListener('click', () => zoomTo('fit'));
+        $('stageViewport').addEventListener('wheel', (e) => {
+          if (!e.ctrlKey && !e.metaKey) return;
+          e.preventDefault();
+          zoomStep(e.deltaY < 0 ? 1 : -1);
+        }, { passive: false });
+
+        document.addEventListener('mousedown', (e) => {
+          if (popover && popover.classList.contains('show') && !popover.contains(e.target)) closePopover();
+        });
+        document.addEventListener('keydown', (e) => {
+          const typing = isTyping(e.target);
+          const mod = e.ctrlKey || e.metaKey;
+          const k = (e.key || '').toLowerCase();
+          if (mod && !typing && (k === 'z' || k === 'y')) {
+            e.preventDefault();
+            if (k === 'y' || e.shiftKey) redo(); else undo();
+            return;
+          }
+          if (mod && (k === '=' || k === '+')) { e.preventDefault(); zoomStep(1); return; }
+          if (mod && k === '-') { e.preventDefault(); zoomStep(-1); return; }
+          if (mod && k === '0') { e.preventDefault(); zoomTo('fit'); return; }
+          if (e.key === 'Escape') {
+            if (popover && popover.classList.contains('show')) { closePopover(); return; }
+            if (panel && panel.classList.contains('show')) { closePanel(); return; }
+            if (cinspOpen) { colorSel = []; refreshMarks(); closeInspector(); return; }
+            if (selectedBlock) { selectedBlock = null; refreshMarks(); updateLayoutInspector(); return; }
+          }
+          if (typing || mod || e.altKey) return;
+          const modalOpen = document.getElementById('inlineModalBackdrop');
+          if (modalOpen && getComputedStyle(modalOpen).display !== 'none') return;
+          if (['1', '2', '3', '4'].includes(e.key)) { setMode(['edit', 'status', 'color', 'layout'][Number(e.key) - 1]); return; }
+          if (uiMode === 'layout' && selectedBlock && e.key.startsWith('Arrow')) {
+            e.preventDefault();
+            const step = e.shiftKey ? 10 : 1;
+            if (e.key === 'ArrowLeft') nudge(-step, 0);
+            if (e.key === 'ArrowRight') nudge(step, 0);
+            if (e.key === 'ArrowUp') nudge(0, -step);
+            if (e.key === 'ArrowDown') nudge(0, step);
+          }
+        });
+        window.addEventListener('resize', () => { if (cinspOpen) closeInspector(); });
+
+        document.querySelectorAll('.toggle[data-opt]').forEach(t => t.addEventListener('click', () => {
+          setOpt(t.dataset.opt, !getOpt(t.dataset.opt));
+          saveState(); renderAll();
+        }));
+        bindLayoutInspector();
+        buildThemeWells();
+        updateUndoUi();
+      }
+      init();
+    })();
+
     if (!state.alignToColumns) renumberUnitsSequentially();
     renderAll();
     document.fonts.ready.then(() => renderAll());
