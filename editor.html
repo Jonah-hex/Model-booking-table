@@ -428,32 +428,6 @@
       box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44), inset 0 -1px 1px rgba(255, 255, 255, 0.10), 0 28px 64px rgba(3, 8, 20, 0.50);
     }
     .matrix-grid { display: grid; grid-template-columns: var(--rail-w, 96px) repeat(var(--cols, 7), minmax(0, 1fr)); gap: 11px 9px; align-items: stretch; }
-    .rail-corner {
-      display: flex; align-items: center; justify-content: center; border-radius: 17px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      font-size: 16px; font-weight: 700; color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
-      cursor: pointer;
-    }
-    .rail-corner:hover { background: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%); }
-    .section-pill {
-      display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 10px;
-      border-radius: 18px; text-align: center;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(236, 243, 255, 0.68) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 1), inset 0 -1px 1px rgba(180, 200, 235, 0.25), 0 8px 22px rgba(4, 10, 24, 0.26);
-      backdrop-filter: blur(22px) saturate(180%) brightness(1.06); -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.06);
-      cursor: text;
-    }
-    .section-pill span { font-size: var(--section-font-size, 18.5px); font-weight: 800; color: #0d1c36; line-height: 1.25; }
-    .section-pill--narrow { padding: 6px 4px; }
-    .section-pill--sold {
-      background: linear-gradient(155deg, rgba(238, 52, 48, 0.82) 0%, rgba(186, 20, 22, 0.72) 100%);
-      border-color: rgba(255, 165, 165, 0.68);
-      box-shadow: inset 0 1.5px 1px rgba(255, 215, 215, 0.58), 0 8px 22px rgba(150, 14, 16, 0.35);
-    }
-    .section-pill--sold span { color: #ffffff; }
 
     .row-rail-badge {
       display: flex; align-items: center; justify-content: center; height: var(--unit-h, 64px); border-radius: 17px; padding: 4px 6px;
@@ -833,7 +807,9 @@
       height: 30px; min-width: 30px; border: 0; border-radius: 8px; background: transparent; color: #cbd5e1;
       font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
     }
-    .zoom-ctl button:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .zoom-ctl button:hover:not(:disabled) { background: rgba(255,255,255,0.09); color: #fff; }
+    .zoom-ctl button:disabled { opacity: .3; cursor: default; }
+    .zoom-ctl .btn-ico { margin: auto; }
     .zoom-ctl .zoom-val { min-width: 58px; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px; }
 
     .stage-viewport { align-items: flex-start; justify-content: flex-start; }
@@ -1029,22 +1005,11 @@
     .seg-opt { padding: 7px 6px; border-radius: 8px; border: 0; background: transparent; color: #94a3b8; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .seg-opt.active { background: rgba(56,189,248,0.22); color: #fff; box-shadow: inset 0 0 0 1px rgba(56,189,248,0.6); }
     .row-opt-bar { display: flex; gap: 6px; align-items: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2px; }
-    .adv-details { margin-top: 4px; }
-    .adv-details > summary {
-      cursor: pointer; list-style: none; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; color: #94a3b8;
-      background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.14);
-    }
-    .adv-details > summary::-webkit-details-marker { display: none; }
-    .adv-details > summary::before { content: '◂ '; }
-    .adv-details[open] > summary::before { content: '▾ '; }
-    .adv-details[open] > summary { margin-bottom: 10px; color: #e2e8f0; }
 
     /* ---- Visibility panel ---- */
-    .vis-group-title {
-      font-size: 11px; font-weight: 800; color: #7dd3fc; letter-spacing: .3px;
-      margin: 10px 2px 2px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    .panel-title + .vis-group-title { border-top: 0; padding-top: 0; margin-top: 2px; }
+    .panel-title-txt { font-size: 14.5px; font-weight: 800; color: #e2e8f0; }
+    .vis-sub { padding-inline-start: 16px; border-inline-start: 2px solid rgba(56,189,248,0.25); margin-inline-start: 4px; }
+    .vis-sub .tr-text { font-weight: 600; color: #cbd5e1; }
     .tr-text { display: flex; flex-direction: column; gap: 2px; font-size: 13px; font-weight: 700; color: #e2e8f0; }
     .tr-text small { font-size: 11px; font-weight: 600; color: #94a3b8; }
     .legend-count {
@@ -1057,34 +1022,10 @@
     /* ---- Annex tab ---- */
     .sidebar-tabs { grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .sidebar-tabs .tab-btn { padding-inline: 2px; font-size: 12.5px; }
-    .tab-count {
-      display: inline-flex; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; align-items: center; justify-content: center;
-      background: rgba(56,189,248,0.25); color: #e0f2fe; font-size: 10.5px; font-family: 'IBM Plex Sans Arabic', sans-serif; vertical-align: middle;
-    }
-    .tab-count:empty { display: none; }
-    .ax-badge {
-      font-size: 11px; font-weight: 700; color: #94a3b8; padding: 2px 8px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); margin-inline-start: 6px; font-family: 'IBM Plex Sans Arabic', sans-serif;
-    }
     .ax-display { display: flex; flex-direction: column; gap: 8px; transition: opacity .15s; }
     .ax-display.is-off { opacity: 0.4; }
-    .ax-hint { margin: 0; font-size: 11.5px; color: #94a3b8; line-height: 1.6; }
-    .ax-summary { display: flex; gap: 8px; flex-wrap: wrap; }
-    .ax-summary:empty { display: none; }
-    .ax-summary span {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); font-size: 12px; font-weight: 700; color: #cbd5e1;
-    }
-    .ax-summary b { color: #fff; font-family: 'IBM Plex Sans Arabic', sans-serif; }
-    .ax-summary .dot { width: 9px; height: 9px; border-radius: 50%; }
     .ax-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .ax-actions .st-chip:disabled, .ax-actions .btn:disabled, .ax-actions input:disabled { opacity: 0.4; cursor: not-allowed; }
-    .ax-empty {
-      display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 22px 16px;
-      border-radius: 14px; border: 1px dashed rgba(255,255,255,0.18); background: rgba(255,255,255,0.025);
-    }
-    .ax-empty p { margin: 0; font-size: 14px; font-weight: 800; color: #e2e8f0; }
-    .ax-empty span { font-size: 12px; color: #94a3b8; line-height: 1.6; margin-bottom: 6px; }
 
     /* ---- Advanced tab ---- */
     .adv-opts { display: grid; gap: 5px; padding: 3px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); margin-bottom: 4px; }
@@ -1114,21 +1055,6 @@
     .pv-den { display: flex; flex-direction: column; gap: 2px; width: 30px; }
     .pv-den i { display: block; height: var(--h); border-radius: 2px; background: rgba(255,255,255,.28); }
     .pv-ico { font-size: 18px; line-height: 1; color: #7dd3fc; }
-    .hist-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .hist-btn { justify-content: center; gap: 6px; }
-    .hist-btn:not(:disabled):first-child { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.55); color: #fff; }
-    .hist-list { display: flex; flex-direction: column; gap: 3px; max-height: 260px; overflow-y: auto; padding: 2px; }
-    .hist-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: start;
-      padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03);
-      color: #cbd5e1; font-family: inherit; font-size: 12.5px; font-weight: 700;
-    }
-    button.hist-item { cursor: pointer; }
-    button.hist-item:hover { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.45); color: #fff; }
-    .hist-item small { color: #64748b; font-weight: 700; font-size: 11px; white-space: nowrap; }
-    .hist-now { background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.4); color: #bbf7d0; }
-    .hist-future { opacity: .5; text-decoration: line-through; }
-    .hist-empty { padding: 10px; text-align: center; color: #64748b; font-size: 12px; font-weight: 700; }
 
     /* ---- Poster: capsule styles (per-element colors still win via .ck-bg) ---- */
     .poster-canvas { --st-available: #22c55e; --st-reserved: #f59e0b; --st-sold: #ef4444; }
@@ -1282,15 +1208,6 @@
     <div class="toolbar-actions">
       <span class="save-status" id="saveStatus">محفوظ تلقائياً ✓</span>
       <div class="tb-cluster">
-        <button class="btn btn-ghost" id="btnUndo" title="تراجع خطوة (Ctrl+Z)" disabled>
-          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>
-          <span>تراجع</span>
-        </button>
-        <button class="btn btn-ghost btn-iconic" id="btnRedo" title="إعادة (Ctrl+Y)" disabled>
-          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>
-        </button>
-      </div>
-      <div class="tb-cluster">
         <button class="btn btn-ghost" id="btnNewProject" title="بدء مشروع فارغ">
           <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v8"/><path d="M8 12h8"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
           <span class="lbl">جديد</span>
@@ -1324,8 +1241,8 @@
     <aside class="sidebar" id="sidebarControls">
       <div class="sidebar-tabs">
         <button class="tab-btn active" data-tab="floors">الشقق</button>
-        <button class="tab-btn" data-tab="annex">الملاحق <span class="tab-count" id="tabAnnexCount"></span></button>
-        <button class="tab-btn" data-tab="brand">إعدادات</button>
+        <button class="tab-btn" data-tab="annex">الملاحق</button>
+        <button class="tab-btn" data-tab="brand">إعدادات البروشور</button>
         <button class="tab-btn" data-tab="adv">متقدم</button>
       </div>
 
@@ -1333,14 +1250,6 @@
         <!-- TAB: UNITS -->
         <div class="tab-pane active" id="tab-floors">
           <div class="grid-opts">
-            <div class="toggle-row">
-              <span>مسميات الأدوار</span>
-              <button type="button" class="toggle" id="togFloorRail"></button>
-            </div>
-            <div class="field-group" id="grpFloorHeaderFloors">
-              <label class="field-label">رأس المسمى</label>
-              <input type="text" id="inpFloorHeaderFloors" placeholder="الدور" />
-            </div>
             <div class="toggle-row">
               <span>محاذاة بالأعمدة (اختياري)</span>
               <button type="button" class="toggle" id="togAlignColumns"></button>
@@ -1378,57 +1287,37 @@
         <!-- TAB: ANNEXES -->
         <div class="tab-pane" id="tab-annex">
           <div class="panel-card">
-            <div class="panel-title">
-              <span>الملاحق على البوستر <span class="ax-badge" id="lblAnnexBadge">0 / 8</span></span>
-              <button type="button" class="toggle" id="togAnnexShow" title="إظهار / إخفاء الملاحق في البوستر"></button>
+            <div class="floor-card-top">
+              <span class="panel-title-txt">الملاحق</span>
+              <div class="stepper" title="عدد الملاحق">
+                <button type="button" id="btnRemAnnexStepper">−</button>
+                <input type="number" class="stepper-num" min="0" max="8" id="inpAnnexCount" />
+                <button type="button" id="btnAddAnnexStepper">+</button>
+              </div>
+              <button type="button" class="toggle" id="togAnnexShow" title="إظهار على البوستر" style="margin-inline-start:auto;"></button>
             </div>
             <div class="ax-display" id="axDisplayBox">
-              <label class="field-label">طريقة العرض</label>
               <div class="seg-row">
-                <button type="button" class="seg-opt" data-annex-display="table">جدول أسعار</button>
+                <button type="button" class="seg-opt" data-annex-display="table">جدول</button>
                 <button type="button" class="seg-opt" data-annex-display="grid">كبسولات</button>
                 <button type="button" class="seg-opt" data-annex-display="both">الاثنين</button>
               </div>
-              <p class="ax-hint" id="axDisplayHint"></p>
               <div class="field-row">
-                <div class="field-group" id="grpAxTitle"><label class="field-label">عنوان جدول الملاحق</label><input type="text" id="inpAxTitle" placeholder="تفاصيل الملاحق" /></div>
-                <div class="field-group" id="grpAxLevel"><label class="field-label">اسم دور الملاحق</label><input type="text" id="inpAxLevel" placeholder="دور الملاحق" /></div>
+                <div class="field-group" id="grpAxTitle"><label class="field-label">عنوان الجدول</label><input type="text" id="inpAxTitle" placeholder="تفاصيل الملاحق" /></div>
+                <div class="field-group" id="grpAxLevel"><label class="field-label">اسم الدور</label><input type="text" id="inpAxLevel" placeholder="دور الملاحق" /></div>
               </div>
+            </div>
+            <div class="ax-actions" id="axBulkRow">
+              <button type="button" class="st-chip" data-ax-bulk="available" title="كل الملاحق متاح"><span class="dot dot-available"></span>متاح</button>
+              <button type="button" class="st-chip" data-ax-bulk="reserved" title="كل الملاحق محجوز"><span class="dot dot-reserved"></span>محجوز</button>
+              <button type="button" class="st-chip" data-ax-bulk="sold" title="كل الملاحق مباع"><span class="dot dot-sold"></span>مباع</button>
+            </div>
+            <div class="ax-actions" id="axPriceRow">
+              <input type="number" id="inpAxUniformPrice" placeholder="سعر موحّد للكل" style="flex:1;min-width:0;" />
+              <button type="button" class="btn btn-sm" id="btnAxUniformPrice">تطبيق</button>
             </div>
           </div>
 
-          <div class="panel-card">
-            <div class="panel-title">
-              <span>إجراءات سريعة</span>
-              <div class="stepper" title="عدد الملاحق">
-                <button type="button" id="btnRemAnnexStepper">-</button>
-                <span id="lblAnnexCount">0</span>
-                <button type="button" id="btnAddAnnexStepper">+</button>
-              </div>
-            </div>
-            <div class="ax-summary" id="axSummary"></div>
-            <div class="ax-actions">
-              <span class="field-label">حالة كل الملاحق:</span>
-              <button type="button" class="st-chip" data-ax-bulk="available"><span class="dot dot-available"></span>متاح</button>
-              <button type="button" class="st-chip" data-ax-bulk="reserved"><span class="dot dot-reserved"></span>محجوز</button>
-              <button type="button" class="st-chip" data-ax-bulk="sold"><span class="dot dot-sold"></span>مباع</button>
-            </div>
-            <div class="ax-actions">
-              <span class="field-label">سعر موحّد:</span>
-              <input type="number" id="inpAxUniformPrice" placeholder="مثال 550000" style="flex:1;min-width:0;" />
-              <button type="button" class="btn btn-sm" id="btnAxUniformPrice">تطبيق على الكل</button>
-            </div>
-            <div class="ax-actions" style="justify-content:space-between;">
-              <button type="button" class="btn btn-sm btn-primary" id="btnAddAnnex">+ إضافة ملحق</button>
-              <button type="button" class="btn btn-sm btn-danger" id="btnAxClear">حذف كل الملاحق</button>
-            </div>
-          </div>
-
-          <div id="axEmpty" class="ax-empty">
-            <p>لا توجد ملاحق بعد</p>
-            <span>أضف ملحقاً هنا، أو قسّم أي شقة في الشبكة وفعّل «إضافة لجدول الملاحق».</span>
-            <button type="button" class="btn btn-primary" id="btnAddAnnexEmpty">+ إضافة أول ملحق</button>
-          </div>
           <div id="annexesEditor" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
 
@@ -1439,10 +1328,6 @@
             <div class="field-row">
               <div class="field-group"><label class="field-label">اسم المشروع</label><input type="text" id="inpBuilding" placeholder="المشروع ١" /></div>
               <div class="field-group"><label class="field-label">بادئة العنوان</label><input type="text" id="inpTitlePrefix" placeholder="تحديثات الحجوزات" /></div>
-            </div>
-            <div class="field-group">
-              <label class="field-label">مسمى الأدوار</label>
-              <input type="text" id="inpFloorHeader" placeholder="الدور" />
             </div>
           </div>
 
@@ -1499,21 +1384,17 @@
 
           <div class="panel-card">
             <div class="panel-title"><span>إظهار العناصر</span></div>
-            <div class="vis-group-title">رأس البوستر</div>
             <div class="toggle-row"><span class="tr-text">الشعار</span><button type="button" class="toggle" data-vis="logo" id="vis-logo"></button></div>
             <div class="toggle-row"><span class="tr-text">العنوان</span><button type="button" class="toggle" data-vis="title" id="vis-title"></button></div>
-            <div class="vis-group-title">جدول الشقق</div>
             <div class="toggle-row"><span class="tr-text">جدول الشقق</span><button type="button" class="toggle" data-vis="unitGrid" id="vis-unitGrid"></button></div>
-            <div class="toggle-row"><span class="tr-text">مسميات الأدوار<small>عمود «الدور ١، الدور ٢…» بجانب الشقق</small></span><button type="button" class="toggle" data-vis="floorRail" id="vis-floorRail"></button></div>
-            <div class="toggle-row"><span class="tr-text">السعر تحت رقم الشقة<small>يظهر للشقق التي لها سعر أو مساحة خاصة</small></span><button type="button" class="toggle" data-opt="unitDetails"></button></div>
-            <div class="vis-group-title">جدول الأسعار</div>
+            <div class="toggle-row vis-sub" data-parent="unitGrid"><span class="tr-text">مسميات الأدوار</span><button type="button" class="toggle" data-vis="floorRail" id="vis-floorRail"></button></div>
+            <div class="toggle-row vis-sub" data-parent="unitGrid"><span class="tr-text">السعر تحت الشقة</span><button type="button" class="toggle" data-opt="unitDetails"></button></div>
             <div class="toggle-row"><span class="tr-text">جدول الأسعار</span><button type="button" class="toggle" data-vis="columnSpecs" id="vis-columnSpecs"></button></div>
-            <div class="toggle-row"><span class="tr-text">عناوين الشقق<small>صف «شقة ١، شقة ٢…» أعلى الجدول</small></span><button type="button" class="toggle" data-opt="specsHeaders"></button></div>
-            <div class="toggle-row"><span class="tr-text">رمز الريال<small>بجانب الأسعار</small></span><button type="button" class="toggle" data-opt="sarIcon"></button></div>
-            <div class="vis-group-title">دليل الحالات</div>
-            <div class="toggle-row"><span class="tr-text">دليل الحالات<small>متاح · محجوز · مباع أسفل البوستر</small></span><button type="button" class="toggle" data-vis="legend" id="vis-legend"></button></div>
-            <div class="toggle-row"><span class="tr-text">عدد الشقق لكل حالة<small>مثال: متاح ١٢ · مباع ٨</small></span><button type="button" class="toggle" data-opt="legendCounts"></button></div>
-            <div class="toggle-row"><span class="tr-text">احتساب الملاحق في العدد<small>يضيف الملاحق الظاهرة في جدول الملاحق أو الكبسولات</small></span><button type="button" class="toggle" data-opt="legendAnnexes"></button></div>
+            <div class="toggle-row vis-sub" data-parent="columnSpecs"><span class="tr-text">عناوين الشقق</span><button type="button" class="toggle" data-opt="specsHeaders"></button></div>
+            <div class="toggle-row vis-sub" data-parent="columnSpecs"><span class="tr-text">رمز الريال</span><button type="button" class="toggle" data-opt="sarIcon"></button></div>
+            <div class="toggle-row"><span class="tr-text">دليل الحالات</span><button type="button" class="toggle" data-vis="legend" id="vis-legend"></button></div>
+            <div class="toggle-row vis-sub" data-parent="legend"><span class="tr-text">عدد كل حالة</span><button type="button" class="toggle" data-opt="legendCounts"></button></div>
+            <div class="toggle-row vis-sub" data-parent="legend"><span class="tr-text">احتساب الملاحق</span><button type="button" class="toggle" data-opt="legendAnnexes"></button></div>
           </div>
 
         </div>
@@ -1521,22 +1402,14 @@
         <!-- TAB: ADVANCED -->
         <div class="tab-pane" id="tab-adv">
           <div class="panel-card">
-            <div class="panel-title">
-              <span>سجل التعديلات</span>
-              <span class="ax-badge" id="lblHistCount">0 خطوة</span>
+            <div class="panel-title"><span>تصميم تلقائي</span></div>
+            <div class="adv-opts" data-adv="mood" style="grid-template-columns:repeat(4,1fr);">
+              <button type="button" class="adv-opt" data-v="mix"><span>منوّع</span></button>
+              <button type="button" class="adv-opt" data-v="calm"><span>هادئ</span></button>
+              <button type="button" class="adv-opt" data-v="bold"><span>جريء</span></button>
+              <button type="button" class="adv-opt" data-v="luxe"><span>فاخر</span></button>
             </div>
-            <div class="hist-actions">
-              <button type="button" class="btn hist-btn" id="btnHistUndo" disabled>
-                <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>
-                <span>تراجع خطوة</span>
-              </button>
-              <button type="button" class="btn hist-btn" id="btnHistRedo" disabled>
-                <span>إعادة</span>
-                <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>
-              </button>
-            </div>
-            <div class="hist-list" id="histList"></div>
-            <p class="field-label" style="margin:0;line-height:1.6;">انقر أي خطوة للرجوع إلى ما قبلها مباشرة. الاختصارات: <b>Ctrl+Z</b> تراجع · <b>Ctrl+Y</b> إعادة.</p>
+            <button type="button" class="btn btn-primary btn-block" id="btnGenDesign">✨ توليد تصميم</button>
           </div>
 
           <div class="panel-card">
@@ -1594,19 +1467,6 @@
             <button type="button" class="btn btn-sm btn-ghost" id="btnAdvReset" style="width:100%;justify-content:center;">إعادة الخيارات المتقدمة للافتراضي</button>
           </div>
 
-          <details class="adv-details">
-          <summary>أقسام الواجهة (للنماذج القديمة)</summary>
-          <div class="panel-card">
-            <div class="panel-title">
-              <span>أقسام الواجهة (<span id="lblSectionCount">0</span>)</span>
-              <div class="chip-row" style="align-items:center;">
-                <button type="button" class="toggle" id="togSectionsVis" title="إظهار/إخفاء"></button>
-                <button class="btn btn-sm" id="btnAddSection">+ قسم</button>
-              </div>
-            </div>
-            <div id="sectionsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>
-          </details>
         </div>
       </div>
     </aside>
@@ -1648,6 +1508,10 @@
             <span class="sub-spacer"></span>
             <button type="button" class="btn btn-sm btn-ghost" id="btnResetLayout">إعادة التوزيع</button>
           </div>
+        </div>
+        <div class="zoom-ctl">
+          <button type="button" id="btnRedo" title="إعادة (Ctrl+Y)" disabled><svg class="btn-ico" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button>
+          <button type="button" id="btnUndo" title="تراجع (Ctrl+Z)" disabled><svg class="btn-ico" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
         </div>
         <div class="zoom-ctl" title="التكبير (Ctrl + عجلة الماوس)">
           <button type="button" id="btnZoomOut" title="تصغير (Ctrl -)">−</button>
@@ -2125,7 +1989,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         alignToColumns: false,
         specsShowHeaders: true,
         specsCornerLabel: 'المواصفات',
-        sections: [],
         specsColumns: [],
         floors: [],
         annexesTitle: 'تفاصيل الملاحق',
@@ -2138,13 +2001,13 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           { id: 'rooms', key: 'rooms', label: 'عدد الغرف', type: 'text' }
         ],
         visibility: {
-          logo: true, title: true, floorRail: true, floorHeader: false,
-          sections: false, unitGrid: true, columnSpecs: true,
-          annexTable: false, annexGridRow: false, legend: true
+          logo: true, title: true, floorRail: true,
+          unitGrid: true, columnSpecs: true,
+          legend: true
         },
         labels: {
           price: 'السعر', area: 'المساحة', rooms: 'عدد الغرف', areaUnit: 'م²',
-          sold: 'مباع', reserved: 'محجوز', available: 'متاح', floorHeader: 'الدور'
+          sold: 'مباع', reserved: 'محجوز', available: 'متاح'
         }
       };
     }
@@ -2236,38 +2099,29 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       data.specsCornerLabel = data.specsCornerLabel || 'المواصفات';
 
       const totalCols = Math.max(1, data.specsColumns.length);
-      if (!Array.isArray(data.sections)) {
-        data.sections = [];
-      } else {
-        data.sections = data.sections.map((sec, sIdx) => ({
-          id: sec.id || genId('sec'),
-          name: sec.name != null ? String(sec.name) : `قسم ${sIdx + 1}`,
-          status: sec.status || '',
-          columns: Array.isArray(sec.columns) ? sec.columns.slice() : [],
-          widthPct: Number(sec.widthPct) || Math.max(10, Math.round((((sec.columns || []).length || 1) / totalCols) * 100))
-        }));
-      }
 
       data.version = 4;
       if (!Array.isArray(data.annexes)) data.annexes = [];
       if (!data.labels) data.labels = {};
       data.labels = {
         price: 'السعر', area: 'المساحة', rooms: 'عدد الغرف', areaUnit: 'م²',
-        sold: 'مباع', reserved: 'محجوز', available: 'متاح', floorHeader: 'الدور',
+        sold: 'مباع', reserved: 'محجوز', available: 'متاح',
         ...data.labels
       };
       data.annexesTitle = data.annexesTitle || 'تفاصيل الملاحق';
       data.annexLevelName = data.annexLevelName || 'دور الملاحق';
       if (!['table', 'grid', 'both', 'none'].includes(data.annexDisplay)) data.annexDisplay = 'table';
       data.visibility = Object.assign({
-        logo: true, title: true, floorRail: true, floorHeader: false,
-        sections: false, unitGrid: true, columnSpecs: true,
-        annexTable: true, annexGridRow: false, legend: true
+        logo: true, title: true, floorRail: true,
+        unitGrid: true, columnSpecs: true,
+        legend: true
       }, data.visibility || {});
-      // Free-build: never keep a lone floor-header cell without sections.
-      if (!(Array.isArray(data.sections) && data.sections.length) || data.visibility.sections === false) {
-        data.visibility.floorHeader = false;
-      }
+      delete data.sections;
+      delete data.visibility.sections;
+      delete data.visibility.floorHeader;
+      delete data.labels.floorHeader;
+      delete data.visibility.annexTable;
+      delete data.visibility.annexGridRow;
       if (!Array.isArray(data.specRows) || !data.specRows.length) {
         data.specRows = [
           { id: 'price', key: 'price', label: data.labels.price || 'السعر', type: 'price' },
@@ -2337,9 +2191,9 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
 
     function getVis() {
       return Object.assign({
-        logo: true, title: true, floorRail: true, floorHeader: false,
-        sections: false, unitGrid: true, columnSpecs: true,
-        annexTable: true, annexGridRow: false, legend: true
+        logo: true, title: true, floorRail: true,
+        unitGrid: true, columnSpecs: true,
+        legend: true
       }, (state && state.visibility) || {});
     }
 
@@ -2353,7 +2207,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       if (k === 'specsHeaders') { state.specsShowHeaders = !!v; return; }
       state.options = Object.assign({}, state.options || {}, { [k]: !!v });
     }
-    const ADV_DEFAULTS = { capStyle: 'glass', capShape: 'rounded', tableStyle: 'glass', tableDensity: 'normal', specsLayout: 'cols', priceFormat: 'full' };
+    const ADV_DEFAULTS = { mood: 'mix', capStyle: 'glass', capShape: 'rounded', tableStyle: 'glass', tableDensity: 'normal', specsLayout: 'cols', priceFormat: 'full' };
     function getAdv(k) { const a = (state && state.adv) || {}; return a[k] || ADV_DEFAULTS[k]; }
     function setAdv(k, v) { state.adv = Object.assign({}, state.adv || {}, { [k]: v }); }
     function formatPosterPrice(v) {
@@ -2437,7 +2291,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
 
     function loadInitialState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(OLD_STORAGE_KEY);
+        const raw = window.desktop ? window.desktop.loadState() : (localStorage.getItem(STORAGE_KEY) || localStorage.getItem(OLD_STORAGE_KEY));
         if (raw) return migrateState(JSON.parse(raw));
       } catch (e) {}
       return migrateState(DEFAULT_SAMPLE_DATA);
@@ -2450,9 +2304,20 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     let modalSaveHandler = null;
     let dragState = null;
 
+    // Desktop app: state lives in a file in the app's data folder (debounced write).
+    let desktopSaveTimer = null;
+    function flushDesktopSave() {
+      if (desktopSaveTimer === null) return;
+      clearTimeout(desktopSaveTimer); desktopSaveTimer = null;
+      window.desktop.saveState(JSON.stringify(state));
+    }
+    if (window.desktop) window.addEventListener('beforeunload', flushDesktopSave);
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (window.desktop) {
+          clearTimeout(desktopSaveTimer);
+          desktopSaveTimer = setTimeout(flushDesktopSave, 400);
+        } else localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         const el = document.getElementById('saveStatus');
         if (el) el.textContent = 'محفوظ تلقائياً ✓';
       } catch (e) {}
@@ -2496,25 +2361,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       if (maxLen <= 3) return { railW: 96, fontSize: 20 };
       if (maxLen <= 7) return { railW: 120, fontSize: 16.5 };
       return { railW: 148, fontSize: 14.5 };
-    }
-
-    function recomputeSectionColumns() {
-      const colKeys = getColumnKeys();
-      const total = colKeys.length;
-      if (!state.sections || state.sections.length === 0 || !total) return;
-      let cursor = 0;
-      state.sections.forEach((sec, idx) => {
-        const desired = Math.max(1, (sec.columns && sec.columns.length) || 1);
-        if (idx === state.sections.length - 1) {
-          sec.columns = colKeys.slice(cursor);
-          if (sec.columns.length === 0 && total > 0) sec.columns = [colKeys[total - 1]];
-        } else {
-          const maxAllow = Math.max(1, total - cursor - (state.sections.length - 1 - idx));
-          const take = Math.min(desired, maxAllow);
-          sec.columns = colKeys.slice(cursor, cursor + take);
-          cursor += sec.columns.length;
-        }
-      });
     }
 
     function syncLinkedAnnex(unit) {
@@ -2700,7 +2546,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
 
     function clearProjectStructureKeepMeta() {
       state.floors = [];
-      state.sections = [];
       state.specsColumns = [];
       state.annexes = [];
       selectedUnitId = null;
@@ -2716,14 +2561,11 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         if (ids.has(selectedUnitId)) selectedUnitId = null;
       }
       if (!(state.floors || []).length) {
-        state.sections = [];
         state.specsColumns = [];
         state.annexes = [];
         selectedUnitId = null;
         selectedAnnexId = null;
-      } else if (state.alignToColumns) {
-        recomputeSectionColumns();
-      } else {
+      } else if (!state.alignToColumns) {
         renumberUnitsSequentially();
       }
       saveState();
@@ -2757,7 +2599,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       const railCfg = computeRailConfig();
       const labels = {
         price: 'السعر', area: 'المساحة', rooms: 'عدد الغرف', areaUnit: 'م²',
-        sold: 'مباع', reserved: 'محجوز', available: 'متاح', floorHeader: 'الدور',
+        sold: 'مباع', reserved: 'محجوز', available: 'متاح',
         ...(state.labels || {})
       };
       const annexes = state.annexes || [];
@@ -2765,20 +2607,9 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       const axTable = showAnnexTable();
 
       const showFloorRail = vis.floorRail !== false;
-      const showFloorHeader = showFloorRail && vis.floorHeader !== false;
-      const sectionsList = state.sections || [];
-      const showSecsRaw = vis.sections !== false && sectionsList.length > 0;
-      const colKeySetDom = new Set(specsCols.map(s => s.colNum));
-      const drawableSectionsDom = showSecsRaw ? sectionsList.filter((sec) => {
-        if (state.alignToColumns && specsCols.length > 0) {
-          return (sec.columns || []).some(c => colKeySetDom.has(c));
-        }
-        return String(sec.name || '').trim().length > 0;
-      }) : [];
-      const showSecs = drawableSectionsDom.length > 0;
       const showGrid = vis.unitGrid !== false && floors.length > 0;
       const showSpecs = vis.columnSpecs !== false && specRows.length > 0 && specsCols.length > 0;
-      const showTray = showSecs || showGrid;
+      const showTray = showGrid;
 
       const isDense = state.alignToColumns ? colCount >= 8 : false;
       const visibleFloorRows = showGrid ? floors.length : 0;
@@ -2792,7 +2623,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       poster.style.setProperty('--price-font-size', denseSpecs ? (annexes.length >= 6 ? '13.5px' : '15px') : (annexes.length >= 6 ? '15px' : '17.5px'));
       poster.style.setProperty('--spec-font-size', denseSpecs ? '16px' : '18px');
       poster.style.setProperty('--specs-head-font', specsCols.length >= 6 ? '14.5px' : '17px');
-      poster.style.setProperty('--section-font-size', isDense ? '16.5px' : '18.5px');
       poster.style.setProperty('--unit-h', visibleFloorRows >= 7 ? '48px' : visibleFloorRows >= 6 ? '52px' : visibleFloorRows === 5 ? '58px' : '64px');
       poster.style.setProperty('--annex-cap-font', annexes.length >= 6 ? '13px' : annexes.length >= 4 ? '14.5px' : '16px');
 
@@ -2824,28 +2654,8 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           ? `var(--rail-w, 96px) repeat(${colCount}, minmax(0, 1fr))`
           : `repeat(${colCount}, minmax(0, 1fr))`;
 
-        let gridRow = 1;
-        if (showSecs) {
-          if (showFloorRail) {
-            matrixHtml += `<div class="rail-corner" style="grid-column:1;grid-row:1;${showFloorHeader ? '' : 'visibility:hidden;pointer-events:none;'}" data-edit-floor-header="1" title="انقر لتعديل المسمى"><span>${escapeHtml(labels.floorHeader || 'الدور')}</span></div>`;
-          }
-          drawableSectionsDom.forEach((sec) => {
-            const sIdx = sectionsList.indexOf(sec);
-            const cols = sec.columns || [];
-            if (cols.length === 0) return;
-            const minCol = Math.min(...cols);
-            const maxCol = Math.max(...cols);
-            const startLine = showFloorRail ? (minCol + 1) : minCol;
-            const span = maxCol - minCol + 1;
-            const statusCls = sec.status === 'sold' ? 'section-pill--sold' : '';
-            const narrowCls = span === 1 ? 'section-pill--narrow' : '';
-            matrixHtml += `<div class="section-pill ${statusCls} ${narrowCls}" data-edit-section="${sIdx}" style="grid-column:${startLine} / span ${span};grid-row:1;">
-              <span>${escapeHtml(sec.name)}</span>
-            </div>`;
-          });
-          gridRow = 2;
-        }
 
+        let gridRow = 1;
         if (showGrid) {
           // Visual building order: highest floor on top, first floor at bottom
           [...floors].reverse().forEach((fl) => {
@@ -2876,26 +2686,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         const freeMaxCols = Math.max(1, ...floors.map(f => (f.units || []).length), specsCols.length || 0);
         matrix.style.setProperty('--free-align-cols', String(freeMaxCols));
 
-        if (showSecs) {
-          const sumPct = drawableSectionsDom.reduce((s, x) => s + (Number(x.widthPct) || 25), 0);
-          const effScale = sumPct > 100 ? (100 / sumPct) : 1;
-          const gapPx = Math.max(0, drawableSectionsDom.length - 1) * 9;
-          let secHtml = '';
-          drawableSectionsDom.forEach((sec) => {
-            const sIdx = sectionsList.indexOf(sec);
-            const pct = (Number(sec.widthPct) || 25) * effScale;
-            const statusCls = sec.status === 'sold' ? 'section-pill--sold' : '';
-            const narrowCls = pct <= 20 ? 'section-pill--narrow' : '';
-            const flexVal = `0 0 calc((100% - ${gapPx}px) * ${pct / 100})`;
-            secHtml += `<div class="section-pill ${statusCls} ${narrowCls}" data-edit-section="${sIdx}" style="flex:${flexVal};min-width:0;">
-              <span>${escapeHtml(sec.name)}</span>
-            </div>`;
-          });
-          matrixHtml += `<div class="free-row free-header-row">
-            ${showFloorRail ? `<div class="rail-corner" data-edit-floor-header="1" style="${showFloorHeader ? '' : 'visibility:hidden;pointer-events:none;'}" title="انقر لتعديل المسمى"><span>${escapeHtml(labels.floorHeader || 'الدور')}</span></div>` : ''}
-            <div class="free-row-body free-sections-body">${secHtml}</div>
-          </div>`;
-        }
 
         if (showGrid) {
           // Visual building order: highest floor on top, first floor at bottom
@@ -3131,12 +2921,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       matrix.querySelectorAll('[data-edit-floor]').forEach(el => {
         el.addEventListener('click', () => openFloorRenameModal(el.dataset.editFloor));
       });
-      matrix.querySelectorAll('[data-edit-section]').forEach(el => {
-        el.addEventListener('click', () => openSectionModal(Number(el.dataset.editSection)));
-      });
-      matrix.querySelectorAll('[data-edit-floor-header]').forEach(el => {
-        el.addEventListener('click', () => openFloorHeaderModal());
-      });
     }
 
     function renderAlignedOrFreeUnitHtml(u, inlineStyle, isDenseOrTight) {
@@ -3254,11 +3038,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
             rooms: last.rooms || 'غرفتين',
             extras: {}
           });
-          if (state.sections.length) {
-            state.sections[state.sections.length - 1].columns = state.sections[state.sections.length - 1].columns || [];
-            state.sections[state.sections.length - 1].columns.push(targetCol);
-          }
-          recomputeSectionColumns();
         }
         const newUnit = {
           id: genId('u'),
@@ -3507,11 +3286,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     function renderSidebar() {
       const vis = getVis();
 
-      const togFloorRail = document.getElementById('togFloorRail');
-      const grpFloorHeaderFloors = document.getElementById('grpFloorHeaderFloors');
       const togAlignColumns = document.getElementById('togAlignColumns');
-      if (togFloorRail) togFloorRail.classList.toggle('on', vis.floorRail !== false);
-      if (grpFloorHeaderFloors) grpFloorHeaderFloors.style.display = vis.floorRail !== false ? '' : 'none';
       if (togAlignColumns) togAlignColumns.classList.toggle('on', Boolean(state.alignToColumns));
 
       const flBox = document.getElementById('floorsEditor');
@@ -3678,112 +3453,8 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       });
 
       // Tab: Specs / Prices
-      const sections = state.sections || [];
       const specsCols = getSpecsColumns();
       const specRows = getSpecRows();
-
-      const lblSecCount = document.getElementById('lblSectionCount');
-      if (lblSecCount) lblSecCount.textContent = sections.length;
-      const togSecs = document.getElementById('togSectionsVis');
-      if (togSecs) togSecs.classList.toggle('on', vis.sections !== false);
-
-      const secBox = document.getElementById('sectionsEditor');
-      secBox.innerHTML = '';
-      if (sections.length === 0) {
-        secBox.innerHTML = '<span class="field-label">لا توجد رؤوس أقسام (اختياري). اضغط «+ إضافة قسم» لإضافة رأس قسم.</span>';
-      }
-      sections.forEach((sec, idx) => {
-        const div = document.createElement('div');
-        div.className = 'section-item';
-        const spanCount = (sec.columns || []).length;
-        const wPct = Number(sec.widthPct) || 50;
-        const widthCtrl = state.alignToColumns
-          ? `<div class="stepper">
-               <button type="button" data-sec-dec="${idx}">-</button>
-               <span>${spanCount}</span>
-               <button type="button" data-sec-inc="${idx}">+</button>
-             </div>`
-          : `<div style="display:flex;align-items:center;gap:4px;">
-               <span class="field-label">العرض %:</span>
-               <div class="stepper">
-                 <button type="button" data-sec-wdec="${idx}">-</button>
-                 <input type="number" class="stepper-num" min="10" max="100" step="5" value="${wPct}" data-sec-w="${idx}" />
-                 <button type="button" data-sec-winc="${idx}">+</button>
-               </div>
-             </div>`;
-        div.innerHTML = `
-          <div class="item-head">
-            <span>القسم ${idx + 1}</span>
-            <div style="display:flex;gap:4px;align-items:center;">
-              ${widthCtrl}
-              <button type="button" class="btn btn-icon" data-sec-up="${idx}" ${idx === 0 ? 'disabled style="opacity:0.35"' : ''}>▲</button>
-              <button type="button" class="btn btn-icon" data-sec-dn="${idx}" ${idx === sections.length - 1 ? 'disabled style="opacity:0.35"' : ''}>▼</button>
-              <button type="button" class="btn btn-sm btn-danger btn-icon" data-sec-del="${idx}">×</button>
-            </div>
-          </div>
-          <div class="field-row" style="grid-template-columns: 1.5fr 1fr;">
-            <input type="text" value="${escapeHtml(sec.name)}" data-sec-name="${idx}" placeholder="اسم القسم" />
-            <select data-sec-status="${idx}">
-              <option value="" ${!sec.status ? 'selected' : ''}>أبيض زجاجي</option>
-              <option value="sold" ${sec.status === 'sold' ? 'selected' : ''}>أحمر (مباع)</option>
-            </select>
-          </div>
-        `;
-        secBox.appendChild(div);
-      });
-      secBox.querySelectorAll('[data-sec-name]').forEach(inp => inp.addEventListener('input', e => {
-        state.sections[Number(e.target.dataset.secName)].name = e.target.value;
-        saveState(); renderPosterDOM();
-      }));
-      secBox.querySelectorAll('[data-sec-status]').forEach(sel => sel.addEventListener('change', e => {
-        const idx = Number(e.target.dataset.secStatus);
-        state.sections[idx].status = e.target.value || '';
-        saveState(); renderPosterDOM();
-      }));
-      secBox.querySelectorAll('[data-sec-inc]').forEach(btn => btn.addEventListener('click', () => {
-        const s = state.sections[Number(btn.dataset.secInc)];
-        s.columns = s.columns || [1];
-        s.columns.push((s.columns[s.columns.length - 1] || 0) + 1);
-        recomputeSectionColumns(); saveState(); renderAll();
-      }));
-      secBox.querySelectorAll('[data-sec-dec]').forEach(btn => btn.addEventListener('click', () => {
-        const s = state.sections[Number(btn.dataset.secDec)];
-        if (s.columns && s.columns.length > 1) { s.columns.pop(); recomputeSectionColumns(); saveState(); renderAll(); }
-      }));
-      secBox.querySelectorAll('[data-sec-w]').forEach(inp => inp.addEventListener('input', e => {
-        const idx = Number(e.target.dataset.secW);
-        state.sections[idx].widthPct = Math.max(10, Math.min(100, Number(e.target.value) || 10));
-        saveState(); renderPosterDOM();
-      }));
-      secBox.querySelectorAll('[data-sec-winc]').forEach(btn => btn.addEventListener('click', () => {
-        const s = state.sections[Number(btn.dataset.secWinc)];
-        s.widthPct = Math.min(100, (Number(s.widthPct) || 50) + 5);
-        saveState(); renderAll();
-      }));
-      secBox.querySelectorAll('[data-sec-wdec]').forEach(btn => btn.addEventListener('click', () => {
-        const s = state.sections[Number(btn.dataset.secWdec)];
-        s.widthPct = Math.max(10, (Number(s.widthPct) || 50) - 5);
-        saveState(); renderAll();
-      }));
-      secBox.querySelectorAll('[data-sec-up]').forEach(btn => btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.secUp);
-        if (i <= 0) return;
-        [state.sections[i - 1], state.sections[i]] = [state.sections[i], state.sections[i - 1]];
-        if (state.alignToColumns) recomputeSectionColumns();
-        saveState(); renderAll();
-      }));
-      secBox.querySelectorAll('[data-sec-dn]').forEach(btn => btn.addEventListener('click', () => {
-        const i = Number(btn.dataset.secDn);
-        if (i >= state.sections.length - 1) return;
-        [state.sections[i + 1], state.sections[i]] = [state.sections[i], state.sections[i + 1]];
-        if (state.alignToColumns) recomputeSectionColumns();
-        saveState(); renderAll();
-      }));
-      secBox.querySelectorAll('[data-sec-del]').forEach(btn => btn.addEventListener('click', () => {
-        state.sections.splice(Number(btn.dataset.secDel), 1);
-        if (state.alignToColumns) recomputeSectionColumns();
-        saveState(); renderAll();
-      }));
 
       // Price-table columns editor (aligned mode only; in free mode each apartment is edited from its card)
       const freeMode = !state.alignToColumns;
@@ -3864,12 +3535,10 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         copy.colNum = state.specsColumns.length + 1;
         copy.label = (copy.label || `شقة ${i + 1}`) + ' (نسخة)';
         state.specsColumns.splice(i + 1, 0, copy);
-        if (state.alignToColumns) recomputeSectionColumns();
         saveState(); renderAll();
       }));
       colBox.querySelectorAll('[data-col-del]').forEach(btn => btn.addEventListener('click', () => {
         state.specsColumns.splice(Number(btn.dataset.colDel), 1);
-        if (state.alignToColumns) recomputeSectionColumns();
         saveState(); renderAll();
       }));
 
@@ -3944,11 +3613,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       // Tab: Brand & Appearance
       document.getElementById('inpBuilding').value = state.building || '';
       document.getElementById('inpTitlePrefix').value = state.titlePrefix || '';
-      const flHeadVal = (state.labels && state.labels.floorHeader) || 'الدور';
-      const inpFlHead = document.getElementById('inpFloorHeader');
-      const inpFlHeadFloors = document.getElementById('inpFloorHeaderFloors');
-      if (inpFlHead) inpFlHead.value = flHeadVal;
-      if (inpFlHeadFloors) inpFlHeadFloors.value = flHeadVal;
       document.getElementById('btnBgDusk').classList.toggle('active', !state.background && state.backgroundPreset !== 'day');
       document.getElementById('btnBgDay').classList.toggle('active', !state.background && state.backgroundPreset === 'day');
       document.getElementById('btnBgUpload').classList.toggle('active', Boolean(state.background));
@@ -3967,25 +3631,16 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       document.querySelectorAll('[data-annex-display]').forEach(btn => {
         btn.classList.toggle('active', (state.annexDisplay || 'table') === btn.dataset.annexDisplay);
       });
-      const countEl = document.getElementById('lblAnnexCount');
-      if (countEl) countEl.textContent = (state.annexes || []).length;
+      const countEl = document.getElementById('inpAnnexCount');
+      if (countEl && document.activeElement !== countEl) countEl.value = (state.annexes || []).length;
       const axN = (state.annexes || []).length;
       const mode = state.annexDisplay || 'table';
       const shown = mode !== 'none';
       const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-      setTxt('lblAnnexBadge', axN + ' / 8');
-      setTxt('tabAnnexCount', axN ? String(axN) : '');
       const tog = document.getElementById('togAnnexShow');
       if (tog) tog.classList.toggle('on', shown);
       const dBox = document.getElementById('axDisplayBox');
       if (dBox) dBox.classList.toggle('is-off', !shown);
-      const hints = {
-        table: 'جدول بأسعار ومساحات الملاحق أسفل جدول الأسعار.',
-        grid: 'صف كبسولات ملوّنة بالحالة مثل الشقق («دور الملاحق»).',
-        both: 'صف الكبسولات + جدول الأسعار معاً.',
-        none: 'الملاحق مخفية من البوستر — بياناتها محفوظة.'
-      };
-      setTxt('axDisplayHint', axN ? hints[mode] : 'أضف ملحقاً ليظهر على البوستر.');
       const showTitle = mode === 'table' || mode === 'both';
       const showLevel = mode === 'grid' || mode === 'both';
       const gT = document.getElementById('grpAxTitle'); if (gT) gT.style.display = showTitle ? '' : 'none';
@@ -3994,17 +3649,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       if (iT && document.activeElement !== iT) iT.value = state.annexesTitle || '';
       const iL = document.getElementById('inpAxLevel');
       if (iL && document.activeElement !== iL) iL.value = state.annexLevelName || '';
-      const cnt = { available: 0, reserved: 0, sold: 0 };
-      (state.annexes || []).forEach(a => { if (cnt[a.status || 'available'] != null) cnt[a.status || 'available'] += 1; });
-      const lbl = (k, d) => escapeHtml((state.labels && state.labels[k]) || d);
-      const sum = document.getElementById('axSummary');
-      if (sum) sum.innerHTML = axN ? `
-        <span><i class="dot dot-available"></i>${lbl('available', 'متاح')} <b>${cnt.available}</b></span>
-        <span><i class="dot dot-reserved"></i>${lbl('reserved', 'محجوز')} <b>${cnt.reserved}</b></span>
-        <span><i class="dot dot-sold"></i>${lbl('sold', 'مباع')} <b>${cnt.sold}</b></span>` : '';
-      document.querySelectorAll('[data-ax-bulk], #btnAxUniformPrice, #btnAxClear, #inpAxUniformPrice').forEach(el => { el.disabled = !axN; });
-      const empty = document.getElementById('axEmpty');
-      if (empty) empty.style.display = axN ? 'none' : '';
+      ['axDisplayBox', 'axBulkRow', 'axPriceRow'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = axN ? '' : 'none'; });
 
       const annexBox = document.getElementById('annexesEditor');
       if (!annexBox) return;
@@ -4310,7 +3955,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         if (ids.has(selectedUnitId)) selectedUnitId = null;
         if (!state.alignToColumns) {
           if ((state.floors || []).length) renumberUnitsSequentially();
-          else { state.sections = []; state.specsColumns = []; state.annexes = []; }
+          else { state.specsColumns = []; state.annexes = []; }
         }
         closeModal(); saveState(); renderAll();
       });
@@ -4326,41 +3971,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         saveState(); renderAll();
       });
     });
-
-    function openSectionModal(idx) {
-      const s = state.sections[idx];
-      if (!s) return;
-      const widthField = !state.alignToColumns
-        ? `<div class="field-group"><label class="field-label">عرض القسم (%)</label><input type="number" min="10" max="100" step="5" id="mSecWidth" value="${Number(s.widthPct) || 50}" /></div>`
-        : '';
-      const footer = `
-        <button type="button" class="btn btn-sm btn-danger" id="btnDelSecModal" style="margin-left:auto;">🗑 حذف القسم</button>
-        <button type="button" class="btn btn-sm" id="inlineModalCancel">إلغاء</button>
-        <button type="button" class="btn btn-sm btn-primary" id="inlineModalSave">حفظ</button>
-      `;
-      openModal(`تعديل القسم ${idx + 1}`, `
-        <div class="field-group"><label class="field-label">اسم القسم</label><input type="text" id="mSecName" value="${escapeHtml(s.name)}" /></div>
-        <div class="field-group"><label class="field-label">اللون / الحالة</label>
-          <select id="mSecStatus">
-            <option value="" ${!s.status ? 'selected' : ''}>أبيض زجاجي</option>
-            <option value="sold" ${s.status === 'sold' ? 'selected' : ''}>أحمر (مباع)</option>
-          </select>
-        </div>
-        ${widthField}
-      `, footer, () => {
-        s.name = document.getElementById('mSecName').value;
-        s.status = document.getElementById('mSecStatus').value || '';
-        const wEl = document.getElementById('mSecWidth');
-        if (wEl) s.widthPct = Math.max(10, Math.min(100, Number(wEl.value) || 50));
-        saveState(); renderAll();
-      });
-      const delBtn = document.getElementById('btnDelSecModal');
-      if (delBtn) delBtn.addEventListener('click', () => {
-        state.sections.splice(idx, 1);
-        if (state.alignToColumns) recomputeSectionColumns();
-        closeModal(); saveState(); renderAll();
-      });
-    }
 
     function openSpecColumnModal(colIdx) {
       const sc = state.specsColumns[colIdx];
@@ -4390,7 +4000,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       const delBtn = document.getElementById('btnDelColModal');
       if (delBtn) delBtn.addEventListener('click', () => {
         state.specsColumns.splice(colIdx, 1);
-        if (state.alignToColumns) recomputeSectionColumns();
         closeModal(); saveState(); renderAll();
       });
     }
@@ -4462,17 +4071,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       });
     }
 
-    function openFloorHeaderModal() {
-      openModal('تعديل مسمى عمود الأدوار', `
-        <div class="field-group"><label class="field-label">المسمى (مثل: الدور)</label><input type="text" id="mFlHead" value="${escapeHtml((state.labels && state.labels.floorHeader) || 'الدور')}" /></div>
-      `, null, () => {
-        state.labels = state.labels || {};
-        state.labels.floorHeader = document.getElementById('mFlHead').value;
-        saveState(); renderAll();
-      });
-      const inp = document.getElementById('mFlHead');
-      if (inp) { inp.focus(); inp.select(); }
-    }
 
     function openLegendModal() {
       const lbs = state.labels || {};
@@ -4588,29 +4186,13 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     const btnEmptyFl = document.getElementById('btnEmptyAddFloor');
     if (btnEmptyFl) btnEmptyFl.addEventListener('click', addNewFloor);
 
-    const togFlRail = document.getElementById('togFloorRail');
-    if (togFlRail) togFlRail.addEventListener('click', () => {
-      state.visibility = getVis();
-      state.visibility.floorRail = !(state.visibility.floorRail !== false);
-      saveState(); renderAll();
-    });
     const togAlign = document.getElementById('togAlignColumns');
     if (togAlign) togAlign.addEventListener('click', () => {
       state.alignToColumns = !state.alignToColumns;
-      if (state.alignToColumns) recomputeSectionColumns();
-      else {
-        state.sections = [];
-        syncSpecsFromUnits();
-      }
+      if (!state.alignToColumns) syncSpecsFromUnits();
       saveState(); renderAll();
     });
 
-    const togSecsVis = document.getElementById('togSectionsVis');
-    if (togSecsVis) togSecsVis.addEventListener('click', () => {
-      state.visibility = getVis();
-      state.visibility.sections = !(state.visibility.sections !== false);
-      saveState(); renderAll();
-    });
     const inpSpecsCorner = document.getElementById('inpSpecsCornerLabel');
     if (inpSpecsCorner) inpSpecsCorner.addEventListener('input', e => {
       state.specsCornerLabel = e.target.value;
@@ -4623,18 +4205,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     document.getElementById('inpTitlePrefix').addEventListener('input', e => {
       state.titlePrefix = e.target.value; saveState(); renderPosterDOM();
     });
-    const onFloorHeaderInput = (e) => {
-      state.labels = state.labels || {};
-      state.labels.floorHeader = e.target.value;
-      const otherId = e.target.id === 'inpFloorHeader' ? 'inpFloorHeaderFloors' : 'inpFloorHeader';
-      const other = document.getElementById(otherId);
-      if (other && other.value !== e.target.value) other.value = e.target.value;
-      saveState(); renderPosterDOM();
-    };
-    const inpFlHead = document.getElementById('inpFloorHeader');
-    const inpFlHeadFloors = document.getElementById('inpFloorHeaderFloors');
-    if (inpFlHead) inpFlHead.addEventListener('input', onFloorHeaderInput);
-    if (inpFlHeadFloors) inpFlHeadFloors.addEventListener('input', onFloorHeaderInput);
 
     document.getElementById('btnBgDusk').addEventListener('click', () => {
       state.background = ''; state.backgroundPreset = 'dusk'; saveState(); renderAll();
@@ -4689,47 +4259,13 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         rooms: last.rooms || 'غرفتين',
         extras: clone(last.extras || {})
       });
-      if (state.alignToColumns) {
-        if (state.sections.length) {
-          state.sections[state.sections.length - 1].columns = state.sections[state.sections.length - 1].columns || [];
-          state.sections[state.sections.length - 1].columns.push(nextNum);
-        }
-        recomputeSectionColumns();
-      }
       saveState(); renderAll();
     });
     document.getElementById('btnRemCol').addEventListener('click', () => {
       if (!(state.specsColumns || []).length) return;
       state.specsColumns.pop();
-      if (state.alignToColumns) recomputeSectionColumns();
       saveState(); renderAll();
     });
-    document.getElementById('btnAddSection').addEventListener('click', () => {
-      state.sections = state.sections || [];
-      if (state.alignToColumns) {
-        const keys = getColumnKeys();
-        if (keys.length && state.sections.length >= keys.length) return showToast('عدد الأقسام لا يمكن أن يتجاوز الأعمدة في وضع المحاذاة');
-        state.sections.push({
-          id: genId('sec'),
-          name: `قسم ${state.sections.length + 1}`,
-          status: '',
-          columns: keys.length ? [keys[keys.length - 1]] : [],
-          widthPct: 35
-        });
-        recomputeSectionColumns();
-      } else {
-        state.sections.push({
-          id: genId('sec'),
-          name: `قسم ${state.sections.length + 1}`,
-          status: '',
-          columns: [],
-          widthPct: state.sections.length === 0 ? 50 : 30
-        });
-      }
-      saveState(); renderAll();
-    });
-    document.getElementById('btnAddAnnex').addEventListener('click', () => addNewAnnex());
-    document.getElementById('btnAddAnnexEmpty').addEventListener('click', () => addNewAnnex());
     document.getElementById('togAnnexShow').addEventListener('click', () => {
       const cur = state.annexDisplay || 'table';
       if (cur === 'none') state.annexDisplay = state.annexDisplayLast || 'table';
@@ -4754,17 +4290,11 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       saveState(); renderAll();
       showToast('تم توحيد سعر الملاحق');
     });
-    document.getElementById('btnAxClear').addEventListener('click', () => {
-      if (!(state.annexes || []).length) return;
-      if (!confirm('حذف كل الملاحق؟ (يمكنك التراجع بـ Ctrl+Z)')) return;
-      (state.annexes || []).forEach(a => {
-        if (!a.linkedUnitId) return;
-        const found = findUnitById(a.linkedUnitId);
-        if (found && found.unit.split) found.unit.split.addToAnnexTable = false;
-      });
-      state.annexes = [];
-      selectedAnnexId = null;
-      saveState(); renderAll();
+    document.getElementById('inpAnnexCount').addEventListener('change', (e) => {
+      const target = Math.max(0, Math.min(8, Math.floor(Number(e.target.value) || 0)));
+      while ((state.annexes || []).length > target) removeLastAnnex();
+      while ((state.annexes || []).length < target) addNewAnnex(true);
+      renderAll();
     });
     const btnAxStpAdd = document.getElementById('btnAddAnnexStepper');
     const btnAxStpRem = document.getElementById('btnRemAnnexStepper');
@@ -4775,16 +4305,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       btn.addEventListener('click', () => {
         state.annexDisplay = btn.dataset.annexDisplay;
         if (state.annexDisplay !== 'none') state.annexDisplayLast = state.annexDisplay;
-        if (state.annexDisplay === 'none') {
-        } else if (state.annexDisplay === 'grid') {
-          state.visibility.annexTable = true;
-          state.visibility.annexGridRow = true;
-        } else if (state.annexDisplay === 'table') {
-          state.visibility.annexTable = true;
-        } else if (state.annexDisplay === 'both') {
-          state.visibility.annexTable = true;
-          state.visibility.annexGridRow = true;
-        }
         saveState(); renderAll();
       });
     });
@@ -4808,14 +4328,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       btn.addEventListener('click', () => {
         state.visibility = getVis();
         state.visibility[btn.dataset.vis] = !(state.visibility[btn.dataset.vis] !== false);
-        if (btn.dataset.vis === 'annexTable' || btn.dataset.vis === 'annexGridRow') {
-          const t = state.visibility.annexTable !== false;
-          const g = state.visibility.annexGridRow !== false;
-          if (t && g) state.annexDisplay = 'both';
-          else if (g) state.annexDisplay = 'grid';
-          else if (t) state.annexDisplay = 'table';
-          else state.annexDisplay = 'none';
-        }
         saveState(); renderAll();
       });
     });
@@ -4840,20 +4352,26 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         showToast('حدث خطأ أثناء حفظ المشروع');
       }
     });
-    document.getElementById('btnLoadJson').addEventListener('click', () => document.getElementById('fileLoadJson').click());
+    function applyProjectJson(text) {
+      try {
+        state = migrateState(JSON.parse(text));
+        selectedUnitId = null; selectedAnnexId = null;
+        if (!state.alignToColumns) renumberUnitsSequentially();
+        saveState(); renderAll(); showToast('تم تحميل المشروع بنجاح');
+      } catch (err) { showToast('ملف JSON غير صالح'); }
+    }
+    document.getElementById('btnLoadJson').addEventListener('click', async () => {
+      if (!window.desktop) return document.getElementById('fileLoadJson').click();
+      const text = await window.desktop.openProject();
+      if (text != null) applyProjectJson(text);
+    });
     document.getElementById('fileLoadJson').addEventListener('change', e => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          state = migrateState(JSON.parse(reader.result));
-          selectedUnitId = null; selectedAnnexId = null;
-          if (!state.alignToColumns) renumberUnitsSequentially();
-          saveState(); renderAll(); showToast('تم تحميل المشروع بنجاح');
-        } catch (err) { showToast('ملف JSON غير صالح'); }
-      };
+      reader.onload = () => applyProjectJson(reader.result);
       reader.readAsText(file);
+      e.target.value = '';
     });
 
     document.getElementById('btnNewProject').addEventListener('click', () => {
@@ -4868,978 +4386,16 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       saveState(); renderAll(); showToast('تم تحميل صيغة ياقوت 111');
     });
 
-    function loadImage(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = src;
-      });
-    }
-
-    function drawRoundRectPath(ctx, x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.lineTo(x + w - radius, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-      ctx.lineTo(x + w, y + h - radius);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-      ctx.lineTo(x + radius, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-      ctx.lineTo(x, y + radius);
-      ctx.quadraticCurveTo(x, y, x + radius, y);
-      ctx.closePath();
-    }
-
-    function drawLiquidGlassBox(ctx, frostCanvas, opts) {
-      const {
-        x, y, w, h, r,
-        gradTop, gradMid, gradBot,
-        borderColor, innerTopColor,
-        shadowColor = 'rgba(3, 8, 20, 0.36)',
-        shadowBlur = 28, shadowY = 12,
-        specularSheen = true, blurClip = true
-      } = opts;
-
-      ctx.save();
-      ctx.shadowColor = shadowColor;
-      ctx.shadowBlur = shadowBlur;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = shadowY;
-      drawRoundRectPath(ctx, x, y, w, h, r);
-      ctx.fillStyle = 'rgba(0,0,0,0.01)';
-      ctx.fill();
-      ctx.restore();
-
-      ctx.save();
-      drawRoundRectPath(ctx, x, y, w, h, r);
-      ctx.clip();
-
-      if (blurClip && frostCanvas) {
-        ctx.drawImage(frostCanvas, x, y, w, h, x, y, w, h);
-      }
-
-      const g = ctx.createLinearGradient(x, y, x + w * 0.35, y + h);
-      if (gradMid) {
-        g.addColorStop(0, gradTop);
-        g.addColorStop(0.5, gradMid);
-        g.addColorStop(1, gradBot);
-      } else {
-        g.addColorStop(0, gradTop);
-        g.addColorStop(1, gradBot);
-      }
-      ctx.fillStyle = g;
-      ctx.fillRect(x, y, w, h);
-
-      if (specularSheen) {
-        const sheen = ctx.createLinearGradient(x, y, x, y + h * 0.5);
-        sheen.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
-        sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = sheen;
-        ctx.fillRect(x, y, w, h * 0.5);
-      }
-
-      if (innerTopColor) {
-        ctx.strokeStyle = innerTopColor;
-        ctx.lineWidth = 3;
-        drawRoundRectPath(ctx, x + 1, y + 1.5, w - 2, h - 2, Math.max(2, r - 1));
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      ctx.save();
-      drawRoundRectPath(ctx, x, y, w, h, r);
-      ctx.strokeStyle = borderColor;
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawSarIcon(ctx, x, y, height, color) {
-      const scale = height / 1256.39;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      ctx.fillStyle = color;
-      PRESETS.sarPaths.forEach(d => {
-        const p = new Path2D(d);
-        ctx.fill(p);
-      });
-      ctx.restore();
-      return 1124.14 * scale;
-    }
-
-    function wrapArabicLines(ctx, text, maxWidth) {
-      const words = String(text).trim().split(/\s+/);
-      if (words.length <= 1) return [text];
-      const lines = [];
-      let cur = words[0];
-      for (let i = 1; i < words.length; i++) {
-        const test = cur + ' ' + words[i];
-        if (ctx.measureText(test).width <= maxWidth) {
-          cur = test;
-        } else {
-          lines.push(cur);
-          cur = words[i];
-        }
-      }
-      lines.push(cur);
-      return lines;
-    }
-
-    function getStatusGlassStyle(st) {
-      // Must match on-screen .unit-cell--* / legend swatches (PDF/PNG export).
-      const styleMap = {
-        available: {
-          gradTop: 'rgba(48, 172, 82, 0.86)', gradBot: 'rgba(22, 122, 52, 0.76)',
-          borderColor: 'rgba(168, 248, 190, 0.70)', innerTopColor: 'rgba(220, 255, 230, 0.58)',
-          shadowColor: 'rgba(14, 92, 36, 0.34)', textColor: '#ffffff'
-        },
-        sold: {
-          gradTop: 'rgba(236, 48, 44, 0.80)', gradBot: 'rgba(182, 18, 22, 0.70)',
-          borderColor: 'rgba(255, 165, 165, 0.66)', innerTopColor: 'rgba(255, 220, 220, 0.58)',
-          shadowColor: 'rgba(145, 12, 16, 0.34)', textColor: '#ffffff'
-        },
-        reserved: {
-          gradTop: 'rgba(245, 158, 11, 0.88)', gradBot: 'rgba(180, 100, 10, 0.78)',
-          borderColor: 'rgba(252, 211, 77, 0.72)', innerTopColor: 'rgba(255, 235, 180, 0.55)',
-          shadowColor: 'rgba(160, 90, 8, 0.34)', textColor: '#ffffff'
-        }
-      };
-      return styleMap[st] || styleMap.available;
-    }
-
-
-    async function renderPosterToCanvas(scale = 2) {
-      await document.fonts.ready;
-      const W = 1080 * scale;
-      const H = 1920 * scale;
-      const S = (v) => v * scale;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
-
-      const bgSrc = state.background || (state.backgroundPreset === 'day' ? PRESETS.bgDay : PRESETS.bgDusk);
-      const bgImg = await loadImage(bgSrc);
-      const imgAspect = bgImg.width / bgImg.height;
-      const canAspect = W / H;
-      let sx = 0, sy = 0, sw = bgImg.width, sh = bgImg.height;
-      if (imgAspect > canAspect) {
-        sw = bgImg.height * canAspect;
-        sx = (bgImg.width - sw) / 2;
-      } else {
-        sh = bgImg.width / canAspect;
-        sy = (bgImg.height - sh) / 2;
-      }
-      ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, W, H);
-
-      const topScrim = ctx.createLinearGradient(0, 0, 0, S(640));
-      topScrim.addColorStop(0, 'rgba(6, 12, 26, 0.40)');
-      topScrim.addColorStop(1, 'rgba(6, 12, 26, 0)');
-      ctx.fillStyle = topScrim;
-      ctx.fillRect(0, 0, W, S(640));
-
-      const botScrim = ctx.createLinearGradient(0, S(1300), 0, H);
-      botScrim.addColorStop(0, 'rgba(6, 12, 26, 0)');
-      botScrim.addColorStop(1, 'rgba(6, 12, 26, 0.45)');
-      ctx.fillStyle = botScrim;
-      ctx.fillRect(0, S(1300), W, H - S(1300));
-
-      const frostCanvas = document.createElement('canvas');
-      frostCanvas.width = W;
-      frostCanvas.height = H;
-      const fctx = frostCanvas.getContext('2d');
-      fctx.filter = `blur(${S(20)}px) saturate(155%)`;
-      fctx.drawImage(canvas, -S(20), -S(20), W + S(40), H + S(40));
-      fctx.filter = 'none';
-
-      const vis = getVis();
-      const showLogo = vis.logo !== false;
-      const showTitle = vis.title !== false;
-      const showFloorRail = vis.floorRail !== false;
-      const showFloorHeader = showFloorRail && vis.floorHeader !== false;
-      const floors = state.floors || [];
-      const sections = state.sections || [];
-      const specsCols = getSpecsColumns();
-      const specRows = getSpecRows().filter(r => !r.hidden);
-      const annexes = (state.annexes || []).slice(0, 8);
-      const axGrid = showAnnexGridRow() && annexes.length > 0;
-      const axTable = showAnnexTable() && annexes.length > 0;
-      const showSecs = vis.sections !== false && sections.length > 0;
-      const colKeysSet = new Set(specsCols.map(s => s.colNum));
-      // Only keep sections that will actually paint a pill (avoids orphan «الدور» box).
-      const drawableSections = showSecs ? sections.filter((sec) => {
-        if (state.alignToColumns && specsCols.length > 0) {
-          return (sec.columns || []).some(c => colKeysSet.has(c));
-        }
-        return String(sec.name || '').trim().length > 0;
-      }) : [];
-      const showGrid = vis.unitGrid !== false && (floors.length > 0 || drawableSections.length > 0);
-      const showSpecs = vis.columnSpecs !== false && specsCols.length > 0 && specRows.length > 0;
-      const showTray = showGrid || showSpecs;
-      const showLegend = vis.legend !== false;
-      const labels = {
-        price: 'السعر', area: 'المساحة', rooms: 'عدد الغرف', areaUnit: 'م²',
-        sold: 'مباع', reserved: 'محجوز', available: 'متاح', floorHeader: 'الدور',
-        ...(state.labels || {})
-      };
-
-      const padTop = S(58);
-      let cursorY = padTop;
-      if (showLogo) {
-        try {
-          const logoSrc = state.logo || PRESETS.logoDefault;
-          const logoImg = await loadImage(logoSrc);
-          const logoH = S(186);
-          const logoW = logoH * (logoImg.width / Math.max(1, logoImg.height));
-          const finalLogoW = Math.min(logoW, S(420));
-          const finalLogoH = finalLogoW * (logoImg.height / Math.max(1, logoImg.width));
-          ctx.save();
-          ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
-          ctx.shadowBlur = S(28);
-          ctx.shadowOffsetY = S(10);
-          ctx.drawImage(logoImg, (W - finalLogoW) / 2, cursorY, finalLogoW, finalLogoH);
-          ctx.restore();
-          cursorY += finalLogoH + S(22);
-        } catch (e) {}
-      }
-
-      const titleText = `${state.titlePrefix ? state.titlePrefix + ' ' : ''}${state.building || ''}`.trim();
-      if (showTitle && titleText) {
-        ctx.save();
-        ctx.direction = 'rtl';
-        ctx.font = `800 ${S(46)}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-        const titleMetrics = ctx.measureText(titleText);
-        ctx.restore();
-        const titlePillW = Math.min(S(920), Math.max(S(380), titleMetrics.width + S(104)));
-        const titlePillH = S(80);
-        const titlePillX = (W - titlePillW) / 2;
-        const titlePillY = cursorY;
-        drawLiquidGlassBox(ctx, frostCanvas, {
-          x: titlePillX, y: titlePillY, w: titlePillW, h: titlePillH, r: S(40),
-          gradTop: 'rgba(255, 255, 255, 0.22)', gradMid: 'rgba(255, 255, 255, 0.08)', gradBot: 'rgba(255, 255, 255, 0.14)',
-          borderColor: 'rgba(255, 255, 255, 0.40)', innerTopColor: 'rgba(255, 255, 255, 0.58)',
-          shadowBlur: S(36), shadowY: S(14)
-        });
-        ctx.save();
-        ctx.direction = 'rtl';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = `800 ${S(46)}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-        ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = 'rgba(4, 10, 26, 0.48)';
-        ctx.shadowBlur = S(12);
-        ctx.shadowOffsetY = S(2);
-        ctx.fillText(titleText, W / 2, titlePillY + titlePillH / 2 + S(2));
-        ctx.restore();
-        cursorY += titlePillH;
-      }
-
-      const headerBottom = cursorY || S(40);
-      const bottomLimit = H - S(46);
-      const legendH = showLegend ? S(76) : 0;
-
-      const railCfg = computeRailConfig();
-      const railW = S(railCfg.railW);
-      const gridRailW = showFloorRail ? railW : 0;
-      const gapX = S(9);
-
-      let unitH = S(floors.length > 5 ? 52 : floors.length === 5 ? 58 : 64);
-      let gapY = S(11);
-      const secH = S(62);
-      // Header row only when section pills will render — never a lone «الدور» square.
-      const hasHeaderRow = showGrid && drawableSections.length > 0;
-      const specsShowHdr = Boolean(state.specsShowHeaders);
-      let specsRowH = S(56);
-      let specsGap = (showSpecs && showGrid) ? S(16) : 0;
-      let annexRowH = S(52);
-      const mainTrayPadTop = S(20);
-      const mainTrayPadBot = S(18);
-      const annexLevelPad = S(14);
-      const annexCardPad = S(18);
-
-      function calcBlocks() {
-        const headerBlockH = hasHeaderRow ? secH : 0;
-        const rowsH = showGrid ? (floors.length * unitH + Math.max(0, floors.length - (hasHeaderRow ? 0 : 1)) * gapY) : 0;
-        const gridH = showGrid ? (headerBlockH + rowsH) : 0;
-        const totalSpecRows = specRows.length + (specsShowHdr ? 1 : 0);
-        const specsH = showSpecs ? (specsRowH * totalSpecRows) : 0;
-        const mainTrayH = showTray ? (mainTrayPadTop + gridH + specsGap + specsH + mainTrayPadBot) : 0;
-        const annexLevelH = axGrid ? (annexLevelPad * 2 + unitH) : 0;
-        const annexCardH = axTable ? (annexCardPad * 2 + annexRowH * (1 + specRows.length)) : 0;
-        return { headerBlockH, gridH, specsH, mainTrayH, annexLevelH, annexCardH };
-      }
-
-      let blk = calcBlocks();
-      const midBlocks = (showTray ? 1 : 0) + (axGrid ? 1 : 0) + (axTable ? 1 : 0) + (showLegend ? 1 : 0);
-      const minGapsTotal = S(18) * Math.max(1, midBlocks + 1);
-      let totalBlocksH = blk.mainTrayH + blk.annexLevelH + blk.annexCardH + legendH;
-      if (headerBottom + totalBlocksH + minGapsTotal > bottomLimit) {
-        const target = Math.max(S(260), bottomLimit - headerBottom - minGapsTotal - legendH);
-        const cur = Math.max(1, blk.mainTrayH + blk.annexLevelH + blk.annexCardH);
-        const ratio = Math.max(0.54, target / cur);
-        unitH = Math.max(S(38), Math.round(unitH * ratio));
-        gapY = Math.max(S(6), Math.round(gapY * ratio));
-        specsRowH = Math.max(S(38), Math.round(specsRowH * ratio));
-        specsGap = Math.max(S(8), Math.round(specsGap * ratio));
-        annexRowH = Math.max(S(36), Math.round(annexRowH * ratio));
-        blk = calcBlocks();
-        totalBlocksH = blk.mainTrayH + blk.annexLevelH + blk.annexCardH + legendH;
-      }
-
-      const { gridH, specsH, mainTrayH, annexLevelH, annexCardH } = blk;
-      const availSpace = bottomLimit - headerBottom - totalBlocksH;
-      const interGap = Math.max(S(16), availSpace / Math.max(1, midBlocks + 1));
-
-      let cursorBlockY = headerBottom;
-      const mainTrayY = showTray ? cursorBlockY + interGap : cursorBlockY;
-      if (showTray) cursorBlockY = mainTrayY + mainTrayH;
-      const annexLevelY = axGrid ? cursorBlockY + interGap : cursorBlockY;
-      if (axGrid) cursorBlockY = annexLevelY + annexLevelH;
-      const annexCardY = axTable ? cursorBlockY + interGap : cursorBlockY;
-      if (axTable) cursorBlockY = annexCardY + annexCardH;
-      const legendY = showLegend ? cursorBlockY + interGap : cursorBlockY;
-
-      const trayX = S(30);
-      const trayW = W - S(60);
-      if (showTray) {
-        drawLiquidGlassBox(ctx, null, {
-          x: trayX, y: mainTrayY, w: trayW, h: mainTrayH, r: S(36),
-          gradTop: 'rgba(12, 22, 44, 0.30)', gradBot: 'rgba(10, 18, 38, 0.44)',
-          borderColor: 'rgba(255, 255, 255, 0.30)', innerTopColor: 'rgba(255, 255, 255, 0.40)',
-          shadowColor: 'rgba(3, 8, 20, 0.50)', shadowBlur: S(64), shadowY: S(28),
-          specularSheen: false, blurClip: false
-        });
-      }
-
-      const innerX = trayX + S(18);
-      const innerW = trayW - S(36);
-      const railX = innerX + innerW - gridRailW;
-      const rowAreaLeft = innerX;
-      const rowAreaW = showFloorRail ? (innerW - gridRailW - gapX) : innerW;
-
-      function drawUnitCapsuleCanvas(ux, uy, uw, uh, unit) {
-        if (unit.split) {
-          const halfGap = S(6);
-          const halfW = (uw - halfGap) / 2;
-          const drawHalf = (hx, name, st, radius) => {
-            const stStyle = getStatusGlassStyle(st);
-            drawLiquidGlassBox(ctx, frostCanvas, {
-              x: hx, y: uy, w: halfW, h: uh, r: radius,
-              gradTop: stStyle.gradTop, gradBot: stStyle.gradBot,
-              borderColor: stStyle.borderColor, innerTopColor: stStyle.innerTopColor,
-              shadowColor: stStyle.shadowColor, shadowBlur: S(14), shadowY: S(5)
-            });
-            ctx.save();
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            const fSz = halfW < S(82) ? S(13.5) : S(15.5);
-            ctx.font = `700 ${fSz}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-            ctx.fillStyle = stStyle.textColor;
-            const lines = wrapArabicLines(ctx, name, halfW - S(8));
-            if (lines.length === 1) {
-              ctx.fillText(lines[0], hx + halfW / 2, uy + uh / 2 + S(1));
-            } else {
-              const lh = fSz * 1.15;
-              const startY = uy + uh / 2 - ((lines.length - 1) * lh) / 2;
-              lines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, hx + halfW / 2, startY + li * lh + S(1)));
-            }
-            ctx.restore();
-          };
-          drawHalf(ux + halfW + halfGap, unit.split.rightName, unit.split.rightStatus, S(14));
-          drawHalf(ux, unit.split.leftName, unit.split.leftStatus, S(14));
-        } else {
-          const stStyle = getStatusGlassStyle(unit.status);
-          drawLiquidGlassBox(ctx, frostCanvas, {
-            x: ux, y: uy, w: uw, h: uh, r: S(17),
-            gradTop: stStyle.gradTop, gradBot: stStyle.gradBot,
-            borderColor: stStyle.borderColor, innerTopColor: stStyle.innerTopColor,
-            shadowColor: stStyle.shadowColor, shadowBlur: S(14), shadowY: S(5)
-          });
-          ctx.save();
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          const codeStr = String(unit.code || '');
-          const isShort = codeStr.length <= 4 && !/\s/.test(codeStr);
-          let fSz = isShort ? (uw < S(110) ? S(21) : S(26)) : (uw < S(110) ? S(15) : S(18.5));
-          ctx.font = `800 ${fSz}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-          ctx.fillStyle = stStyle.textColor;
-          const lines = wrapArabicLines(ctx, codeStr, uw - S(12));
-          if (lines.length === 1) {
-            while (ctx.measureText(lines[0]).width > uw - S(12) && fSz > S(11)) {
-              fSz -= S(1.5);
-              ctx.font = `800 ${fSz}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-            }
-            ctx.fillText(lines[0], ux + uw / 2, uy + uh / 2 + S(1));
-          } else {
-            const lh = fSz * 1.15;
-            const sy = uy + uh / 2 - ((lines.length - 1) * lh) / 2;
-            lines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, ux + uw / 2, sy + li * lh + S(1)));
-          }
-          ctx.restore();
-        }
-      }
-
-      if (showGrid) {
-        const y0 = mainTrayY + mainTrayPadTop;
-        if (hasHeaderRow) {
-          if (showFloorRail && showFloorHeader) {
-            drawLiquidGlassBox(ctx, frostCanvas, {
-              x: railX, y: y0, w: railW, h: secH, r: S(17),
-              gradTop: 'rgba(255, 255, 255, 0.24)', gradBot: 'rgba(255, 255, 255, 0.10)',
-              borderColor: 'rgba(255, 255, 255, 0.34)', innerTopColor: 'rgba(255, 255, 255, 0.52)',
-              shadowBlur: S(14), shadowY: S(5), specularSheen: false
-            });
-            ctx.save();
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.font = `800 ${S(20)}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(labels.floorHeader || 'الدور', railX + railW / 2, y0 + secH / 2 + S(1));
-            ctx.restore();
-          }
-
-          function drawSectionPillText(sx1, sw2, text, isSold) {
-            ctx.save();
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = isSold ? '#ffffff' : '#0b1830';
-            let fSz = sw2 < S(160) ? S(15) : S(19);
-            ctx.font = `800 ${fSz}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-            let lines = wrapArabicLines(ctx, String(text || ''), sw2 - S(14));
-            if (lines.length === 1 && ctx.measureText(lines[0]).width > sw2 - S(14)) {
-              fSz = S(14);
-              ctx.font = `800 ${fSz}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-              lines = wrapArabicLines(ctx, String(text || ''), sw2 - S(12));
-            }
-            if (lines.length === 1) {
-              while (ctx.measureText(lines[0]).width > sw2 - S(12) && fSz > S(11)) {
-                fSz -= S(1);
-                ctx.font = `800 ${fSz}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-              }
-              ctx.fillText(lines[0], sx1 + sw2 / 2, y0 + secH / 2 + S(1));
-            } else {
-              const lh = fSz * 1.15;
-              const startY = y0 + secH / 2 - ((Math.min(2, lines.length) - 1) * lh) / 2;
-              lines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, sx1 + sw2 / 2, startY + li * lh + S(1)));
-            }
-            ctx.restore();
-          }
-
-          if (state.alignToColumns && specsCols.length > 0) {
-            const colsCount = specsCols.length;
-            const colW = (rowAreaW - gapX * (colsCount - 1)) / colsCount;
-            const colXByNum = {};
-            specsCols.forEach((sc, idx) => {
-              colXByNum[sc.colNum] = rowAreaLeft + (colsCount - 1 - idx) * (colW + gapX);
-            });
-            drawableSections.forEach(sec => {
-              const sCols = (sec.columns || []).filter(c => colXByNum[c] !== undefined);
-              if (!sCols.length) return;
-              const xs = sCols.map(c => colXByNum[c]);
-              const sx1 = Math.min(...xs);
-              const sx2 = Math.max(...xs) + colW;
-              const sw2 = sx2 - sx1;
-              const isSold = sec.status === 'sold';
-              drawLiquidGlassBox(ctx, frostCanvas, {
-                x: sx1, y: y0, w: sw2, h: secH, r: S(17),
-                gradTop: isSold ? 'rgba(232, 46, 42, 0.78)' : 'rgba(255, 255, 255, 0.86)',
-                gradBot: isSold ? 'rgba(182, 18, 22, 0.68)' : 'rgba(232, 240, 255, 0.68)',
-                borderColor: isSold ? 'rgba(255, 165, 165, 0.62)' : 'rgba(255, 255, 255, 0.96)',
-                innerTopColor: isSold ? 'rgba(255, 220, 220, 0.65)' : 'rgba(255, 255, 255, 1)',
-                shadowBlur: S(16), shadowY: S(6)
-              });
-              drawSectionPillText(sx1, sw2, sec.name, isSold);
-            });
-          } else {
-            const totalPct = drawableSections.reduce((acc, s) => acc + Math.max(10, Number(s.widthPct) || 50), 0);
-            const scaleDown = totalPct > 100 ? (100 / totalPct) : 1;
-            const availW = rowAreaW - Math.max(0, drawableSections.length - 1) * gapX;
-            let cursorRight = rowAreaLeft + rowAreaW;
-            drawableSections.forEach(sec => {
-              const pct = (Math.max(10, Number(sec.widthPct) || 50) * scaleDown) / 100;
-              const sw2 = availW * pct;
-              const sx1 = cursorRight - sw2;
-              cursorRight = sx1 - gapX;
-              const isSold = sec.status === 'sold';
-              drawLiquidGlassBox(ctx, frostCanvas, {
-                x: sx1, y: y0, w: sw2, h: secH, r: S(17),
-                gradTop: isSold ? 'rgba(232, 46, 42, 0.78)' : 'rgba(255, 255, 255, 0.86)',
-                gradBot: isSold ? 'rgba(182, 18, 22, 0.68)' : 'rgba(232, 240, 255, 0.68)',
-                borderColor: isSold ? 'rgba(255, 165, 165, 0.62)' : 'rgba(255, 255, 255, 0.96)',
-                innerTopColor: isSold ? 'rgba(255, 220, 220, 0.65)' : 'rgba(255, 255, 255, 1)',
-                shadowBlur: S(16), shadowY: S(6)
-              });
-              drawSectionPillText(sx1, sw2, sec.name, isSold);
-            });
-          }
-        }
-
-        const floorsStartY = y0 + (hasHeaderRow ? (secH + gapY) : 0);
-        const colXByNum = {};
-        let alignedColW = 0;
-        if (state.alignToColumns) {
-          const colKeys = specsCols.length ? specsCols.map(s => s.colNum) : [1,2,3,4,5,6,7];
-          const colsCount = colKeys.length;
-          alignedColW = (rowAreaW - gapX * (colsCount - 1)) / colsCount;
-          colKeys.forEach((ck, idx) => {
-            colXByNum[ck] = rowAreaLeft + (colsCount - 1 - idx) * (alignedColW + gapX);
-          });
-        }
-
-        // Visual building order: highest floor on top, first floor at bottom
-        [...floors].reverse().forEach((fl, fi) => {
-          const ry = floorsStartY + fi * (unitH + gapY);
-          if (showFloorRail) {
-            drawLiquidGlassBox(ctx, frostCanvas, {
-              x: railX, y: ry, w: railW, h: unitH, r: S(17),
-              gradTop: 'rgba(255, 255, 255, 0.16)', gradBot: 'rgba(255, 255, 255, 0.06)',
-              borderColor: 'rgba(255, 255, 255, 0.24)', innerTopColor: 'rgba(255, 255, 255, 0.36)',
-              shadowBlur: S(10), shadowY: S(4), specularSheen: false
-            });
-            ctx.save();
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            const rfSize = S(railCfg.fontSize);
-            ctx.font = `700 ${rfSize}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-            const flLines = wrapArabicLines(ctx, fl.name, railW - S(12));
-            if (flLines.length === 1) {
-              ctx.fillText(flLines[0], railX + railW / 2, ry + unitH / 2 + S(1));
-            } else {
-              const lh = rfSize * 1.15;
-              const startY = ry + unitH / 2 - ((flLines.length - 1) * lh) / 2;
-              flLines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, railX + railW / 2, startY + li * lh + S(1)));
-            }
-            ctx.restore();
-          }
-
-          const flUnits = fl.units || [];
-          if (!flUnits.length) {
-            drawLiquidGlassBox(ctx, null, {
-              x: rowAreaLeft, y: ry, w: rowAreaW, h: unitH, r: S(17),
-              gradTop: 'rgba(255, 255, 255, 0.06)', gradBot: 'rgba(255, 255, 255, 0.03)',
-              borderColor: 'rgba(255, 255, 255, 0.16)', innerTopColor: null,
-              shadowBlur: 0, shadowY: 0, specularSheen: false, blurClip: false
-            });
-          } else if (state.alignToColumns) {
-            flUnits.forEach((u, ui) => {
-              const ux = colXByNum[u.col] !== undefined ? colXByNum[u.col] : (rowAreaLeft + (flUnits.length - 1 - ui) * (alignedColW + gapX));
-              drawUnitCapsuleCanvas(ux, ry, alignedColW, unitH, u);
-            });
-          } else {
-            const n = flUnits.length;
-            const uGap = n > 6 ? S(8) : gapX;
-            const uw = (rowAreaW - uGap * (n - 1)) / n;
-            flUnits.forEach((u, ui) => {
-              const ux = rowAreaLeft + (n - 1 - ui) * (uw + uGap);
-              drawUnitCapsuleCanvas(ux, ry, uw, unitH, u);
-            });
-          }
-        });
-      }
-
-      if (showSpecs) {
-        const specsX = innerX;
-        const specsW = innerW;
-        const specsY = mainTrayY + mainTrayPadTop + gridH + specsGap;
-        drawLiquidGlassBox(ctx, null, {
-          x: specsX, y: specsY, w: specsW, h: specsH, r: S(22),
-          gradTop: 'rgba(8, 16, 34, 0.36)', gradBot: 'rgba(6, 12, 26, 0.48)',
-          borderColor: 'rgba(255, 255, 255, 0.20)', innerTopColor: 'rgba(255, 255, 255, 0.24)',
-          shadowBlur: S(16), shadowY: S(6), specularSheen: false, blurClip: false
-        });
-
-        // Match unit-grid geometry: same rail width, no extra side pad mismatch.
-        const sRailW = showFloorRail ? railW : 0;
-        const sPadX = 0;
-        const sInnerW = specsW - sPadX * 2;
-        const sColsCount = specsCols.length;
-        const sColW = sColsCount > 0
-          ? (sInnerW - sRailW - (showFloorRail ? gapX : 0) - gapX * (sColsCount - 1)) / sColsCount
-          : 0;
-        const sRailX = specsX + sPadX + sInnerW - sRailW;
-        const sLeft = specsX + sPadX;
-
-        const isDense = specRows.length > 4 || sColsCount > 7;
-        const allRows = specsShowHdr ? [{ __isHeader: true }, ...specRows] : specRows;
-
-        allRows.forEach((row, rIdx) => {
-          const cy = specsY + rIdx * specsRowH + specsRowH / 2;
-          if (rIdx > 0) {
-            ctx.save();
-            ctx.strokeStyle = rIdx === 1 && specsShowHdr ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.11)';
-            ctx.lineWidth = S(1);
-            ctx.beginPath();
-            ctx.moveTo(specsX + sPadX, specsY + rIdx * specsRowH);
-            ctx.lineTo(specsX + specsW - sPadX, specsY + rIdx * specsRowH);
-            ctx.stroke();
-            ctx.restore();
-          }
-
-          ctx.save();
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          const lblText = row.__isHeader ? (state.specsCornerLabel || 'المواصفات') : row.label;
-          ctx.font = `700 ${S(row.__isHeader ? 16 : (isDense ? 16 : 18))}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-          ctx.fillStyle = row.__isHeader ? 'rgba(186, 224, 255, 0.95)' : 'rgba(218, 232, 255, 0.92)';
-          ctx.fillText(lblText, sRailX + sRailW / 2, cy + S(1));
-          ctx.restore();
-
-          specsCols.forEach((sc, cIdx) => {
-            const centerX = sLeft + (sColsCount - 1 - cIdx) * (sColW + gapX) + sColW / 2;
-            if (row.__isHeader) {
-              ctx.save();
-              ctx.direction = 'rtl';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.font = `800 ${S(isDense ? 16 : 18)}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-              ctx.fillStyle = '#ffffff';
-              ctx.fillText(sc.label || `نموذج ${cIdx + 1}`, centerX, cy + S(1));
-              ctx.restore();
-              return;
-            }
-            const val = getSpecValue(sc, row);
-            if (row.type === 'price') {
-              const pStr = formatPrice(val);
-              const iconH = S(isDense ? 18 : 20);
-              const iconW = 1124.14 * (iconH / 1256.39);
-              const fSize = S(isDense ? 17 : 19);
-              ctx.save();
-              ctx.font = `700 ${fSize}px "IBM Plex Sans Arabic", "Tajawal", sans-serif`;
-              const numW = ctx.measureText(pStr).width;
-              const gap = S(6);
-              const totW = numW + gap + iconW;
-              const startLeft = centerX - totW / 2;
-              drawSarIcon(ctx, startLeft, cy - iconH / 2 - S(1), iconH, 'rgba(255,255,255,0.92)');
-              ctx.direction = 'ltr';
-              ctx.textAlign = 'left';
-              ctx.textBaseline = 'middle';
-              ctx.fillStyle = '#ffffff';
-              ctx.fillText(pStr, startLeft + iconW + gap, cy + S(1));
-              ctx.restore();
-            } else {
-              const txt = row.type === 'area'
-                ? (val ? `${formatPrice(val)} ${labels.areaUnit || 'م²'}` : '—')
-                : (val ? String(val) : '—');
-              ctx.save();
-              ctx.direction = 'rtl';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.font = `600 ${S(isDense ? 16 : 18)}px "IBM Plex Sans Arabic", "Tajawal", sans-serif`;
-              ctx.fillStyle = '#ffffff';
-              ctx.fillText(txt, centerX, cy + S(1));
-              ctx.restore();
-            }
-          });
-        });
-      }
-
-      if (axGrid) {
-        const levelPad = annexLevelPad;
-        const levelY = annexLevelY;
-        const levelH = annexLevelH;
-        const levelX = trayX;
-        const levelW = trayW;
-        drawLiquidGlassBox(ctx, null, {
-          x: levelX, y: levelY, w: levelW, h: levelH, r: S(32),
-          gradTop: 'rgba(12, 22, 44, 0.30)', gradBot: 'rgba(10, 18, 38, 0.44)',
-          borderColor: 'rgba(255, 255, 255, 0.30)', innerTopColor: 'rgba(255, 255, 255, 0.40)',
-          shadowColor: 'rgba(3, 8, 20, 0.48)', shadowBlur: S(56), shadowY: S(24),
-          specularSheen: false, blurClip: false
-        });
-        const ry = levelY + levelPad;
-        const levelInnerX = levelX + S(18);
-        const levelInnerW = levelW - S(36);
-        const levelRailX = levelInnerX + levelInnerW - railW;
-        const levelName = state.annexLevelName || 'دور الملاحق';
-        drawLiquidGlassBox(ctx, frostCanvas, {
-          x: levelRailX, y: ry, w: railW, h: unitH, r: S(17),
-          gradTop: 'rgba(255, 255, 255, 0.16)', gradBot: 'rgba(255, 255, 255, 0.06)',
-          borderColor: 'rgba(255, 255, 255, 0.24)', innerTopColor: 'rgba(255, 255, 255, 0.36)',
-          shadowBlur: S(10), shadowY: S(4), specularSheen: false
-        });
-        ctx.save();
-        ctx.direction = 'rtl';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const rfSize = S(railCfg.fontSize);
-        ctx.font = `700 ${rfSize}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-        const flLines = wrapArabicLines(ctx, levelName, railW - S(12));
-        if (flLines.length === 1) {
-          ctx.fillText(flLines[0], levelRailX + railW / 2, ry + unitH / 2 + S(1));
-        } else {
-          const lh = rfSize * 1.15;
-          const sy = ry + unitH / 2 - ((flLines.length - 1) * lh) / 2;
-          flLines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, levelRailX + railW / 2, sy + li * lh + S(1)));
-        }
-        ctx.restore();
-
-        const rowLeft = levelInnerX;
-        const rowW = levelInnerW - railW - gapX;
-        const capGap = S(8);
-        const n = Math.max(1, annexes.length);
-        const capW = (rowW - capGap * (n - 1)) / n;
-        annexes.forEach((a, idx) => {
-          const cx = rowLeft + (n - 1 - idx) * (capW + capGap);
-          const cfg = getStatusGlassStyle(a.status || 'available');
-          drawLiquidGlassBox(ctx, frostCanvas, {
-            x: cx, y: ry, w: capW, h: unitH, r: S(16),
-            gradTop: cfg.gradTop, gradBot: cfg.gradBot,
-            borderColor: cfg.borderColor, innerTopColor: cfg.innerTopColor,
-            shadowColor: cfg.shadowColor, shadowBlur: S(18), shadowY: S(7)
-          });
-          ctx.save();
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = cfg.textColor;
-          if ((a.status || 'available') !== 'available') {
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
-            ctx.shadowBlur = S(4);
-            ctx.shadowOffsetY = S(1);
-          }
-          const txt = String(a.name || '').trim();
-          const fSize = txt.length > 12 || n >= 6 ? S(12.5) : n >= 4 ? S(14.5) : S(16);
-          ctx.font = `800 ${fSize}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-          const words = txt.split(/\s+/);
-          let lines;
-          if (txt.length > 8 && words.length >= 2) {
-            const mid = Math.ceil(words.length / 2);
-            lines = [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
-          } else {
-            lines = wrapArabicLines(ctx, txt, capW - S(8));
-          }
-          if (lines.length === 1) {
-            ctx.fillText(lines[0], cx + capW / 2, ry + unitH / 2 + S(1));
-          } else {
-            const lh = fSize * 1.15;
-            const sy = ry + unitH / 2 - ((lines.length - 1) * lh) / 2;
-            lines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, cx + capW / 2, sy + li * lh + S(1)));
-          }
-          ctx.restore();
-        });
-      }
-
-      if (axTable) {
-        const annexCardW = Math.round(trayW * (annexes.length >= 6 ? 0.96 : 0.88));
-        const annexCardX = (W - annexCardW) / 2;
-        drawLiquidGlassBox(ctx, null, {
-          x: annexCardX, y: annexCardY, w: annexCardW, h: annexCardH, r: S(30),
-          gradTop: 'rgba(14, 24, 48, 0.32)', gradBot: 'rgba(10, 18, 36, 0.46)',
-          borderColor: 'rgba(255, 255, 255, 0.30)', innerTopColor: 'rgba(255, 255, 255, 0.44)',
-          shadowColor: 'rgba(3, 8, 20, 0.48)', shadowBlur: S(56), shadowY: S(24),
-          specularSheen: false, blurClip: false
-        });
-
-        const axInX = annexCardX + annexCardPad;
-        const axInY = annexCardY + annexCardPad;
-        const axInW = annexCardW - annexCardPad * 2;
-        const axInH = annexCardH - annexCardPad * 2;
-
-        drawLiquidGlassBox(ctx, frostCanvas, {
-          x: axInX, y: axInY, w: axInW, h: axInH, r: S(22),
-          gradTop: 'rgba(255, 255, 255, 0.19)', gradMid: 'rgba(255, 255, 255, 0.06)', gradBot: 'rgba(255, 255, 255, 0.13)',
-          borderColor: 'rgba(255, 255, 255, 0.38)', innerTopColor: 'rgba(255, 255, 255, 0.54)',
-          shadowBlur: S(32), shadowY: S(12)
-        });
-
-        const axRailW = S(annexes.length >= 6 ? 110 : 126);
-        const axRailX = axInX + axInW - axRailW;
-        const axCols = Math.max(1, annexes.length);
-        const axColW = (axInW - axRailW) / axCols;
-        const axRowsN = 1 + specRows.length;
-        const nameF = S(axCols >= 7 ? 12 : axCols >= 5 ? 14 : axCols >= 4 ? 16 : 19);
-        const valF = S(axCols >= 7 ? 13 : axCols >= 5 ? 15 : axCols >= 4 ? 17.5 : 21);
-
-        ctx.save();
-        drawRoundRectPath(ctx, axInX, axInY, axInW, axInH, S(22));
-        ctx.clip();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
-        ctx.fillRect(axRailX, axInY, axRailW, axInH);
-
-        annexes.forEach((a, idx) => {
-          const st = getStatusGlassStyle(a.status || 'available');
-          const hx = axRailX - (idx + 1) * axColW;
-          const g = ctx.createLinearGradient(hx, axInY, hx, axInY + annexRowH);
-          g.addColorStop(0, st.gradTop);
-          g.addColorStop(1, st.gradBot);
-          ctx.fillStyle = g;
-          ctx.fillRect(hx, axInY, axColW, annexRowH);
-        });
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-        ctx.lineWidth = S(1);
-        for (let r = 1; r < axRowsN; r++) {
-          ctx.beginPath();
-          ctx.moveTo(axInX, axInY + r * annexRowH);
-          ctx.lineTo(axInX + axInW, axInY + r * annexRowH);
-          ctx.stroke();
-        }
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-        ctx.beginPath();
-        ctx.moveTo(axRailX, axInY);
-        ctx.lineTo(axRailX, axInY + axInH);
-        ctx.stroke();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-        for (let i = 1; i < axCols; i++) {
-          const lx = axInX + i * axColW;
-          ctx.beginPath();
-          ctx.moveTo(lx, axInY);
-          ctx.lineTo(lx, axInY + axInH);
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        ctx.save();
-        ctx.direction = 'rtl';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = `800 ${S(16)}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-        const titleLines = wrapArabicLines(ctx, state.annexesTitle || 'تفاصيل الملاحق', axRailW - S(8));
-        if (titleLines.length === 1) {
-          ctx.fillText(titleLines[0], axRailX + axRailW / 2, axInY + 0.5 * annexRowH + S(1));
-        } else {
-          const lh = S(13);
-          const sy = axInY + 0.5 * annexRowH - ((titleLines.length - 1) * lh) / 2;
-          titleLines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, axRailX + axRailW / 2, sy + li * lh + S(1)));
-        }
-        ctx.restore();
-
-        specRows.forEach((row, rIdx) => {
-          ctx.save();
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.font = `700 ${S(17)}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-          ctx.fillText(row.label || '', axRailX + axRailW / 2, axInY + (rIdx + 1.5) * annexRowH + S(1));
-          ctx.restore();
-        });
-
-        annexes.forEach((a, idx) => {
-          const cx = axRailX - (idx + 1) * axColW + axColW / 2;
-          const st = getStatusGlassStyle(a.status || 'available');
-          ctx.save();
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.font = `800 ${nameF}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-          ctx.fillStyle = st.textColor;
-          if ((a.status || 'available') !== 'available') {
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
-            ctx.shadowBlur = S(4);
-            ctx.shadowOffsetY = S(1);
-          }
-          const nameLines = wrapArabicLines(ctx, a.name || '', axColW - S(8));
-          if (nameLines.length === 1) {
-            ctx.fillText(nameLines[0], cx, axInY + 0.5 * annexRowH + S(1));
-          } else {
-            const lh = nameF * 1.1;
-            const sy = axInY + 0.5 * annexRowH - ((nameLines.length - 1) * lh) / 2;
-            nameLines.slice(0, 2).forEach((ln, li) => ctx.fillText(ln, cx, sy + li * lh + S(1)));
-          }
-          ctx.restore();
-
-          specRows.forEach((row, rIdx) => {
-            const cy = axInY + (rIdx + 1.5) * annexRowH;
-            const val = getSpecValue(a, row);
-            const isPrice = row.type === 'price' || row.key === 'price';
-            const isArea = row.type === 'area' || row.key === 'area';
-            if (isPrice) {
-              const pStr = formatPrice(val || 0);
-              ctx.save();
-              ctx.direction = 'ltr';
-              ctx.font = `700 ${valF}px "IBM Plex Sans Arabic", "Tajawal", sans-serif`;
-              const pW = ctx.measureText(pStr).width;
-              const iconH = valF * 1.02;
-              const iconW = iconH * (1124.14 / 1256.39);
-              const gapI = S(5);
-              const startX = cx - (iconW + gapI + pW) / 2;
-              ctx.fillStyle = '#ffffff';
-              drawSarIcon(ctx, startX, cy - iconH / 2 - S(0.5), iconH, '#ffffff');
-              ctx.textAlign = 'left';
-              ctx.textBaseline = 'middle';
-              ctx.fillText(pStr, startX + iconW + gapI, cy + S(1));
-              ctx.restore();
-            } else {
-              const txt = isArea ? `${val || ''} ${labels.areaUnit}` : String(val == null ? '' : val);
-              ctx.save();
-              ctx.direction = 'rtl';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.font = `600 ${valF}px "IBM Plex Sans Arabic", "Tajawal", sans-serif`;
-              ctx.fillStyle = '#ffffff';
-              ctx.fillText(txt, cx, cy + S(1));
-              ctx.restore();
-            }
-          });
-        });
-      }
-
-      if (showLegend) {
-      const legW = S(426);
-      const legX = (W - legW) / 2;
-      drawLiquidGlassBox(ctx, frostCanvas, {
-        x: legX, y: legendY, w: legW, h: legendH, r: S(38),
-        gradTop: 'rgba(255, 255, 255, 0.20)', gradBot: 'rgba(255, 255, 255, 0.08)',
-        borderColor: 'rgba(255, 255, 255, 0.38)', innerTopColor: 'rgba(255, 255, 255, 0.58)',
-        shadowBlur: S(42), shadowY: S(18)
-      });
-
-      // First item is drawn at the right (RTL) — same order as on-screen legend.
-      const legItems = [
-        { text: labels.available, top: 'rgba(48,172,82,0.92)', bot: 'rgba(22,122,52,0.82)', border: 'rgba(168,248,190,0.75)' },
-        { text: labels.reserved, top: 'rgba(245,158,11,0.92)', bot: 'rgba(180,100,10,0.82)', border: 'rgba(252,211,77,0.75)' },
-        { text: labels.sold, top: 'rgba(236,48,44,0.90)', bot: 'rgba(182,18,22,0.80)', border: 'rgba(255,165,165,0.72)' }
-      ];
-      ctx.font = `700 ${S(22)}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-      const swW = S(24);
-      const swH = S(44);
-      const swGap = S(12);
-      const itemGap = S(36);
-      const itemWidths = legItems.map(it => swW + swGap + ctx.measureText(it.text).width);
-      const totalLegItemsW = itemWidths.reduce((a, b) => a + b, 0) + itemGap * 2;
-      let curRightX = W / 2 + totalLegItemsW / 2;
-      legItems.forEach((it, idx) => {
-        const sx = curRightX - swW;
-        const sy = legendY + (legendH - swH) / 2;
-        drawLiquidGlassBox(ctx, null, {
-          x: sx, y: sy, w: swW, h: swH, r: S(9),
-          gradTop: it.top, gradBot: it.bot, borderColor: it.border,
-          innerTopColor: 'rgba(255,255,255,0.5)', shadowBlur: S(10), shadowY: S(4), blurClip: false
-        });
-        ctx.save();
-        ctx.direction = 'rtl';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        ctx.font = `700 ${S(22)}px "Tajawal", "IBM Plex Sans Arabic", sans-serif`;
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(it.text, sx - swGap, legendY + legendH / 2 + S(1));
-        ctx.restore();
-        curRightX -= itemWidths[idx] + itemGap;
-      });
-      }
-
-      return canvas;
-    }
     // ---- Save-as: native "Save" dialog (location + name) where supported, download fallback elsewhere
     function exportBaseName() {
       return `${(state.titlePrefix || 'تحديثات') + '_' + (state.building || 'جدول')}`
         .replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, '_');
     }
     async function pickSaveTarget(suggestedName, description, mime, ext) {
+      if (window.desktop) {
+        const desktopPath = await window.desktop.pickSave(suggestedName, ext.slice(1));
+        return desktopPath ? { desktopPath } : null;
+      }
       if (typeof window.showSaveFilePicker === 'function') {
         try {
           return await window.showSaveFilePicker({
@@ -5881,6 +4437,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       });
     }
     async function writeSaveTarget(target, blob) {
+      if (target.desktopPath) return window.desktop.writeFile(target.desktopPath, new Uint8Array(await blob.arrayBuffer()));
       if (target && typeof target.createWritable === 'function') {
         const w = await target.createWritable();
         await w.write(blob);
@@ -6089,11 +4646,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           const fl = (state.floors || []).find(f => f.id === el.dataset.editFloor);
           ck(el, 'fl:' + el.dataset.editFloor, 'مسمى ' + (fl ? fl.name : 'الدور'));
         });
-        P.querySelectorAll('[data-edit-section]').forEach(el => {
-          const s = (state.sections || [])[Number(el.dataset.editSection)];
-          ck(el, 'sec:' + (s ? s.id : el.dataset.editSection), 'القسم ' + (s ? s.name : ''), s && s.status === 'sold' ? 'sold' : '');
-        });
-        P.querySelectorAll('[data-edit-floor-header]').forEach(el => ck(el, 'railCorner', 'رأس عمود الأدوار'));
 
         const sg = $('posterSpecsGrid');
         if (sg) {
@@ -6261,6 +4813,10 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         posterEl().classList.toggle('no-glass', !getOpt('glass'));
         document.querySelectorAll('.toggle[data-opt]').forEach(t => t.classList.toggle('on', getOpt(t.dataset.opt)));
         applyAdvanced();
+        const visNow = getVis();
+        document.querySelectorAll('.vis-sub[data-parent]').forEach(r => { r.style.display = visNow[r.dataset.parent] === false ? 'none' : ''; });
+        const lgA = document.querySelector('.toggle[data-opt="legendAnnexes"]');
+        if (lgA) lgA.closest('.toggle-row').style.display = (visNow.legend === false || !getOpt('legendCounts')) ? 'none' : '';
         if (cinspOpen) refreshInspectorWells();
         updateLayoutInspector();
       };
@@ -6286,39 +4842,62 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           : 'كل شقة في عمود تحت موقعها في جدول الشقق — الوضع الافتراضي.';
       }
 
+      // ---------------------------------------------------------------- auto design
+      // Each mood defines the pool of styles and palettes; every click picks a new combination.
+      const MOODS = {
+        calm: {
+          capStyle: ['soft', 'glass'], capShape: ['rounded', 'pill'], tableStyle: ['glass', 'lines'], tableDensity: ['normal', 'roomy'], glass: [true],
+          palettes: [
+            { available: '#3fa57a', reserved: '#d6a44a', sold: '#c96060', title: null, tray: null, specs: null },
+            { available: '#5fb08a', reserved: '#e0b65a', sold: '#cf6b6b', title: '#1e293b', tray: null, specs: null },
+            { available: '#4a9d8f', reserved: '#d8b25c', sold: '#b85c5c', title: '#334155', tray: '#1e293b', specs: null }
+          ]
+        },
+        bold: {
+          capStyle: ['solid', 'outline'], capShape: ['square', 'rounded', 'pill'], tableStyle: ['solid', 'zebra'], tableDensity: ['compact', 'normal'], glass: [false, true],
+          palettes: [
+            { available: '#16c45a', reserved: '#ffb300', sold: '#ff3b30', title: '#0f172a', tray: '#0b1222', specs: '#0b1222' },
+            { available: '#00c853', reserved: '#ff9100', sold: '#ff1744', title: '#1d4ed8', tray: null, specs: null },
+            { available: '#22c55e', reserved: '#facc15', sold: '#ef4444', title: '#7c3aed', tray: '#111827', specs: null }
+          ]
+        },
+        luxe: {
+          capStyle: ['glass', 'outline', 'soft'], capShape: ['pill', 'rounded'], tableStyle: ['solid', 'lines'], tableDensity: ['roomy', 'normal'], glass: [true],
+          palettes: [
+            { available: '#2e8b57', reserved: '#c9a227', sold: '#9b1c1c', title: '#1c1917', tray: '#0c0a09', specs: '#1c1917' },
+            { available: '#3a7d5c', reserved: '#b8860b', sold: '#8b1e3f', title: '#3b2f1e', tray: null, specs: null },
+            { available: '#2f6f5e', reserved: '#d4af37', sold: '#7f1d1d', title: '#0f172a', tray: '#0f172a', specs: '#0f172a' }
+          ]
+        }
+      };
+      const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      function designSignature() {
+        const th = (state.theme && state.theme.status) || {};
+        return ['capStyle', 'capShape', 'tableStyle', 'tableDensity'].map(getAdv).join('|') + '|' + getOpt('glass') + '|' + (th.available || '');
+      }
+      function generateDesign() {
+        const before = designSignature();
+        for (let tries = 0; tries < 12; tries++) {
+          const moodKey = getAdv('mood') === 'mix' ? pickOne(Object.keys(MOODS)) : getAdv('mood');
+          const m = MOODS[moodKey];
+          ['capStyle', 'capShape', 'tableStyle', 'tableDensity'].forEach(k => setAdv(k, pickOne(m[k])));
+          setOpt('glass', pickOne(m.glass));
+          const pal = pickOne(m.palettes);
+          state.theme = Object.assign({}, state.theme || {}, { status: { available: pal.available, reserved: pal.reserved, sold: pal.sold } });
+          setElColors(['title'], 'bg', pal.title);
+          setElColors(['tray'], 'bg', pal.tray);
+          setElColors(['specsPanel', 'annexPanel'], 'bg', pal.specs);
+          if (designSignature() !== before) break;
+        }
+        saveState(); renderAll();
+      }
+
       // ---------------------------------------------------------------- undo / redo
-      const undoStack = [];   // entries: { s: snapshot before the step, t: time, label }
+      const undoStack = [];   // snapshots before each step
       const redoStack = [];
       let lastSnap = JSON.stringify(state);
       let lastPushAt = 0;
       let restoring = false;
-      const HIST_KEYS = [
-        [['floors'], 'الشقق والأدوار'], [['annexes', 'annexDisplay', 'annexDisplayLast', 'annexesTitle', 'annexLevelName'], 'الملاحق'],
-        [['specsColumns', 'specRows', 'specsCornerLabel', 'specsShowHeaders'], 'جدول الأسعار'],
-        [['colors', 'theme'], 'الألوان'], [['layout'], 'التخطيط'], [['adv'], 'الخيارات المتقدمة'],
-        [['visibility', 'options'], 'إظهار العناصر'], [['labels', 'building', 'titlePrefix'], 'النصوص والمسميات'],
-        [['background', 'backgroundPreset', 'logo', 'logoPreset'], 'الخلفية والشعار'], [['sections'], 'الأقسام']
-      ];
-      function describeChange(prevSnap, b) {
-        try {
-          const a = JSON.parse(prevSnap);
-          const hit = HIST_KEYS.filter(([keys]) => keys.some(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]))).map(x => x[1]);
-          if (!hit.length) return 'تعديل';
-          if (hit.length === 1 && hit[0] === 'الخيارات المتقدمة') {
-            const names = { capStyle: 'نمط الكبسولات', capShape: 'شكل الكبسولات', tableStyle: 'تصميم الجداول', tableDensity: 'مسافات الجداول', specsLayout: 'اتجاه جدول الأسعار', priceFormat: 'صيغة السعر' };
-            const ch = Object.keys(names).filter(k => ((a.adv || {})[k] || '') !== ((b.adv || {})[k] || '')).map(k => names[k]);
-            if (ch.length) return ch.slice(0, 2).join(' · ');
-          }
-          if (hit[0] === 'الشقق والأدوار') {
-            const st = (o) => JSON.stringify((o.floors || []).map(f => (f.units || []).map(u => [u.status, u.split && u.split.rightStatus, u.split && u.split.leftStatus])));
-            const cnt = (o) => (o.floors || []).reduce((n, f) => n + (f.units || []).length, 0);
-            if ((a.floors || []).length !== (b.floors || []).length) return 'إضافة / حذف دور';
-            if (cnt(a) !== cnt(b)) return 'إضافة / حذف شقة';
-            if (st(a) !== st(b)) return 'تغيير حالة شقة';
-          }
-          return hit.slice(0, 2).join(' · ');
-        } catch (e) { return 'تعديل'; }
-      }
       const baseSave = saveState;
       saveState = function () {
         baseSave();
@@ -6327,7 +4906,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         if (cur === lastSnap) return;
         const now = Date.now();
         if (now - lastPushAt > 700 || !undoStack.length) {
-          undoStack.push({ s: lastSnap, t: now, label: describeChange(lastSnap, state) });
+          undoStack.push(lastSnap);
           if (undoStack.length > 60) undoStack.shift();
         }
         lastPushAt = now;
@@ -6346,62 +4925,24 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         colorSel = colorSel.filter(Boolean);
         renderAll();
       }
-      function undo(steps) {
-        const n = Math.min(Number(steps) > 0 ? Number(steps) : 1, undoStack.length);
-        if (!n) return;
-        let cur = JSON.stringify(state);
-        for (let i = 0; i < n; i++) {
-          const e = undoStack.pop();
-          redoStack.push({ s: cur, t: e.t, label: e.label });
-          cur = e.s;
-        }
-        restoreSnap(cur);
+      function undo() {
+        if (!undoStack.length) return;
+        redoStack.push(JSON.stringify(state));
+        restoreSnap(undoStack.pop());
         lastPushAt = 0;
         updateUndoUi();
-        showToast(n > 1 ? `تم التراجع ${n} خطوات` : 'تم التراجع خطوة');
       }
       function redo() {
         if (!redoStack.length) return;
-        const e = redoStack.pop();
-        undoStack.push({ s: JSON.stringify(state), t: e.t, label: e.label });
-        restoreSnap(e.s);
+        undoStack.push(JSON.stringify(state));
+        restoreSnap(redoStack.pop());
         lastPushAt = 0;
         updateUndoUi();
-        showToast('تمت الإعادة');
       }
-      function relTime(t) {
-        const sec = Math.round((Date.now() - t) / 1000);
-        if (sec < 10) return 'الآن';
-        if (sec < 60) return `قبل ${sec} ث`;
-        if (sec < 3600) return `قبل ${Math.round(sec / 60)} د`;
-        return new Date(t).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
-      }
+
       function updateUndoUi() {
-        const u = $('btnUndo'), r = $('btnRedo');
-        if (u) u.disabled = !undoStack.length;
-        if (r) r.disabled = !redoStack.length;
-        const hu = $('btnHistUndo'), hr = $('btnHistRedo');
-        if (hu) hu.disabled = !undoStack.length;
-        if (hr) hr.disabled = !redoStack.length;
-        const cnt = $('lblHistCount');
-        if (cnt) cnt.textContent = undoStack.length + ' خطوة';
-        const list = $('histList');
-        if (!list) return;
-        if (!undoStack.length && !redoStack.length) {
-          list.innerHTML = '<div class="hist-empty">لا توجد تعديلات بعد في هذه الجلسة</div>';
-          return;
-        }
-        let html = '';
-        redoStack.slice().reverse().forEach(e => {
-          html += `<div class="hist-item hist-future" title="تمّ التراجع عنها — اضغط «إعادة»"><span>${escapeHtml(e.label)}</span><small>${relTime(e.t)}</small></div>`;
-        });
-        html += '<div class="hist-item hist-now"><span>● الوضع الحالي</span></div>';
-        for (let i = undoStack.length - 1; i >= 0; i--) {
-          const e = undoStack[i];
-          const steps = undoStack.length - i;
-          html += `<button type="button" class="hist-item" data-hist-steps="${steps}" title="الرجوع إلى ما قبل هذه الخطوة"><span>${escapeHtml(e.label)}</span><small>${relTime(e.t)}</small></button>`;
-        }
-        list.innerHTML = html;
+        $('btnUndo').disabled = !undoStack.length;
+        $('btnRedo').disabled = !redoStack.length;
       }
 
       // ---------------------------------------------------------------- zoom
@@ -6958,13 +5499,9 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         ctx.fillStyle = '#070e1d';
         ctx.fillRect(0, 0, W, H);
         ctx.drawImage(img, 0, 0, W, H);
-        canvas.toDataURL('image/png').length; // throws if tainted -> triggers fallback
         return canvas;
       }
-      window.renderPosterExport = async function (scale = 2) {
-        try { return await snapshotPoster(scale); }
-        catch (e) { console.warn('Snapshot export failed, using canvas renderer', e); return renderPosterToCanvas(scale); }
-      };
+      window.renderPosterExport = snapshotPoster;
 
       // ---------------------------------------------------------------- wiring
       function init() {
@@ -6991,21 +5528,15 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           state.layout = {}; saveState(); renderAll();
           showToast('أُعيد توزيع الأقسام — للتراجع Ctrl+Z');
         });
-        $('btnUndo').addEventListener('click', () => undo(1));
-        $('btnRedo').addEventListener('click', redo);
-        $('btnHistUndo').addEventListener('click', () => undo(1));
-        $('btnHistRedo').addEventListener('click', redo);
-        $('histList').addEventListener('click', (e) => {
-          const b = e.target.closest('[data-hist-steps]');
-          if (b) undo(Number(b.dataset.histSteps));
-        });
-        setInterval(() => { if ($('tab-adv').classList.contains('active')) updateUndoUi(); }, 20000);
         document.querySelectorAll('.adv-opts[data-adv]').forEach(g => g.addEventListener('click', (e) => {
           const b = e.target.closest('.adv-opt');
           if (!b || getAdv(g.dataset.adv) === b.dataset.v) return;
           setAdv(g.dataset.adv, b.dataset.v);
           saveState(); renderAll();
         }));
+        $('btnUndo').addEventListener('click', undo);
+        $('btnRedo').addEventListener('click', redo);
+        $('btnGenDesign').addEventListener('click', generateDesign);
         $('btnAdvReset').addEventListener('click', () => {
           state.adv = {}; saveState(); renderAll();
           showToast('أُعيدت الخيارات المتقدمة — للتراجع Ctrl+Z');
