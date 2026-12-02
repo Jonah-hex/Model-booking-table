@@ -279,9 +279,9 @@
       background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
     }
-    .floor-card-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .floor-card-top { display: flex; align-items: center; gap: 8px; }
+    .floor-tools { display: flex; gap: 4px; margin-inline-start: auto; }
+    .floor-tools .btn:disabled { opacity: .3; }
     .floor-name-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
     .floor-badge {
       padding: 4px 10px; border-radius: 8px; background: rgba(56,189,248,0.16);
@@ -307,10 +307,6 @@
       display: flex; flex-direction: column; gap: 8px;
       padding: 10px 12px; border-radius: 12px;
       background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
-    }
-    .floor-controls-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      padding: 7px 10px; border-radius: 10px; background: rgba(6, 12, 26, 0.45);
     }
     .unit-chips-wrap {
       display: flex; flex-wrap: wrap; gap: 6px;
@@ -1059,7 +1055,7 @@
     .poster-canvas.no-glass, .poster-canvas.no-glass * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
     /* ---- Annex tab ---- */
-    .sidebar-tabs { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .sidebar-tabs { grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .sidebar-tabs .tab-btn { padding-inline: 2px; font-size: 12.5px; }
     .tab-count {
       display: inline-flex; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; align-items: center; justify-content: center;
@@ -1328,7 +1324,6 @@
     <aside class="sidebar" id="sidebarControls">
       <div class="sidebar-tabs">
         <button class="tab-btn active" data-tab="floors">الشقق</button>
-        <button class="tab-btn" data-tab="specs">الأسعار</button>
         <button class="tab-btn" data-tab="annex">الملاحق <span class="tab-count" id="tabAnnexCount"></span></button>
         <button class="tab-btn" data-tab="brand">إعدادات</button>
         <button class="tab-btn" data-tab="adv">متقدم</button>
@@ -1337,10 +1332,6 @@
       <div class="sidebar-body">
         <!-- TAB: UNITS -->
         <div class="tab-pane active" id="tab-floors">
-          <div id="floorsTip" class="panel-card" style="padding:10px 12px;">
-            <p class="field-label" style="margin:0;line-height:1.55;">أضف دوراً ثم اضغط شقة وعدّل رقمها وحالتها و<strong>سعرها ومساحتها وغرفها</strong> — تنعكس مباشرة في جدول الأسعار على البوستر.</p>
-          </div>
-
           <div class="grid-opts">
             <div class="toggle-row">
               <span>مسميات الأدوار</span>
@@ -1358,6 +1349,29 @@
 
           <div id="floorsEditor" style="display:flex;flex-direction:column;gap:10px;"></div>
           <button class="btn btn-primary btn-block" id="btnAddFloor">+ إضافة دور</button>
+
+          <div class="panel-card" id="alignedColsCard" style="display:none;">
+            <div class="panel-title">
+              <span>أعمدة جدول الأسعار (<span id="lblColCount">0</span>)</span>
+              <div class="chip-row">
+                <button class="btn btn-sm" id="btnAddCol">+</button>
+                <button class="btn btn-sm btn-danger" id="btnRemCol">−</button>
+              </div>
+            </div>
+            <div class="field-group" id="grpSpecsCornerLabel">
+              <label class="field-label">مسمى الركن</label>
+              <input type="text" id="inpSpecsCornerLabel" placeholder="المواصفات" />
+            </div>
+            <div id="columnsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>صفوف جدول الأسعار</span>
+              <button class="btn btn-sm btn-primary" id="btnAddSpecRow">+ صف</button>
+            </div>
+            <div id="specRowsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
 
         </div>
 
@@ -1416,47 +1430,6 @@
             <button type="button" class="btn btn-primary" id="btnAddAnnexEmpty">+ إضافة أول ملحق</button>
           </div>
           <div id="annexesEditor" style="display:flex;flex-direction:column;gap:10px;"></div>
-        </div>
-
-        <!-- TAB: PRICES -->
-        <div class="tab-pane" id="tab-specs">
-          <div class="panel-card">
-            <div class="panel-title">
-              <span>أسعار الشقق (<span id="lblColCount">0</span>)</span>
-              <div class="chip-row" style="align-items:center;">
-                <button type="button" class="toggle" id="togColumnSpecsVis" title="إظهار/إخفاء"></button>
-                <button class="btn btn-sm" id="btnAddCol">+</button>
-                <button class="btn btn-sm btn-danger" id="btnRemCol">-</button>
-              </div>
-            </div>
-            <p id="freePricesHint" class="field-label" style="margin:0;line-height:1.55;display:none;">
-              عدّل <b>السعر والمساحة والغرف</b> من بطاقة الشقة في تبويب الشقق — وتنعكس هنا وفي الجدول تلقائياً (نفس الموقع في كل دور).
-            </p>
-            <div id="alignedPricesControls">
-              <div class="toggle-row">
-                <span>عناوين الشقق</span>
-                <button type="button" class="toggle" id="togSpecsHeaders"></button>
-              </div>
-              <div class="field-group" id="grpSpecsCornerLabel">
-                <label class="field-label">مسمى الركن</label>
-                <input type="text" id="inpSpecsCornerLabel" placeholder="المواصفات" />
-              </div>
-            </div>
-            <div class="toggle-row" id="freePricesHeaderRow" style="display:none;">
-              <span>عناوين الشقق في الجدول</span>
-              <button type="button" class="toggle" id="togSpecsHeadersFree"></button>
-            </div>
-            <div id="columnsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>
-
-          <div class="panel-card">
-            <div class="panel-title">
-              <span>صفوف التفاصيل</span>
-              <button class="btn btn-sm btn-primary" id="btnAddSpecRow">+ صف اختياري</button>
-            </div>
-            <div id="specRowsEditor" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>
-
         </div>
 
         <!-- TAB: SETTINGS -->
@@ -2700,6 +2673,20 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       }
     }
 
+    /** Set price/area/rooms for ONE apartment only (each apartment is priced independently). */
+    function setUnitSpecs(unit, values) {
+      const cur = unit.override || {};
+      const pick = (k, num) => {
+        if (!(k in values)) return cur[k] != null ? cur[k] : null;
+        const v = values[k];
+        if (v == null || String(v).trim() === '') return null;
+        return num ? (Number(v) || 0) : String(v).trim();
+      };
+      const ov = { price: pick('price', true), area: pick('area', true), rooms: pick('rooms', false) };
+      unit.override = (ov.price != null || ov.area != null || ov.rooms != null) ? ov : null;
+      syncSpecsFromUnits();
+    }
+
     function getUnitSlotSpecDisplay(floor, unit) {
       const idx = (floor.units || []).findIndex(u => u.id === unit.id);
       const col = idx >= 0 ? (state.specsColumns || [])[idx] : null;
@@ -3230,13 +3217,11 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       (state.floors || []).forEach((fl) => {
         (fl.units || []).forEach((u, localIdx) => {
           const prevCode = u.code;
-          // Keep custom names like «ملحق 25»; only rewrite auto-style codes.
-          if (!isAutoUnitCode(prevCode, fl) && String(prevCode || '').trim()) {
-            u.col = localIdx + 1;
-            n += 1;
-            return;
-          }
-          const newCode = nextUnitDefaultCode(fl, n);
+          // Custom names keep their word and only get the sequence number (ملحق 25 → ملحق 31).
+          const m = String(prevCode || '').trim().match(/^(.*?)(\d+)$/);
+          const newCode = (!isAutoUnitCode(prevCode, fl) && String(prevCode || '').trim())
+            ? (m ? m[1] + n : prevCode)
+            : nextUnitDefaultCode(fl, n);
           if (u.split) {
             if (!u.split.rightName || u.split.rightName === prevCode) u.split.rightName = newCode;
             if (u.split.leftName === `ملحق ${prevCode}`) u.split.leftName = `ملحق ${newCode}`;
@@ -3405,14 +3390,21 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       const spec = getUnitSlotSpecDisplay(floor, unit);
       const st = unit.split ? null : (unit.status || 'available');
       const slotIdx = (floor.units || []).findIndex(u => u.id === unit.id);
-      const slotHint = !state.alignToColumns && slotIdx >= 0
-        ? `<p class="field-label" style="margin:0;opacity:0.85;">السعر والمساحة والغرف لهذا الموقع تنعكس في جدول الأسعار وعلى نفس الموقع في كل دور.</p>`
+      const copyBtn = !state.alignToColumns && slotIdx >= 0
+        ? `<button type="button" class="btn btn-sm" data-quick-copy-slot="1" title="نسخ السعر والمساحة والغرف لنفس الموقع في كل الأدوار">⧉</button>`
         : '';
+      const col = !state.alignToColumns && slotIdx >= 0 ? (state.specsColumns || [])[slotIdx] : null;
+      const extraRows = col ? getSpecRows().filter(r => !['price', 'area', 'rooms'].includes(r.key)) : [];
+      const extraHtml = extraRows.length ? `<div class="field-row" style="grid-template-columns:repeat(${Math.min(3, extraRows.length)},1fr);">${extraRows.map(r => {
+        const v = getSpecValue(col, r);
+        return `<div class="field-group"><label class="field-label">${escapeHtml(r.label)}</label><input type="${r.type === 'price' || r.type === 'area' ? 'number' : 'text'}" value="${escapeHtml(v == null ? '' : v)}" data-quick-extra="${escapeHtml(r.id)}" placeholder="—" /></div>`;
+      }).join('')}</div>` : '';
       return `
         <div class="quick-unit-card" data-inline-unit="${escapeHtml(unit.id)}">
           <div class="quick-unit-title">
             <span>تعديل الشقة</span>
             <div style="display:flex;gap:4px;">
+              ${copyBtn}
               <button type="button" class="btn btn-sm" data-quick-more="${escapeHtml(unit.id)}">المزيد</button>
               <button type="button" class="btn btn-sm btn-danger" data-quick-del-fl="${escapeHtml(floor.id)}" data-quick-del-u="${escapeHtml(unit.id)}">حذف</button>
               <button type="button" class="btn btn-sm" data-quick-close="1" title="إغلاق">×</button>
@@ -3431,12 +3423,12 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
               <button type="button" class="status-pill-btn ${st === 'sold' ? 'active-sold' : ''}" data-quick-status="sold">مباع</button>
             </div>
           </div>`}
-          ${slotHint}
           <div class="field-row" style="grid-template-columns:1fr 1fr 1fr;">
             <div class="field-group"><label class="field-label">السعر</label><input type="number" id="quickUnitPrice" value="${spec.price !== '' && spec.price != null ? escapeHtml(spec.price) : ''}" placeholder="—" /></div>
             <div class="field-group"><label class="field-label">المساحة</label><input type="number" id="quickUnitArea" value="${spec.area !== '' && spec.area != null ? escapeHtml(spec.area) : ''}" placeholder="—" /></div>
             <div class="field-group"><label class="field-label">الغرف</label><input type="text" id="quickUnitRooms" value="${escapeHtml(spec.rooms || '')}" placeholder="—" /></div>
           </div>
+          ${extraHtml}
         </div>
       `;
     }
@@ -3461,8 +3453,23 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           saveState(); renderAll();
         });
       });
+      const copySlot = root.querySelector('[data-quick-copy-slot]');
+      if (copySlot) copySlot.addEventListener('click', () => {
+        const ov = unit.override || {};
+        applyUnitSlotSpecs(floor, unit, { price: ov.price, area: ov.area, rooms: ov.rooms });
+        saveState(); renderAll();
+        showToast('نُسخ للمواقع المماثلة في كل الأدوار — للتراجع Ctrl+Z');
+      });
+      root.querySelectorAll('[data-quick-extra]').forEach(inp => inp.addEventListener('change', e => {
+        const idx = (floor.units || []).findIndex(u => u.id === unit.id);
+        const c = (state.specsColumns || [])[idx];
+        const r = getSpecRows().find(x => x.id === e.target.dataset.quickExtra);
+        if (!c || !r) return;
+        setSpecValue(c, r, e.target.value);
+        saveState(); renderPosterDOM();
+      }));
       const syncOverride = () => {
-        applyUnitSlotSpecs(floor, unit, {
+        setUnitSpecs(unit, {
           price: root.querySelector('#quickUnitPrice')?.value,
           area: root.querySelector('#quickUnitArea')?.value,
           rooms: root.querySelector('#quickUnitRooms')?.value
@@ -3507,9 +3514,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       if (grpFloorHeaderFloors) grpFloorHeaderFloors.style.display = vis.floorRail !== false ? '' : 'none';
       if (togAlignColumns) togAlignColumns.classList.toggle('on', Boolean(state.alignToColumns));
 
-      const tip = document.getElementById('floorsTip');
-      if (tip) tip.style.display = selectedUnitId ? 'none' : '';
-
       const flBox = document.getElementById('floorsEditor');
       flBox.innerHTML = '';
       if ((state.floors || []).length === 0) {
@@ -3546,30 +3550,20 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
 
         card.innerHTML = `
           <div class="floor-card-top">
-            <div class="floor-name-wrap">
-              <span class="floor-name-label">مسمى الدور</span>
-              <input type="text" class="floor-name-rail" value="${escapeHtml(fl.name)}" data-fl-name="${escapeHtml(fl.id)}" placeholder="D" title="يظهر في عمود مسمى الدور على البوستر" maxlength="12" />
-              <span class="floor-badge">دور ${fIdx + 1}</span>
+            <input type="text" class="floor-name-rail" value="${escapeHtml(fl.name)}" data-fl-name="${escapeHtml(fl.id)}" placeholder="الدور" title="مسمى الدور على البوستر" maxlength="12" />
+            <div class="stepper" title="عدد الشقق">
+              <button type="button" data-fl-remu="${escapeHtml(fl.id)}">−</button>
+              <input type="number" class="stepper-num" min="0" max="20" value="${fl.units.length}" data-fl-count="${escapeHtml(fl.id)}" />
+              <button type="button" data-fl-addu="${escapeHtml(fl.id)}">+</button>
             </div>
-            <div style="display:flex;gap:4px;">
-              <button type="button" class="btn btn-icon" data-fl-up="${fIdx}" title="تحريك لأعلى" ${fIdx === 0 ? 'disabled style="opacity:0.35"' : ''}>▲</button>
-              <button type="button" class="btn btn-icon" data-fl-dn="${fIdx}" title="تحريك لأسفل" ${fIdx === state.floors.length - 1 ? 'disabled style="opacity:0.35"' : ''}>▼</button>
-              <button type="button" class="btn btn-icon" data-fl-dup="${fIdx}" title="نسخ الدور">⧉</button>
+            <div class="floor-tools">
+              <button type="button" class="btn btn-icon" data-fl-up="${fIdx}" title="لأعلى" ${fIdx === 0 ? 'disabled' : ''}>▲</button>
+              <button type="button" class="btn btn-icon" data-fl-dn="${fIdx}" title="لأسفل" ${fIdx === state.floors.length - 1 ? 'disabled' : ''}>▼</button>
+              <button type="button" class="btn btn-icon" data-fl-dup="${fIdx}" title="تكرار الدور">⧉</button>
               <button type="button" class="btn btn-icon btn-danger" data-fl-del="${fIdx}" title="حذف الدور">×</button>
             </div>
           </div>
-          <div class="floor-controls-row">
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="field-label">عدد الوحدات:</span>
-              <div class="stepper">
-                <button type="button" data-fl-remu="${escapeHtml(fl.id)}">-</button>
-                <input type="number" class="stepper-num" min="0" max="20" value="${fl.units.length}" data-fl-count="${escapeHtml(fl.id)}" />
-                <button type="button" data-fl-addu="${escapeHtml(fl.id)}">+</button>
-              </div>
-            </div>
-            <button type="button" class="btn btn-sm" data-fl-addu-btn="${escapeHtml(fl.id)}">+ شقة</button>
-          </div>
-          <div class="unit-chips-wrap">${chipsHtml || '<span class="field-label">لا توجد شقق — أضف شقة أو حدد العدد</span>'}</div>
+          <div class="unit-chips-wrap">${chipsHtml || '<span class="field-label">لا توجد شقق — اضغط +</span>'}</div>
           ${inlineEditor}
         `;
         flBox.appendChild(card);
@@ -3611,8 +3605,21 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         const orig = state.floors[i];
         const copy = clone(orig);
         copy.id = genId('fl');
-        copy.name = `${orig.name} (نسخة)`;
-        copy.units.forEach(u => { u.id = genId('u'); });
+        copy.units.forEach(u => {
+          u.id = genId('u');
+          u.status = 'available';
+          if (u.split) { u.split.rightStatus = 'available'; u.split.leftStatus = 'available'; }
+        });
+        // Name = next number (الدور - 1 → الدور - 2); following floors with the same pattern shift up by one.
+        const m = String(orig.name || '').match(/^(.*?)(\d+)(\D*)$/);
+        if (m) {
+          const n = Number(m[2]);
+          copy.name = m[1] + (n + 1) + m[3];
+          state.floors.slice(i + 1).forEach(f => {
+            const k = String(f.name || '').match(/^(.*?)(\d+)(\D*)$/);
+            if (k && k[1] === m[1] && k[3] === m[3] && Number(k[2]) > n) f.name = k[1] + (Number(k[2]) + 1) + k[3];
+          });
+        }
         state.floors.splice(i + 1, 0, copy);
         if (!state.alignToColumns) renumberUnitsSequentially();
         saveState(); renderAll();
@@ -3620,8 +3627,8 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
       flBox.querySelectorAll('[data-fl-del]').forEach(btn => btn.addEventListener('click', () => {
         deleteFloorAt(Number(btn.dataset.flDel));
       }));
-      flBox.querySelectorAll('[data-fl-addu], [data-fl-addu-btn]').forEach(btn => {
-        btn.addEventListener('click', () => addUnitToFloor(btn.dataset.flAddu || btn.dataset.flAdduBtn));
+      flBox.querySelectorAll('[data-fl-addu]').forEach(btn => {
+        btn.addEventListener('click', () => addUnitToFloor(btn.dataset.flAddu));
       });
       flBox.querySelectorAll('[data-fl-remu]').forEach(btn => {
         btn.addEventListener('click', () => removeLastUnitFromFloor(btn.dataset.flRemu));
@@ -3778,38 +3785,19 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         saveState(); renderAll();
       }));
 
-      // Specs table columns editor
-      document.getElementById('lblColCount').textContent = specsCols.length;
-      const togColVis = document.getElementById('togColumnSpecsVis');
-      if (togColVis) togColVis.classList.toggle('on', vis.columnSpecs !== false);
+      // Price-table columns editor (aligned mode only; in free mode each apartment is edited from its card)
       const freeMode = !state.alignToColumns;
-      const freeHint = document.getElementById('freePricesHint');
-      const alignedCtrls = document.getElementById('alignedPricesControls');
-      const freeHdrRow = document.getElementById('freePricesHeaderRow');
-      const btnAddCol = document.getElementById('btnAddCol');
-      const btnRemCol = document.getElementById('btnRemCol');
-      if (freeHint) freeHint.style.display = freeMode ? '' : 'none';
-      if (alignedCtrls) alignedCtrls.style.display = freeMode ? 'none' : '';
-      if (freeHdrRow) freeHdrRow.style.display = freeMode ? '' : 'none';
-      if (btnAddCol) btnAddCol.style.display = freeMode ? 'none' : '';
-      if (btnRemCol) btnRemCol.style.display = freeMode ? 'none' : '';
-      const togHdrs = document.getElementById('togSpecsHeaders');
-      if (togHdrs) togHdrs.classList.toggle('on', Boolean(state.specsShowHeaders));
-      const togHdrsFree = document.getElementById('togSpecsHeadersFree');
-      if (togHdrsFree) togHdrsFree.classList.toggle('on', Boolean(state.specsShowHeaders));
-      const grpCorner = document.getElementById('grpSpecsCornerLabel');
-      if (grpCorner) grpCorner.style.display = (!freeMode && state.specsShowHeaders) ? '' : 'none';
-      const inpCorner = document.getElementById('inpSpecsCornerLabel');
-      if (inpCorner) inpCorner.value = state.specsCornerLabel || '';
+      document.getElementById('alignedColsCard').style.display = freeMode ? 'none' : '';
+      document.getElementById('lblColCount').textContent = specsCols.length;
+      document.getElementById('grpSpecsCornerLabel').style.display = state.specsShowHeaders ? '' : 'none';
+      document.getElementById('inpSpecsCornerLabel').value = state.specsCornerLabel || '';
 
       const colBox = document.getElementById('columnsEditor');
       colBox.innerHTML = '';
       if (specsCols.length === 0) {
-        colBox.innerHTML = freeMode
-          ? '<span class="field-label">لا توجد شقق بعد. أضف دوراً وشققاً من تبويب الشقق ثم عدّل السعر من بطاقة الشقة.</span>'
-          : '<span class="field-label">لا توجد شقق في جدول الأسعار. اضغط «+» لإضافة شقة.</span>';
+        colBox.innerHTML = '<span class="field-label">لا توجد أعمدة — اضغط +</span>';
       }
-      specsCols.forEach((sc, cIdx) => {
+      if (!freeMode) specsCols.forEach((sc, cIdx) => {
         const fields = specRows.map(row => {
           const val = getSpecValue(sc, row);
           const typ = (row.type === 'price' || row.type === 'area' || row.key === 'price' || row.key === 'area') ? 'number' : 'text';
@@ -3818,31 +3806,22 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
         const aptTitle = sc.label || `شقة ${cIdx + 1}`;
         const div = document.createElement('div');
         div.className = 'col-item';
-        if (freeMode) {
           div.innerHTML = `
-            <div class="item-head">
-              <span>موقع ${cIdx + 1} — ${escapeHtml(aptTitle)}</span>
+          <div class="item-head">
+            <span>${escapeHtml(aptTitle)}</span>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn btn-icon" data-col-up="${cIdx}" ${cIdx === 0 ? 'disabled style="opacity:0.35"' : ''}>▲</button>
+              <button type="button" class="btn btn-icon" data-col-dn="${cIdx}" ${cIdx === specsCols.length - 1 ? 'disabled style="opacity:0.35"' : ''}>▼</button>
+              <button type="button" class="btn btn-icon" data-col-dup="${cIdx}" title="نسخ الشقة">⧉</button>
+              <button type="button" class="btn btn-icon btn-danger" data-col-del="${cIdx}" title="حذف الشقة">×</button>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;">${fields}</div>
-          `;
-        } else {
-          div.innerHTML = `
-            <div class="item-head">
-              <span>${escapeHtml(aptTitle)}</span>
-              <div style="display:flex;gap:4px;">
-                <button type="button" class="btn btn-icon" data-col-up="${cIdx}" ${cIdx === 0 ? 'disabled style="opacity:0.35"' : ''}>▲</button>
-                <button type="button" class="btn btn-icon" data-col-dn="${cIdx}" ${cIdx === specsCols.length - 1 ? 'disabled style="opacity:0.35"' : ''}>▼</button>
-                <button type="button" class="btn btn-icon" data-col-dup="${cIdx}" title="نسخ الشقة">⧉</button>
-                <button type="button" class="btn btn-icon btn-danger" data-col-del="${cIdx}" title="حذف الشقة">×</button>
-              </div>
-            </div>
-            <div class="field-group">
-              <label class="field-label">رقم / اسم الشقة</label>
-              <input type="text" value="${escapeHtml(sc.label || '')}" data-col-header="${cIdx}" placeholder="شقة ${cIdx + 1}" />
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;">${fields}</div>
-          `;
-        }
+          </div>
+          <div class="field-group">
+            <label class="field-label">رقم / اسم الشقة</label>
+            <input type="text" value="${escapeHtml(sc.label || '')}" data-col-header="${cIdx}" placeholder="شقة ${cIdx + 1}" />
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;">${fields}</div>
+        `;
         colBox.appendChild(div);
       });
       colBox.querySelectorAll('[data-col-header]').forEach(inp => inp.addEventListener('input', e => {
@@ -4630,22 +4609,6 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     if (togSecsVis) togSecsVis.addEventListener('click', () => {
       state.visibility = getVis();
       state.visibility.sections = !(state.visibility.sections !== false);
-      saveState(); renderAll();
-    });
-    const togColsVis = document.getElementById('togColumnSpecsVis');
-    if (togColsVis) togColsVis.addEventListener('click', () => {
-      state.visibility = getVis();
-      state.visibility.columnSpecs = !(state.visibility.columnSpecs !== false);
-      saveState(); renderAll();
-    });
-    const togSpecsHdr = document.getElementById('togSpecsHeaders');
-    if (togSpecsHdr) togSpecsHdr.addEventListener('click', () => {
-      state.specsShowHeaders = !state.specsShowHeaders;
-      saveState(); renderAll();
-    });
-    const togSpecsHdrFree = document.getElementById('togSpecsHeadersFree');
-    if (togSpecsHdrFree) togSpecsHdrFree.addEventListener('click', () => {
-      state.specsShowHeaders = !state.specsShowHeaders;
       saveState(); renderAll();
     });
     const inpSpecsCorner = document.getElementById('inpSpecsCornerLabel');
