@@ -1,8 +1,9 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, session, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, session, Menu, Notification } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
 app.setName('BookingTableEditor');
+app.setAppUserModelId('sa.althiqa.bookingtable');
 app.setPath('userData', path.join(app.getPath('appData'), 'BookingTableEditor'));
 
 const DATA_DIR = app.getPath('userData');
@@ -73,11 +74,32 @@ ipcMain.handle('app:getVersion', () => app.getVersion());
 let updateStatus = { state: 'idle', version: null, percent: 0, message: '' };
 let updateReady = false;
 let autoUpdater = null;
+let notifiedAvailableVersion = null;
+let notifiedReadyVersion = null;
 
 function broadcastUpdate(payload) {
   updateStatus = Object.assign({}, updateStatus, payload || {});
   for (const win of BrowserWindow.getAllWindows()) {
     try { win.webContents.send('update:status', updateStatus); } catch (_) {}
+  }
+}
+
+function showSystemNotice(title, body, onClick) {
+  try {
+    if (!Notification.isSupported()) return;
+    const n = new Notification({
+      title: title || 'محرر جدول الحجوزات',
+      body: body || '',
+      silent: false
+    });
+    if (typeof onClick === 'function') {
+      n.on('click', () => {
+        try { onClick(); } catch (_) {}
+      });
+    }
+    n.show();
+  } catch (err) {
+    console.error('notification failed', err);
   }
 }
 
@@ -116,11 +138,19 @@ function setupAutoUpdater() {
   });
   autoUpdater.on('update-available', (info) => {
     updateReady = false;
+    const ver = (info && info.version) || '';
     broadcastUpdate({
       state: 'available',
-      version: info && info.version,
-      message: 'يتوفر تحديث جديد — جاري التنزيل…'
+      version: ver,
+      message: 'يتوفر تحديث جديد — جاري التنزيل تلقائياً…'
     });
+    if (ver && ver !== notifiedAvailableVersion) {
+      notifiedAvailableVersion = ver;
+      showSystemNotice(
+        'تحديث جديد متاح',
+        `الإصدار ${ver} جاهز للتنزيل. سيتم تحديث البرنامج تلقائياً دون الحاجة لتنزيل نسخة كاملة يدوياً.`
+      );
+    }
   });
   autoUpdater.on('update-not-available', () => {
     broadcastUpdate({ state: 'none', version: app.getVersion(), message: 'أنت على أحدث إصدار' });
@@ -134,13 +164,35 @@ function setupAutoUpdater() {
   });
   autoUpdater.on('update-downloaded', (info) => {
     updateReady = true;
+    const ver = (info && info.version) || '';
     broadcastUpdate({
       state: 'ready',
-      version: info && info.version,
+      version: ver,
       percent: 100,
       message: 'التحديث جاهز — أعد التشغيل للتثبيت'
     });
     refreshAppMenu();
+    if (ver && ver !== notifiedReadyVersion) {
+      notifiedReadyVersion = ver;
+      showSystemNotice(
+        'التحديث جاهز للتثبيت',
+        `تم تنزيل الإصدار ${ver}. انقر هنا لإعادة تشغيل البرنامج وتثبيت التحديث الآن.`,
+        () => quitAndInstallUpdate()
+      );
+      const win = BrowserWindow.getFocusedWindow() || BrowserWindow.getAllWindows()[0];
+      dialog.showMessageBox(win || undefined, {
+        type: 'info',
+        title: 'تحديث جاهز',
+        message: `تم تنزيل الإصدار ${ver} بنجاح.`,
+        detail: 'اضغط «إعادة التشغيل الآن» لتثبيت التحديث فوراً دون تنزيل نسخة Setup يدوياً.',
+        buttons: ['إعادة التشغيل الآن', 'لاحقاً'],
+        defaultId: 0,
+        cancelId: 1,
+        noLink: true
+      }).then((r) => {
+        if (r.response === 0) quitAndInstallUpdate();
+      }).catch(() => {});
+    }
   });
   autoUpdater.on('error', (err) => {
     console.error('autoUpdater error', err);
@@ -150,11 +202,12 @@ function setupAutoUpdater() {
     });
   });
 
+  // تحقق مبكر عند فتح البرنامج لإظهار إشعار التحديث بسرعة
   setTimeout(() => {
     autoUpdater.checkForUpdates().catch((err) => {
       console.error('auto check failed', err);
     });
-  }, 4000);
+  }, 2500);
 }
 
 function friendlyUpdateError(err) {

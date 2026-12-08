@@ -225,7 +225,7 @@
     }
     .paint-flow .pf-a { background: #22c55e; }
     .paint-flow .pf-s { background: #ef4444; }
-    .paint-flow .pf-r { background: #f59e0b; }
+    .paint-flow .pf-r { background: #F9CA34; }
     .paint-flow .pf-arrow { opacity: 0.7; font-size: 10px; }
 
     .workspace { display: flex; height: calc(100vh - 64px); width: 100%; overflow: hidden; }
@@ -331,7 +331,7 @@
     .unit-chip.selected { outline: 2px solid #38bdf8; outline-offset: 1px; }
     .unit-chip--available { background: rgba(22, 163, 74, 0.88); color: #fff; border-color: rgba(134,239,172,0.65); }
     .unit-chip--sold { background: rgba(220, 38, 38, 0.85); color: #fff; border-color: rgba(252,165,165,0.6); }
-    .unit-chip--reserved { background: rgba(217, 119, 6, 0.9); color: #fff; border-color: rgba(252, 211, 77, 0.65); }
+    .unit-chip--reserved { background: rgba(249, 202, 52, 0.95); color: #fff; border-color: rgba(252, 224, 122, 0.75); }
     .unit-chip--split {
       background: linear-gradient(90deg, rgba(15,23,42,0.85) 0%, rgba(30,41,59,0.85) 100%);
       color: #f8fafc; border-color: rgba(56, 189, 248, 0.65);
@@ -394,11 +394,11 @@
     .paint-btn.active { border-color: #38bdf8; background: rgba(56,189,248,0.22); color: #fff; }
     .paint-btn[data-paint="available"].active { border-color: #86efac; background: rgba(34,197,94,0.22); }
     .paint-btn[data-paint="sold"].active { border-color: #fca5a5; background: rgba(239,68,68,0.22); }
-    .paint-btn[data-paint="reserved"].active { border-color: #fcd34d; background: rgba(245,158,11,0.22); }
+    .paint-btn[data-paint="reserved"].active { border-color: #FCE07A; background: rgba(249,202,52,0.22); }
     .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,0.35); flex-shrink: 0; }
     .dot-available { background: #22c55e; border-color: #86efac; }
     .dot-sold { background: #ef4444; border-color: #fca5a5; }
-    .dot-reserved { background: #f59e0b; border-color: #fcd34d; }
+    .dot-reserved { background: #F9CA34; border-color: #FCE07A; }
 
     .stage-viewport { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 14px; }
     .poster-scale-box { position: relative; flex-shrink: 0; box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72); border-radius: 18px; overflow: hidden; }
@@ -533,13 +533,13 @@
     .unit-cell--sold .split-half-text { color: #ffffff; text-shadow: 0 1px 4px rgba(80, 6, 8, 0.45); }
 
     .unit-cell--reserved {
-      background: linear-gradient(155deg, rgba(245, 158, 11, 0.88) 0%, rgba(180, 100, 10, 0.78) 100%);
-      border: 1px solid rgba(252, 211, 77, 0.72);
-      box-shadow: inset 0 1.5px 1px rgba(255, 235, 180, 0.55), inset 0 -1px 1px rgba(100, 50, 0, 0.3), 0 8px 22px rgba(160, 90, 8, 0.34);
+      background: linear-gradient(155deg, rgba(249, 202, 52, 0.95) 0%, rgba(212, 168, 42, 0.92) 100%);
+      border: 1px solid rgba(252, 224, 122, 0.85);
+      box-shadow: inset 0 1.5px 1px rgba(255, 246, 200, 0.7), inset 0 -1px 1px rgba(120, 90, 10, 0.25), 0 8px 22px rgba(180, 140, 20, 0.3);
     }
     .unit-cell--reserved .unit-code,
     .unit-cell--reserved .unit-override-sub,
-    .unit-cell--reserved .split-half-text { color: #ffffff; text-shadow: 0 1px 4px rgba(80, 40, 0, 0.45); }
+    .unit-cell--reserved .split-half-text { color: #ffffff; text-shadow: 0 1px 4px rgba(80, 60, 0, 0.4); }
 
     .specs-card {
       /* Match .main-tray horizontal inset so شقة columns align under units */
@@ -635,7 +635,7 @@
     .legend-swatch { width: 24px; height: 44px; border-radius: 9px; position: relative; overflow: hidden; }
     .legend-swatch::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 50%); }
     .legend-swatch--sold { background: linear-gradient(155deg, rgba(236, 48, 44, 0.90) 0%, rgba(182, 18, 22, 0.80) 100%); border: 1px solid rgba(255, 165, 165, 0.72); box-shadow: inset 0 1px 1px rgba(255,215,215,0.6), 0 4px 12px rgba(180,20,24,0.4); }
-    .legend-swatch--reserved { background: linear-gradient(155deg, rgba(245, 158, 11, 0.92) 0%, rgba(180, 100, 10, 0.82) 100%); border: 1px solid rgba(252, 211, 77, 0.75); box-shadow: inset 0 1px 1px rgba(255,235,180,0.6), 0 4px 12px rgba(160,90,8,0.4); }
+    .legend-swatch--reserved { background: linear-gradient(155deg, rgba(249, 202, 52, 0.96) 0%, rgba(212, 168, 42, 0.92) 100%); border: 1px solid rgba(252, 224, 122, 0.85); box-shadow: inset 0 1px 1px rgba(255,246,200,0.75), 0 4px 12px rgba(180,140,20,0.32); }
     .legend-swatch--available { background: linear-gradient(155deg, rgba(48, 172, 82, 0.92) 0%, rgba(22, 122, 52, 0.82) 100%); border: 1px solid rgba(168, 248, 190, 0.75); box-shadow: inset 0 1px 1px rgba(215,255,225,0.6), 0 4px 12px rgba(20,120,46,0.4); }
 
     .inline-modal-backdrop { position: fixed; inset: 0; background: rgba(4, 9, 22, 0.65); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; }
@@ -652,7 +652,7 @@
     }
     .status-pill-btn.active-available { background: #16a34a; color: #fff; border-color: #86efac; }
     .status-pill-btn.active-sold { background: #dc2626; color: #fff; border-color: #fca5a5; }
-    .status-pill-btn.active-reserved { background: #d97706; color: #fff; border-color: #fcd34d; }
+    .status-pill-btn.active-reserved { background: #F9CA34; color: #fff; border-color: #FCE07A; }
 
     .modal-section-box {
       background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
@@ -687,7 +687,7 @@
       border-color: rgba(255, 165, 165, 0.55);
     }
     .annex-head-cell--reserved {
-      background: linear-gradient(155deg, rgba(245, 158, 11, 0.9) 0%, rgba(180, 100, 10, 0.8) 100%) !important;
+      background: linear-gradient(155deg, rgba(249, 202, 52, 0.95) 0%, rgba(212, 168, 42, 0.92) 100%) !important;
     }
     .annex-head-cell--available {
       background: linear-gradient(155deg, rgba(48, 172, 82, 0.9) 0%, rgba(22, 122, 52, 0.8) 100%) !important;
@@ -1084,7 +1084,7 @@
     .pv-ico { font-size: 18px; line-height: 1; color: #7dd3fc; }
 
     /* ---- Poster: capsule styles (per-element colors still win via .ck-bg) ---- */
-    .poster-canvas { --st-available: #22c55e; --st-reserved: #f59e0b; --st-sold: #ef4444; }
+    .poster-canvas { --st-available: #22c55e; --st-reserved: #F9CA34; --st-sold: #ef4444; }
     .poster-canvas .unit-cell--available, .poster-canvas .annex-head-cell--available { --stc: var(--st-available); }
     .poster-canvas .unit-cell--reserved, .poster-canvas .annex-head-cell--reserved { --stc: var(--st-reserved); }
     .poster-canvas .unit-cell--sold, .poster-canvas .annex-head-cell--sold { --stc: var(--st-sold); }
@@ -3348,9 +3348,9 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
           const sel = u.id === selectedUnitId ? 'selected' : '';
           if (u.split) {
             return `<div class="unit-chip unit-chip--split ${sel}" draggable="true" data-chip-unit="${escapeHtml(u.id)}" data-chip-floor="${escapeHtml(fl.id)}">
-              <span class="chip-mini-dot" style="background:${u.split.rightStatus === 'sold' ? '#ef4444' : u.split.rightStatus === 'reserved' ? '#f59e0b' : '#22c55e'}"></span>
+              <span class="chip-mini-dot" style="background:${u.split.rightStatus === 'sold' ? '#ef4444' : u.split.rightStatus === 'reserved' ? '#F9CA34' : '#22c55e'}"></span>
               <span>${escapeHtml(u.split.rightName)} | ${escapeHtml(u.split.leftName)}</span>
-              <span class="chip-mini-dot" style="background:${u.split.leftStatus === 'sold' ? '#ef4444' : u.split.leftStatus === 'reserved' ? '#f59e0b' : '#22c55e'}"></span>
+              <span class="chip-mini-dot" style="background:${u.split.leftStatus === 'sold' ? '#ef4444' : u.split.leftStatus === 'reserved' ? '#F9CA34' : '#22c55e'}"></span>
             </div>`;
           }
           const colTag = state.alignToColumns ? `<span style="font-size:10.5px;opacity:0.75;">(${u.col})</span>` : '';
@@ -4726,7 +4726,7 @@ const STORAGE_KEY = 'althiqa_booking_table_v2';
     (function proLayer() {
       const $ = (id) => document.getElementById(id);
       const posterEl = () => $('posterCanvas');
-      const STATUS_DEFAULT = { available: '#22c55e', sold: '#ef4444', reserved: '#f59e0b' };
+      const STATUS_DEFAULT = { available: '#22c55e', sold: '#ef4444', reserved: '#F9CA34' };
       const BLOCKS = [
         { key: 'logo', sel: '#posterLogoImg', name: 'الشعار' },
         { key: 'title', sel: '#posterTitlePill', name: 'العنوان' },
