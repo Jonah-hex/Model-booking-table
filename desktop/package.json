@@ -1,7 +1,7 @@
 {
   "name": "booking-table-editor",
   "productName": "محرر جدول الحجوزات",
-  "version": "1.0.0",
+  "version": "1.1.2",
   "description": "محرر جدول الحجوزات — أبراج الثقة",
   "author": "أبراج الثقة",
   "main": "main.js",
@@ -9,7 +9,8 @@
   "scripts": {
     "prepare-app": "node -e \"require('fs').mkdirSync('app',{recursive:true});require('fs').copyFileSync('../editor.html','app/editor.html')\"",
     "start": "npm run prepare-app && electron .",
-    "dist": "npm run prepare-app && electron-builder --win nsis --x64"
+    "dist": "npm run prepare-app && electron-builder --win nsis --x64",
+    "release": "npm run prepare-app && electron-builder --win nsis --x64 --publish always"
   },
   "build": {
     "appId": "sa.althiqa.bookingtable",
@@ -24,6 +25,13 @@
     "directories": {
       "output": "dist"
     },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Jonah-hex",
+        "repo": "Model-booking-table"
+      }
+    ],
     "win": {
       "target": "nsis",
       "icon": "build/icon.png"
@@ -41,5 +49,8 @@
   "devDependencies": {
     "electron": "^45.6.0",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

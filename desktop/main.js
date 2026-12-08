@@ -46,7 +46,14 @@ ipcMain.handle('file:pickSave', async (e, { name, kind }) => {
 ipcMain.handle('file:write', async (_e, { filePath, bytes }) => {
   if (!approved.has(filePath)) throw new Error('path not approved');
   approved.delete(filePath);
-  writeAtomic(filePath, Buffer.from(bytes));
+  let buf;
+  if (Buffer.isBuffer(bytes)) buf = bytes;
+  else if (bytes instanceof Uint8Array) buf = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  else if (bytes && bytes.type === 'Buffer' && Array.isArray(bytes.data)) buf = Buffer.from(bytes.data);
+  else if (Array.isArray(bytes)) buf = Buffer.from(bytes);
+  else if (bytes && typeof bytes === 'object') buf = Buffer.from(Object.values(bytes));
+  else buf = Buffer.from(bytes || []);
+  writeAtomic(filePath, buf);
   if (!filePath.startsWith(PROJECTS_DIR)) shell.showItemInFolder(filePath);
   return path.basename(filePath);
 });
@@ -60,10 +67,246 @@ ipcMain.handle('file:openProject', async (e) => {
   return fs.readFileSync(r.filePaths[0], 'utf8');
 });
 
+ipcMain.handle('app:getVersion', () => app.getVersion());
+
+// ---- Auto update (GitHub Releases) -----------------------------------------
+let updateStatus = { state: 'idle', version: null, percent: 0, message: '' };
+let updateReady = false;
+let autoUpdater = null;
+
+function broadcastUpdate(payload) {
+  updateStatus = Object.assign({}, updateStatus, payload || {});
+  for (const win of BrowserWindow.getAllWindows()) {
+    try { win.webContents.send('update:status', updateStatus); } catch (_) {}
+  }
+}
+
+function isUpdateHost(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return (
+      host === 'github.com' ||
+      host.endsWith('.github.com') ||
+      host === 'objects.githubusercontent.com' ||
+      host.endsWith('.githubusercontent.com')
+    );
+  } catch {
+    return false;
+  }
+}
+
+function setupAutoUpdater() {
+  if (!app.isPackaged) {
+    broadcastUpdate({ state: 'dev', message: 'التحديث التلقائي يعمل في النسخة المثبتة فقط' });
+    return;
+  }
+  try {
+    ({ autoUpdater } = require('electron-updater'));
+  } catch (err) {
+    console.error('electron-updater missing', err);
+    broadcastUpdate({ state: 'error', message: 'مكوّن التحديث غير متوفر' });
+    return;
+  }
+
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+
+  autoUpdater.on('checking-for-update', () => {
+    broadcastUpdate({ state: 'checking', message: 'جاري التحقق من التحديثات…' });
+  });
+  autoUpdater.on('update-available', (info) => {
+    updateReady = false;
+    broadcastUpdate({
+      state: 'available',
+      version: info && info.version,
+      message: 'يتوفر تحديث جديد — جاري التنزيل…'
+    });
+  });
+  autoUpdater.on('update-not-available', () => {
+    broadcastUpdate({ state: 'none', version: app.getVersion(), message: 'أنت على أحدث إصدار' });
+  });
+  autoUpdater.on('download-progress', (p) => {
+    broadcastUpdate({
+      state: 'downloading',
+      percent: Math.round((p && p.percent) || 0),
+      message: `جاري تنزيل التحديث… ${Math.round((p && p.percent) || 0)}%`
+    });
+  });
+  autoUpdater.on('update-downloaded', (info) => {
+    updateReady = true;
+    broadcastUpdate({
+      state: 'ready',
+      version: info && info.version,
+      percent: 100,
+      message: 'التحديث جاهز — أعد التشغيل للتثبيت'
+    });
+    refreshAppMenu();
+  });
+  autoUpdater.on('error', (err) => {
+    console.error('autoUpdater error', err);
+    broadcastUpdate({
+      state: 'error',
+      message: 'تعذر التحقق من التحديثات. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.'
+    });
+  });
+
+  setTimeout(() => {
+    autoUpdater.checkForUpdates().catch((err) => {
+      console.error('auto check failed', err);
+    });
+  }, 4000);
+}
+
+function friendlyUpdateError(err) {
+  const raw = String((err && err.message) || err || '');
+  if (/404|private|authentication token/i.test(raw)) {
+    return 'تعذر الوصول لخادم التحديثات. تأكد أن إصدار البرنامج منشور بشكل عام على GitHub.';
+  }
+  if (/ENOTFOUND|ECONN|net::|network/i.test(raw)) {
+    return 'لا يوجد اتصال بالإنترنت أو خادم التحديثات غير متاح حالياً.';
+  }
+  return 'تعذر التحقق من التحديثات. حاول مرة أخرى بعد قليل.';
+}
+
+async function checkForUpdatesManual() {
+  const win = BrowserWindow.getFocusedWindow() || BrowserWindow.getAllWindows()[0];
+  if (!app.isPackaged || !autoUpdater) {
+    await dialog.showMessageBox(win || undefined, {
+      type: 'info',
+      title: 'التحديثات',
+      message: 'التحديث التلقائي يعمل بعد تثبيت نسخة البرنامج الرسمية (Setup).'
+    });
+    return;
+  }
+  try {
+    broadcastUpdate({ state: 'checking', message: 'جاري التحقق من التحديثات…' });
+    const result = await autoUpdater.checkForUpdates();
+    // Let events update status; give a short clear summary to the user.
+    const info = result && result.updateInfo;
+    if (info && info.version && info.version !== app.getVersion()) {
+      await dialog.showMessageBox(win || undefined, {
+        type: 'info',
+        title: 'التحديثات',
+        message: `يتوفر إصدار جديد (${info.version}). جاري تنزيله في الخلفية.`
+      });
+    } else {
+      await dialog.showMessageBox(win || undefined, {
+        type: 'info',
+        title: 'التحديثات',
+        message: `أنت على أحدث إصدار (v${app.getVersion()}).`
+      });
+    }
+  } catch (err) {
+    console.error('manual update check failed', err);
+    broadcastUpdate({ state: 'error', message: friendlyUpdateError(err) });
+    await dialog.showMessageBox(win || undefined, {
+      type: 'warning',
+      title: 'التحديثات',
+      message: friendlyUpdateError(err)
+    });
+  }
+}
+
+function quitAndInstallUpdate() {
+  if (!updateReady || !autoUpdater) {
+    dialog.showMessageBox({
+      type: 'info',
+      title: 'التحديثات',
+      message: 'لا يوجد تحديث جاهز للتثبيت حالياً.'
+    });
+    return;
+  }
+  autoUpdater.quitAndInstall(false, true);
+}
+
+ipcMain.handle('update:getStatus', () => updateStatus);
+ipcMain.handle('update:check', async () => {
+  await checkForUpdatesManual();
+  return updateStatus;
+});
+ipcMain.handle('update:install', async () => {
+  quitAndInstallUpdate();
+  return true;
+});
+
+function focusedWin() {
+  return BrowserWindow.getFocusedWindow() || BrowserWindow.getAllWindows()[0] || null;
+}
+
+function sendMenuAction(action) {
+  const win = focusedWin();
+  if (win && !win.isDestroyed()) win.webContents.send('menu:action', action);
+}
+
+function showAboutDialog() {
+  dialog.showMessageBox(focusedWin() || undefined, {
+    type: 'info',
+    title: 'حول البرنامج',
+    message: 'محرر جدول الحجوزات',
+    detail: `أبراج الثقة\nالإصدار ${app.getVersion()}\n\nالتحديثات من القائمة: مساعدة ← التحقق من التحديثات`
+  });
+}
+
+function refreshAppMenu() {
+  const template = [
+    {
+      label: 'ملف',
+      submenu: [
+        { label: 'مشروع جديد', accelerator: 'CmdOrCtrl+N', click: () => sendMenuAction('new') },
+        { label: 'فتح مشروع…', accelerator: 'CmdOrCtrl+O', click: () => sendMenuAction('open') },
+        { label: 'حفظ المشروع…', accelerator: 'CmdOrCtrl+S', click: () => sendMenuAction('save') },
+        { type: 'separator' },
+        { label: 'تصدير PNG…', click: () => sendMenuAction('png') },
+        { label: 'تصدير PDF…', click: () => sendMenuAction('pdf') },
+        { type: 'separator' },
+        { role: 'quit', label: 'خروج' }
+      ]
+    },
+    {
+      label: 'تحرير',
+      submenu: [
+        { role: 'undo', label: 'تراجع' },
+        { role: 'redo', label: 'إعادة' },
+        { type: 'separator' },
+        { role: 'cut', label: 'قص' },
+        { role: 'copy', label: 'نسخ' },
+        { role: 'paste', label: 'لصق' },
+        { role: 'selectAll', label: 'تحديد الكل' }
+      ]
+    },
+    {
+      label: 'عرض',
+      submenu: [
+        { role: 'togglefullscreen', label: 'ملء الشاشة' },
+        { type: 'separator' },
+        { role: 'zoomIn', label: 'تكبير' },
+        { role: 'zoomOut', label: 'تصغير' },
+        { role: 'resetZoom', label: 'الحجم الافتراضي' }
+      ]
+    },
+    {
+      label: 'مساعدة',
+      submenu: [
+        { label: 'التحقق من التحديثات', click: () => { checkForUpdatesManual(); } },
+        {
+          id: 'install-update',
+          label: 'إعادة التشغيل للتحديث',
+          enabled: !!updateReady,
+          click: () => quitAndInstallUpdate()
+        },
+        { type: 'separator' },
+        { label: `حول البرنامج (v${app.getVersion()})`, click: () => showAboutDialog() }
+      ]
+    }
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1500, height: 940, minWidth: 1100, minHeight: 700,
     title: 'محرر جدول الحجوزات', backgroundColor: '#0b1222', show: false,
+    autoHideMenuBar: false,
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -72,6 +315,7 @@ function createWindow() {
     }
   });
   win.once('ready-to-show', () => { win.maximize(); win.show(); });
+  win.setMenuBarVisibility(true);
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (ev) => ev.preventDefault());
   win.loadFile(path.join(__dirname, 'app', 'editor.html'));
@@ -85,10 +329,14 @@ if (!app.requestSingleInstanceLock()) {
     if (w) { if (w.isMinimized()) w.restore(); w.focus(); }
   });
   app.whenReady().then(() => {
-    Menu.setApplicationMenu(null);
+    refreshAppMenu();
     session.defaultSession.setPermissionRequestHandler((_wc, _p, cb) => cb(false));
-    // Offline app: block every network request.
-    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true }));
+    // Block general internet access; allow only GitHub update hosts.
+    session.defaultSession.webRequest.onBeforeRequest(
+      { urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] },
+      (details, cb) => cb({ cancel: !isUpdateHost(details.url) })
+    );
+    setupAutoUpdater();
     createWindow();
   });
   app.on('window-all-closed', () => app.quit());
