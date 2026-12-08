@@ -84,23 +84,49 @@ function broadcastUpdate(payload) {
   }
 }
 
+function notifyIcon() {
+  try {
+    const iconPath = path.join(__dirname, 'build', 'icon.png');
+    return fs.existsSync(iconPath) ? iconPath : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function showSystemNotice(title, body, onClick) {
   try {
-    if (!Notification.isSupported()) return;
-    const n = new Notification({
+    if (!Notification.isSupported()) return false;
+    const opts = {
       title: title || 'محرر جدول الحجوزات',
       body: body || '',
       silent: false
-    });
+    };
+    const icon = notifyIcon();
+    if (icon) opts.icon = icon;
+    const n = new Notification(opts);
     if (typeof onClick === 'function') {
       n.on('click', () => {
         try { onClick(); } catch (_) {}
       });
     }
     n.show();
+    return true;
   } catch (err) {
     console.error('notification failed', err);
+    return false;
   }
+}
+
+function focusMainWindow() {
+  const win = BrowserWindow.getFocusedWindow() || BrowserWindow.getAllWindows()[0];
+  if (!win || win.isDestroyed()) return null;
+  try {
+    if (win.isMinimized()) win.restore();
+    win.show();
+    win.focus();
+    win.flashFrame(true);
+  } catch (_) {}
+  return win;
 }
 
 function isUpdateHost(url) {
@@ -146,10 +172,20 @@ function setupAutoUpdater() {
     });
     if (ver && ver !== notifiedAvailableVersion) {
       notifiedAvailableVersion = ver;
+      const win = focusMainWindow();
       showSystemNotice(
         'تحديث جديد متاح',
-        `الإصدار ${ver} جاهز للتنزيل. سيتم تحديث البرنامج تلقائياً دون الحاجة لتنزيل نسخة كاملة يدوياً.`
+        `الإصدار ${ver} متوفر. جاري تنزيله تلقائياً وسيتثبت بعد إعادة التشغيل.`
       );
+      // نافذة داخل البرنامج حتى لو حجب Windows الإشعار
+      dialog.showMessageBox(win || undefined, {
+        type: 'info',
+        title: 'تحديث جديد متاح',
+        message: `يتوفر إصدار جديد (${ver}).`,
+        detail: 'جاري تنزيل التحديث في الخلفية تلقائياً. سيظهر إشعار عند اكتمال التنزيل ويمكنك إعادة التشغيل للتثبيت فوراً.',
+        buttons: ['حسناً'],
+        noLink: true
+      }).catch(() => {});
     }
   });
   autoUpdater.on('update-not-available', () => {
